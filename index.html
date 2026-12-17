@@ -4,43 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<meta name="description" content="كرّاساتٌ تُعلِّمُ الأطفالَ تفسيرَ جزءِ عمَّ سورةً سورة.">
 <style>
-  :root { --ink:#1f2d33; --brand:#1e5563; --soft:#eef3f4; }
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
+  :root { --navy:#1F4E79; --ink:#12212E; --green:#4A6741; --gold:#C9A34E; --cream:#FBF3E4; --sky:#E9F0F7; --muted:#5b6773; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--soft); color:var(--ink);
-         font-family:"Noto Naskh Arabic", "Amiri", serif; line-height:1.9; font-size:18px; }
-  main { max-width:640px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { color:var(--brand); font-size:30px; margin:0 0 4px; }
-  .sub { margin:0 0 28px; color:#4a5b61; }
-  section { background:#fff; border-radius:14px; padding:20px 22px; margin-bottom:18px;
-            box-shadow:0 1px 3px rgba(0,0,0,.06); }
-  h2 { font-size:21px; margin:0 0 8px; color:var(--brand); }
-  .terms { border-inline-start:4px solid var(--brand); padding-inline-start:14px; }
-  .btn { display:inline-block; background:var(--brand); color:#fff; text-decoration:none;
-         padding:10px 26px; border-radius:10px; font-weight:700; margin-top:6px; }
-  .btn.off { background:#9aaeb3; pointer-events:none; }
-  footer { text-align:center; color:#6b7b80; font-size:15px; margin-top:24px; }
+  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { background:var(--cream); border-bottom:4px solid var(--gold); }
+  .hero { display:flex; align-items:center; gap:28px; padding:44px 0 36px; }
+  .hero .txt { flex:1; }
+  h1 { font-weight:700; color:var(--navy); font-size:46px; line-height:1.3; margin:0 0 10px; }
+  .lead { font-size:20px; margin:0 0 22px; }
+  .kids { display:flex; align-items:flex-end; gap:6px; flex:0 0 auto; }
+  .kids img { height:190px; width:auto; }
+  .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:700;
+         font-size:19px; padding:12px 34px; border-radius:12px; box-shadow:0 3px 0 #163a5b; }
+  .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #163a5b; }
+  .note { font-size:15px; color:var(--muted); margin:10px 0 0; }
+  section { padding:34px 0 8px; }
+  h2 { font-weight:700; color:var(--navy); font-size:26px; margin:0 0 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none; }
+  .chips li { background:var(--sky); border-radius:999px; padding:6px 18px; font-weight:700; color:var(--navy); }
+  .chips li.alt { background:#ECF2E9; color:var(--green); }
+  .chips small { font-weight:400; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
+  .steps li { background:#fff; border:1px solid #DDE4EA; border-radius:14px; padding:16px 18px; counter-increment:s; }
+  .steps li::before { content:counter(s, arabic-indic); display:inline-grid; place-items:center; width:34px; height:34px;
+         border-radius:50%; background:var(--gold); color:#fff; font-weight:700; margin-bottom:6px; }
+  .steps b { display:block; color:var(--navy); font-size:19px; }
+  .terms { background:var(--cream); border-radius:14px; padding:18px 22px; border-inline-start:5px solid var(--gold); }
+  .terms p { margin:0; }
+  .terms p + p { margin-top:6px; }
+  .cta { text-align:center; padding:30px 0 40px; }
+  footer { border-top:1px solid #DDE4EA; color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
+  @media (max-width:640px) {
+    body { font-size:17px; }
+    .hero { flex-direction:column-reverse; text-align:center; padding:28px 0 26px; gap:10px; }
+    h1 { font-size:38px; }
+    .kids img { height:140px; }
+    .steps { grid-template-columns:1fr; }
+    .chips { justify-content:flex-start; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>مفاتيحُ السُّوَر</h1>
-  <p class="sub">كرّاساتٌ لتفسيرِ جزءِ عمَّ للأطفال، بثلاثةِ مستويات: ٧–٩، و١٠–١٢، و١٣ فما فوق. إعدادُ يوسف قبّاني.</p>
+<header>
+  <div class="wrap hero">
+    <div class="txt">
+      <h1>مفاتيحُ السُّوَر</h1>
+      <p class="lead">كرّاساتٌ تُعلِّمُ الأطفالَ تفسيرَ جزءِ عمَّ سورةً سورة، ومعها ملحقٌ يعينُ المربّي على تدريسِها.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a>
+      <p class="note">يلزمُك حسابُ Google.</p>
+    </div>
+    <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>لِمَن هي؟</h2>
+    <ul class="chips">
+      <li>المستوى الأوّل <small>٧–٩ سنوات</small></li>
+      <li>المستوى الثاني <small>١٠–١٢</small></li>
+      <li>المستوى الثالث <small>١٣ فما فوق</small></li>
+    </ul>
+    <ul class="chips" style="margin-top:10px">
+      <li class="alt">نسخةُ الطلّاب</li>
+      <li class="alt">نسخةُ الطالبات <small>(قيدَ الإعداد)</small></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>كيف تحصلُ عليها؟</h2>
+    <ol class="steps">
+      <li><b>قدِّمْ طلبَك</b>مرّةً واحدة، وتختارُ فيه المستوى والنسخة.</li>
+      <li><b>تصلُك المرحلةُ الأولى</b>إذا قُبِلَ طلبُك، برسالةٍ على بريدِك.</li>
+      <li><b>اكتبْ ملاحظاتِك</b>بعدَ كلِّ درس، ثمّ تُفتَحُ لك المرحلةُ التالية.</li>
+    </ol>
+    <p class="note">والنسخةُ الرسميّةُ هي التي تصلُك من هنا.</p>
+  </section>
 
   <section>
     <h2>شروطُ الاستعمال</h2>
-    <p class="terms">© ٢٠٢٦ يوسف قبّاني. جميعُ الحقوقِ محفوظة. يُؤذَنُ بطباعةِ الكرّاساتِ كاملةً للتدريسِ مجّانًا، ولا تُوزَّعُ إلّا مع ملفّاتِها المرافقة، ولا يُقتطَعُ منها شيءٌ ولا يُعدَّلُ ولا يُباعُ إلّا بإذنٍ مكتوبٍ من المؤلّف.</p>
+    <div class="terms">
+      <p>© ٢٠٢٦ يوسف قبّاني. جميعُ الحقوقِ محفوظة.</p>
+      <p>يجوزُ طبعُ الكرّاساتِ للتدريسِ مجّانًا، على أن تُطبَعَ كاملةً وتُوزَّعَ مع ملفّاتِها المرافقة. ولا يُقتطَعُ منها شيء، ولا يُعدَّل، ولا يُباع، إلّا بإذنٍ مكتوبٍ من المؤلّف.</p>
+    </div>
   </section>
 
-  <section>
-    <h2>النسخةُ الرسميّة</h2>
-    <p>النسخةُ الرسميّةُ من كلِّ كرّاسةٍ هي التي تصلُ من المؤلّفِ مع ملحقاتِها. فمَن أرادَها لتدريسِ طلّابِه قدّمَ طلبَ الدخولِ مرّةً واحدة، فإذا قُبِلَ فُتِحَت له المرحلةُ الأولى من المستوى الذي طلبَه، ثمّ ما بعدَها مرحلةً مرحلة.</p>
-    <a class="btn" id="req" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">طلبُ الدخول</a>
-  </section>
-
-  <footer>مفاتيحُ السُّوَر</footer>
+  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a></div>
 </main>
+<footer>مفاتيحُ السُّوَر</footer>
 </body>
 </html>
