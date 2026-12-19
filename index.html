@@ -47,7 +47,10 @@
   .terms p { margin:0; }
   .terms p + p { margin-top:6px; }
   .cta { text-align:center; padding:30px 0 40px; }
-  .contact { border-top:1px solid #DDE4EA; padding-bottom:44px; }
+  .cbtn { text-align:center; border-top:1px solid #DDE4EA; padding:22px 0 30px; }
+  .cbtn .btn2 { font-family:inherit; background:#fff; cursor:pointer; margin:0; font-size:16px; padding:6px 22px; border-width:1.5px; }
+  .contact { padding-bottom:44px; }
+  .contact[hidden] { display:none; }
   .contact form { display:grid; gap:12px; max-width:560px; }
   .contact label { display:grid; gap:4px; font-weight:700; color:var(--navy); font-size:16px; }
   .contact input, .contact select, .contact textarea { font:inherit; font-weight:400; font-size:17px; color:var(--ink);
@@ -137,7 +140,8 @@
     <p class="note">يلزمُك حسابُ Google.</p>
   </div>
 
-  <section class="contact" id="tawasul">
+  <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصلْ معنا</button></div>
+  <section class="contact" id="tawasul" hidden>
     <h2>تواصلْ معنا</h2>
     <p class="who">سؤالٌ أو اقتراحٌ أو ملاحظة: اكتبْها هنا، ونردُّ عليك على بريدِك.</p>
     <form id="cform" action="FORM_ACTION" method="POST" target="cform-sink">
@@ -155,6 +159,11 @@
 </main>
 <footer>مفاتيحُ السُّوَر</footer>
 <script>
+  document.getElementById('copen').addEventListener('click', function () {
+    var sec = document.getElementById('tawasul'), open = sec.hidden;
+    sec.hidden = !open; this.setAttribute('aria-expanded', open);
+    if (open) { sec.scrollIntoView({ behavior: 'smooth' }); sec.querySelector('input').focus({ preventScroll: true }); }
+  });
   document.getElementById('cform').addEventListener('submit', function (e) {
     var f = this;
     setTimeout(function () { f.hidden = true; document.getElementById('cthanks').hidden = false; }, 400);
