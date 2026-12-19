@@ -143,13 +143,14 @@
   <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصلْ معي</button></div>
   <section class="contact" id="tawasul" hidden>
     <h2>تواصلْ معي</h2>
-    <form id="cform" action="FORM_ACTION" method="POST" target="cform-sink">
-      <label>اسمُك<input name="ENTRY_NAME" required autocomplete="name"></label>
+    <form id="cform" action="https://docs.google.com/forms/d/e/1FAIpQLSeHIZzfcHnuzQuVQt-eZF3Dr8YZJ8f9jxSe7koW1rIE3zYKVg/formResponse" method="POST" target="cform-sink">
+      <label>اسمُك<input name="entry.1671633296" required autocomplete="name"></label>
       <label>بريدُك<input name="emailAddress" type="email" required autocomplete="email" dir="ltr"></label>
       <label>موضوعُ رسالتِك
-        <select name="ENTRY_TOPIC"><option>سؤال</option><option>اقتراح</option><option>ملاحظةٌ على كرّاسة</option><option value="__other_option__">غيرُ ذلك</option></select>
+        <select name="entry.1750004696"><option>سؤال</option><option>اقتراح</option><option>ملاحظةٌ على كرّاسة</option><option value="__other_option__">غيرُ ذلك</option></select>
+        <input type="hidden" name="entry.1750004696.other_option_response" value="غيرُ ذلك">
       </label>
-      <label>رسالتُك<textarea name="ENTRY_MSG" required></textarea></label>
+      <label>رسالتُك<textarea name="entry.1737336529" required></textarea></label>
       <button class="btn send" type="submit">أرسِلْ</button>
     </form>
     <p class="thanks" id="cthanks" hidden>وصلَتْ رسالتُك، جزاك اللهُ خيرًا. وأردُّ عليك قريبًا إن شاء الله.</p>
