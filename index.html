@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<meta name="description" content="كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ جزءِ عمَّ سورةً سورة.">
+<meta name="description" content="كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ سورِ جزءِ عمّ.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
@@ -33,6 +33,13 @@
   .more a { color:var(--navy); }
   .btn2 { display:inline-block; color:var(--navy); font-weight:700; font-size:18px; padding:10px 26px; border-radius:12px; border:2px solid var(--navy); text-decoration:none; margin:10px 8px 0; }
   .who { margin:0 0 14px; }
+  h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
+  .peek { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; text-decoration:none; }
+  .peek img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid #DDE4EA; box-shadow:0 4px 12px rgba(18,33,46,.10); transition:transform .15s; }
+  .peek:hover img { transform:translateY(-3px); }
+  .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:30px; }
+  .band .steps li { border-color:#E1E8EE; }
+
   .pickers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { border:1px solid #DDE4EA; border-radius:14px; padding:14px 18px 16px; }
   .card h3 { margin:0 0 8px; font-size:19px; color:var(--navy); }
@@ -74,6 +81,8 @@
     .chips li { padding:4px 14px; font-size:15px; }
     .ages { font-size:16px; }
     .pickers { grid-template-columns:1fr; gap:12px; }
+    .peek { gap:8px; }
+    .band { margin-top:30px; padding-bottom:24px; }
     .card { padding:12px 16px 14px; }
     .steps { grid-template-columns:1fr; gap:10px; }
     .steps li { padding:14px 16px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
@@ -88,7 +97,7 @@
   <div class="wrap hero">
     <div class="txt">
       <h1>مفاتيحُ السُّوَر</h1>
-      <p class="lead">كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ جزءِ عمَّ سورةً سورة، ومعها ملحقٌ يعينُ المربّي على تدريسِها.</p>
+      <p class="lead">كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ سورِ جزءِ عمّ.</p>
     </div>
     <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
   </div>
@@ -117,9 +126,19 @@
         <p class="ages">الكرّاسةُ واحدةٌ في محتواها، والخطابُ في نسخةِ الطالباتِ للطالبة.</p>
       </div>
     </div>
-    <p class="more"><a href="namudhaj.html">شاهِدْ كرّاسةَ الفاتحةِ نموذجًا ←</a></p>
   </section>
+
   <section>
+    <h2>من داخلِ الكرّاسة</h2>
+    <a class="peek" href="namudhaj.html" aria-label="شاهِدْ كرّاسةَ الفاتحةِ كاملةً">
+      <img src="assets/namudhaj/boys-1-1.jpg" alt="غلافُ كرّاسةِ الفاتحة، المستوى الأوّل" loading="lazy" width="642" height="909">
+      <img src="assets/namudhaj/girls-1-2.jpg" alt="صفحةُ الحَيرة" loading="lazy" width="642" height="909">
+      <img src="assets/namudhaj/boys-2-10.jpg" alt="صفحةُ مفتاحِ الهداية" loading="lazy" width="642" height="909">
+    </a>
+    <p class="more"><a href="namudhaj.html">شاهِدْ كرّاسةَ الفاتحةِ كاملةً ←</a></p>
+  </section>
+
+  <section class="band">
     <h2>كيف تحصلُ عليها؟</h2>
     <ol class="steps">
       <li><b>قدِّمْ طلبَك</b>مرّةً واحدة، وتختارُ فيه المستوى والنسخة.</li>
