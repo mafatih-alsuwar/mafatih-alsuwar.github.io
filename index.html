@@ -13,7 +13,7 @@
   body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
   .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
   header { background:var(--cream); border-bottom:4px solid var(--gold); }
-  .hero { display:flex; align-items:center; gap:28px; padding:44px 0 36px; }
+  .hero { display:flex; align-items:center; gap:28px; padding-block:44px 36px; }
   .hero .txt { flex:1; }
   h1 { font-weight:700; color:var(--navy); font-size:46px; line-height:1.3; margin:0 0 10px; }
   .lead { font-size:20px; margin:0; }
@@ -29,6 +29,10 @@
   .chips li { background:var(--sky); border-radius:999px; padding:6px 18px; font-weight:700; color:var(--navy); }
   .chips li.alt { background:#ECF2E9; color:var(--green); }
   .chips small { font-weight:400; }
+  .more { margin:14px 0 0; font-weight:700; }
+  .more a { color:var(--navy); }
+  .btn2 { display:inline-block; color:var(--navy); font-weight:700; font-size:18px; padding:10px 26px; border-radius:12px; border:2px solid var(--navy); text-decoration:none; margin:10px 8px 0; }
+  .ages { font-size:15px; color:var(--muted); margin:12px 0 0; line-height:1.8; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
   .steps li { background:#fff; border:1px solid #DDE4EA; border-radius:14px; padding:16px 18px; counter-increment:s; }
   .steps li::before { content:counter(s, arabic-indic); display:inline-grid; place-items:center; width:34px; height:34px;
@@ -41,8 +45,8 @@
   footer { border-top:1px solid #DDE4EA; color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
-    .wrap { padding:0 18px; }
-    .hero { flex-direction:column-reverse; text-align:center; padding:20px 0 22px; gap:4px; }
+    .wrap { padding:0 26px; }
+    .hero { flex-direction:column-reverse; text-align:center; padding-block:20px 22px; gap:4px; }
     h1 { font-size:36px; margin-bottom:6px; }
     .lead { font-size:17px; margin-bottom:16px; }
     .kids img { height:105px; }
@@ -50,7 +54,8 @@
     section { padding:24px 0 4px; }
     h2 { font-size:23px; margin-bottom:12px; }
     .chips { gap:8px; }
-    .chips li { padding:4px 12px; font-size:15px; }
+    .chips li { padding:4px 14px; font-size:15px; }
+    .ages { font-size:14.5px; }
     .steps { grid-template-columns:1fr; gap:10px; }
     .steps li { padding:12px 14px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
     .steps li::before { margin:2px 0 0; grid-row:span 2; }
@@ -74,14 +79,16 @@
   <section>
     <h2>لِمَن هي؟</h2>
     <ul class="chips">
-      <li>المستوى الأوّل <small>٧–٩ سنوات</small></li>
-      <li>المستوى الثاني <small>١٠–١٢</small></li>
-      <li>المستوى الثالث <small>١٣ فما فوق</small></li>
+      <li>المستوى الأوّل</li>
+      <li>المستوى الثاني</li>
+      <li>المستوى الثالث <small>(قيدَ الإعداد)</small></li>
     </ul>
+    <p class="ages">يناسبُ المستوى الأوّلُ في الأغلبِ الأطفالَ من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالثُ من ١٣ فما فوق. وقد يختلفُ ذلك بحسبِ مستوى الطفلِ وفهمِه وقراءتِه، والمربّي أعلمُ بمَن يدرّسُه.</p>
     <ul class="chips" style="margin-top:10px">
       <li class="alt">نسخةُ الطلّاب</li>
-      <li class="alt">نسخةُ الطالبات <small>(قيدَ الإعداد)</small></li>
+      <li class="alt">نسخةُ الطالبات</li>
     </ul>
+    <p class="more"><a href="namudhaj.html">شاهِدْ نموذجًا من كلِّ نسخة ←</a></p>
   </section>
 
   <section>
@@ -102,7 +109,7 @@
     </div>
   </section>
 
-  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a>
+  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a><a class="btn2" href="namudhaj.html">شاهِدْ نموذجًا</a>
     <p class="note">يلزمُك حسابُ Google.</p>
   </div>
 </main>
