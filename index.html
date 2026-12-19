@@ -47,6 +47,18 @@
   .terms p { margin:0; }
   .terms p + p { margin-top:6px; }
   .cta { text-align:center; padding:30px 0 40px; }
+  .cbtn { text-align:center; border-top:1px solid #DDE4EA; padding:22px 0 30px; }
+  .cbtn .btn2 { font-family:inherit; background:#fff; cursor:pointer; margin:0; font-size:16px; padding:6px 22px; border-width:1.5px; }
+  .contact { padding-bottom:44px; }
+  .contact[hidden] { display:none; }
+  .contact form { display:grid; gap:12px; max-width:560px; }
+  .contact label { display:grid; gap:4px; font-weight:700; color:var(--navy); font-size:16px; }
+  .contact input, .contact select, .contact textarea { font:inherit; font-weight:400; font-size:17px; color:var(--ink);
+         border:1px solid #C9D3DC; border-radius:10px; padding:8px 12px; background:#fff; width:100%; }
+  .contact textarea { min-height:130px; resize:vertical; }
+  .contact input:focus, .contact select:focus, .contact textarea:focus { outline:2px solid var(--gold); border-color:var(--gold); }
+  .contact .send { justify-self:start; border:0; cursor:pointer; font-family:inherit; }
+  .contact .thanks { background:#ECF2E9; color:var(--green); border-radius:12px; padding:14px 18px; font-weight:700; margin:0; }
   footer { border-top:1px solid #DDE4EA; color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
@@ -127,7 +139,35 @@
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a><a class="btn2" href="namudhaj.html">شاهِدْ نموذجًا</a>
     <p class="note">يلزمُك حسابُ Google.</p>
   </div>
+
+  <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصلْ معي</button></div>
+  <section class="contact" id="tawasul" hidden>
+    <h2>تواصلْ معي</h2>
+    <form id="cform" action="https://docs.google.com/forms/d/e/1FAIpQLSeHIZzfcHnuzQuVQt-eZF3Dr8YZJ8f9jxSe7koW1rIE3zYKVg/formResponse" method="POST" target="cform-sink">
+      <label>اسمُك<input name="entry.1671633296" required autocomplete="name"></label>
+      <label>بريدُك<input name="emailAddress" type="email" required autocomplete="email" dir="ltr"></label>
+      <label>موضوعُ رسالتِك
+        <select name="entry.1750004696"><option>سؤال</option><option>اقتراح</option><option>ملاحظةٌ على كرّاسة</option><option value="__other_option__">غيرُ ذلك</option></select>
+        <input type="hidden" name="entry.1750004696.other_option_response" value="غيرُ ذلك">
+      </label>
+      <label>رسالتُك<textarea name="entry.1737336529" required></textarea></label>
+      <button class="btn send" type="submit">أرسِلْ</button>
+    </form>
+    <p class="thanks" id="cthanks" hidden>وصلَتْ رسالتُك، جزاك اللهُ خيرًا. وأردُّ عليك قريبًا إن شاء الله.</p>
+    <iframe name="cform-sink" title="" hidden></iframe>
+  </section>
 </main>
 <footer>مفاتيحُ السُّوَر</footer>
+<script>
+  document.getElementById('copen').addEventListener('click', function () {
+    var sec = document.getElementById('tawasul'), open = sec.hidden;
+    sec.hidden = !open; this.setAttribute('aria-expanded', open);
+    if (open) { sec.scrollIntoView({ behavior: 'smooth' }); sec.querySelector('input').focus({ preventScroll: true }); }
+  });
+  document.getElementById('cform').addEventListener('submit', function (e) {
+    var f = this;
+    setTimeout(function () { f.hidden = true; document.getElementById('cthanks').hidden = false; }, 400);
+  });
+</script>
 </body>
 </html>
