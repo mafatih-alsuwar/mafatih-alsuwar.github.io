@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<meta name="description" content="كرّاساتٌ تُعلِّمُ الأطفالَ تفسيرَ جزءِ عمَّ سورةً سورة.">
+<meta name="description" content="كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ جزءِ عمَّ سورةً سورة.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
@@ -22,17 +22,17 @@
   .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:700;
          font-size:19px; padding:12px 34px; border-radius:12px; box-shadow:0 3px 0 #163a5b; }
   .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #163a5b; }
-  .note { font-size:15px; color:var(--muted); margin:10px 0 0; }
+  .note { font-size:15px; color:var(--muted); margin:14px 0 0; }
   section { padding:34px 0 8px; }
   h2 { font-weight:700; color:var(--navy); font-size:26px; margin:0 0 16px; }
   .chips { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none; }
   .chips li { background:var(--sky); border-radius:999px; padding:6px 18px; font-weight:700; color:var(--navy); }
   .chips li.alt { background:#ECF2E9; color:var(--green); }
   .chips small { font-weight:400; }
-  .more { margin:14px 0 0; font-weight:700; }
+  .more { margin:16px 0 0; font-weight:700; }
   .more a { color:var(--navy); }
   .btn2 { display:inline-block; color:var(--navy); font-weight:700; font-size:18px; padding:10px 26px; border-radius:12px; border:2px solid var(--navy); text-decoration:none; margin:10px 8px 0; }
-  .ages { font-size:15px; color:var(--muted); margin:12px 0 0; line-height:1.8; }
+  .ages { font-size:15px; color:var(--muted); margin:14px 0 16px; line-height:1.8; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
   .steps li { background:#fff; border:1px solid #DDE4EA; border-radius:14px; padding:16px 18px; counter-increment:s; }
   .steps li::before { content:counter(s, arabic-indic); display:inline-grid; place-items:center; width:34px; height:34px;
@@ -46,20 +46,20 @@
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
     .wrap { padding:0 26px; }
-    .hero { flex-direction:column-reverse; text-align:center; padding-block:20px 22px; gap:4px; }
-    h1 { font-size:36px; margin-bottom:6px; }
-    .lead { font-size:17px; margin-bottom:16px; }
-    .kids img { height:105px; }
+    .hero { flex-direction:column-reverse; text-align:center; padding-block:24px 26px; gap:18px; }
+    h1 { font-size:36px; margin-bottom:10px; }
+    .lead { font-size:17px; margin-bottom:0; }
+    .kids img { height:120px; }
     .btn { font-size:18px; padding:10px 30px; }
-    section { padding:24px 0 4px; }
-    h2 { font-size:23px; margin-bottom:12px; }
+    section { padding:30px 0 6px; }
+    h2 { font-size:23px; margin-bottom:14px; }
     .chips { gap:8px; }
     .chips li { padding:4px 14px; font-size:15px; }
     .ages { font-size:14.5px; }
     .steps { grid-template-columns:1fr; gap:10px; }
-    .steps li { padding:12px 14px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
+    .steps li { padding:14px 16px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
     .steps li::before { margin:2px 0 0; grid-row:span 2; }
-    .terms { padding:14px 16px; font-size:16px; }
+    .terms { padding:16px 18px; font-size:16px; }
     .cta { padding:22px 0 30px; }
   }
 </style>
@@ -69,7 +69,7 @@
   <div class="wrap hero">
     <div class="txt">
       <h1>مفاتيحُ السُّوَر</h1>
-      <p class="lead">كرّاساتٌ تُعلِّمُ الأطفالَ تفسيرَ جزءِ عمَّ سورةً سورة، ومعها ملحقٌ يعينُ المربّي على تدريسِها.</p>
+      <p class="lead">كرّاساتٌ للصغارِ والشبابِ تربّيهم على معاني القرآنِ الكريم، من خلالِ تفسيرِ جزءِ عمَّ سورةً سورة، ومعها ملحقٌ يعينُ المربّي على تدريسِها.</p>
     </div>
     <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
   </div>
@@ -84,7 +84,7 @@
       <li>المستوى الثالث <small>(قيدَ الإعداد)</small></li>
     </ul>
     <p class="ages">يناسبُ المستوى الأوّلُ في الأغلبِ الأطفالَ من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالثُ من ١٣ فما فوق. وقد يختلفُ ذلك بحسبِ مستوى الطفلِ وفهمِه وقراءتِه، والمربّي أعلمُ بمَن يدرّسُه.</p>
-    <ul class="chips" style="margin-top:10px">
+    <ul class="chips">
       <li class="alt">نسخةُ الطلّاب</li>
       <li class="alt">نسخةُ الطالبات</li>
     </ul>
