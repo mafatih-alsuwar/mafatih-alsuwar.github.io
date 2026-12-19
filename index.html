@@ -32,6 +32,11 @@
   .more { margin:16px 0 0; font-weight:700; }
   .more a { color:var(--navy); }
   .btn2 { display:inline-block; color:var(--navy); font-weight:700; font-size:18px; padding:10px 26px; border-radius:12px; border:2px solid var(--navy); text-decoration:none; margin:10px 8px 0; }
+  .who { margin:0 0 14px; }
+  .pickers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { border:1px solid #DDE4EA; border-radius:14px; padding:14px 18px 16px; }
+  .card h3 { margin:0 0 8px; font-size:19px; color:var(--navy); }
+  .card .ages { margin:12px 0 0; }
   .ages { font-size:15px; color:var(--muted); margin:14px 0 16px; line-height:1.8; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
   .steps li { background:#fff; border:1px solid #DDE4EA; border-radius:14px; padding:16px 18px; counter-increment:s; }
@@ -56,6 +61,8 @@
     .chips { gap:8px; }
     .chips li { padding:4px 14px; font-size:15px; }
     .ages { font-size:14.5px; }
+    .pickers { grid-template-columns:1fr; gap:12px; }
+    .card { padding:12px 16px 14px; }
     .steps { grid-template-columns:1fr; gap:10px; }
     .steps li { padding:14px 16px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
     .steps li::before { margin:2px 0 0; grid-row:span 2; }
@@ -78,19 +85,28 @@
 <main class="wrap">
   <section>
     <h2>لِمَن هي؟</h2>
-    <ul class="chips">
-      <li>المستوى الأوّل</li>
-      <li>المستوى الثاني</li>
-      <li>المستوى الثالث <small>(قيدَ الإعداد)</small></li>
-    </ul>
-    <p class="ages">يناسبُ المستوى الأوّلُ في الأغلبِ الأطفالَ من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالثُ من ١٣ فما فوق. وقد يختلفُ ذلك بحسبِ مستوى الطفلِ وفهمِه وقراءتِه، والمربّي أعلمُ بمَن يدرّسُه.</p>
-    <ul class="chips">
-      <li class="alt">نسخةُ الطلّاب</li>
-      <li class="alt">نسخةُ الطالبات</li>
-    </ul>
-    <p class="more"><a href="namudhaj.html">شاهِدْ نموذجًا من كلِّ نسخة ←</a></p>
+    <p class="who">لكلِّ مَن يدرّسُها: معلّمٍ أو معلّمةٍ في صفٍّ أو حلقة، أو أبٍ أو أمٍّ مع ولدِهما في البيت. وتختارُ لطلّابِك المستوى والنسخة.</p>
+    <div class="pickers">
+      <div class="card">
+        <h3>المستوى</h3>
+        <ul class="chips">
+          <li>الأوّل</li>
+          <li>الثاني</li>
+          <li>الثالث <small>(قيدَ الإعداد)</small></li>
+        </ul>
+        <p class="ages">يناسبُ المستوى الأوّلُ في الأغلبِ الأطفالَ من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالثُ من ١٣ فما فوق. وقد يختلفُ ذلك بحسبِ مستوى الطفلِ وفهمِه وقراءتِه، والمربّي أعلمُ بمَن يدرّسُه.</p>
+      </div>
+      <div class="card">
+        <h3>النسخة</h3>
+        <ul class="chips">
+          <li class="alt">الطلّاب</li>
+          <li class="alt">الطالبات</li>
+        </ul>
+        <p class="ages">الكرّاسةُ واحدة، وفي نسخةِ الطالباتِ سلمى مكانَ سامي، والخطابُ للطالبة، ولها ألوانُها.</p>
+      </div>
+    </div>
+    <p class="more"><a href="namudhaj.html">شاهِدْ كرّاسةَ الفاتحةِ نموذجًا ←</a></p>
   </section>
-
   <section>
     <h2>كيف تحصلُ عليها؟</h2>
     <ol class="steps">
