@@ -135,7 +135,7 @@
           <label><input type="radio" name="feed" value="back">الورقُ يدخلُ من الخلف <small>(يقفُ الورقُ في ظهرِ الطابعة)</small></label>
         </div>
         <div class="sub">
-          <label><input type="checkbox" id="gap" checked>اتركْ فراغًا ٥ مم في الوسط <small>(عندَ خطِّ الطيّ)</small></label>
+          <label><input type="checkbox" id="gap" checked>اتركْ فراغًا ٥ مم بين الصفحتَين <small>(عندَ خطِّ الطيّ)</small></label>
         </div>
       </fieldset>
 
@@ -204,7 +204,7 @@
     return sides;
   }
 
-  /* gap: الفراغُ بين الصفحةِ وخطِّ الطيّ. rotate: أيُّ الوجوهِ يُدارُ نصفَ دورة */
+  /* gap: الفراغُ بين الصفحةِ وخطِّ الطيّ (نصفُ ما بين الصفحتَين). rotate: أيُّ الوجوهِ يُدارُ نصفَ دورة */
   async function makeDoc(sides, gap, rotate) {
     var out = await PDFLib.PDFDocument.create();
     var need = [];
@@ -260,7 +260,7 @@
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault(); if (!bytes) return;
-    var single = val('printer') === 'single', gap = $('gap').checked ? 5 * MM : 0;
+    var single = val('printer') === 'single', gap = $('gap').checked ? 2.5 * MM : 0;   /* ٥ مم بين الصفحتَين، نصفُها عن كلِّ جانبٍ من خطِّ الطيّ */
     var sides = bookletSides(nPages), sheets = sides.length / 2;
     $('go').disabled = true; $('err').hidden = true;
     try {
