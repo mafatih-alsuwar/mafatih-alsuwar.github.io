@@ -40,8 +40,7 @@
   .stages > li::before { content:counter(m, arabic-indic); position:absolute; top:0; right:0; z-index:1; width:44px; height:44px; border-radius:50%;
          display:grid; place-items:center; background:var(--c); color:#fff; font-weight:700; font-size:21px; line-height:1; }
   .stages > li:not(:last-child)::after { content:""; position:absolute; top:22px; bottom:-22px; right:20px; width:4px; background:#E3D3AC; }
-  .stages h3 { margin:0 0 10px; color:var(--c); font-size:20px; line-height:1.4; }
-  .stages h3 small { display:block; font-size:15px; font-weight:400; color:var(--muted); }
+  .stages h3 { margin:0 0 12px; padding-top:8px; color:var(--c); font-size:20px; line-height:1.4; }
   .stages ol { display:flex; flex-wrap:wrap; gap:10px 0; overflow:hidden; }
   .stages ol li { position:relative; background:var(--b); color:var(--ink); border-radius:10px; padding:3px 14px; margin-inline-end:20px; font-weight:700; font-size:17px; }
   .stages ol li:not(:first-child)::before { content:""; position:absolute; top:50%; left:100%; width:20px; height:3px; margin-top:-1.5px; background:var(--c); opacity:.45; }
@@ -49,6 +48,7 @@
   @media (max-width:640px) {
     .stages > li { padding-right:54px; padding-bottom:22px; }
     .stages > li::before { width:38px; height:38px; font-size:19px; }
+    .stages h3 { padding-top:5px; }
     .stages > li:not(:last-child)::after { right:17px; }
     .stages ol li { font-size:16px; padding:2px 11px; margin-inline-end:14px; }
     .stages ol li:not(:first-child)::before { width:14px; }
@@ -86,12 +86,12 @@
     <h2>خطّةُ الدروس</h2>
     <p class="intro">سورةُ الفاتحةِ وسورُ جزءِ عمَّ في ستِّ مراحل، وهذا ترتيبُها في التدريس.</p>
     <ol class="stages">
-      <li class="s1"><h3><small>المرحلةُ الأولى</small>التمهيد</h3><ol><li>الفاتحة</li><li>الإخلاص</li><li>الفلق والناس</li><li>العصر</li><li>الكوثر</li></ol></li>
-      <li class="s2"><h3><small>المرحلةُ الثانية</small>النفسُ والمال</h3><ol><li>الضحى</li><li>الشرح</li><li>الماعون</li><li>الهمزة</li><li>التكاثر</li><li>التين</li></ol></li>
-      <li class="s3"><h3><small>المرحلةُ الثالثة</small>الوحيُ والدعوة</h3><ol><li>الفيل وقريش</li><li>المسد</li><li>الكافرون</li><li>العلق</li><li>القدر</li><li>البينة</li></ol></li>
-      <li class="s4"><h3><small>المرحلةُ الرابعة</small>القيامةُ والجزاء</h3><ol><li>الزلزلة</li><li>القارعة</li><li>الطارق</li><li>الانفطار</li><li>التكوير</li><li>الانشقاق</li></ol></li>
-      <li class="s5"><h3><small>المرحلةُ الخامسة</small>الطريقان</h3><ol><li>العاديات</li><li>الشمس</li><li>الليل</li><li>الأعلى</li><li>الغاشية</li><li>البلد</li></ol></li>
-      <li class="s6"><h3><small>المرحلةُ السادسة</small>السورُ الطِّوال</h3><ol><li>البروج</li><li>الفجر</li><li>عبس</li><li>المطففين</li><li>النبأ</li><li>النازعات</li><li>النصر</li></ol></li>
+      <li class="s1"><h3>المرحلةُ الأولى</h3><ol><li>الفاتحة</li><li>الإخلاص</li><li>الفلق والناس</li><li>العصر</li><li>الكوثر</li></ol></li>
+      <li class="s2"><h3>المرحلةُ الثانية</h3><ol><li>الضحى</li><li>الشرح</li><li>الماعون</li><li>الهمزة</li><li>التكاثر</li><li>التين</li></ol></li>
+      <li class="s3"><h3>المرحلةُ الثالثة</h3><ol><li>الفيل وقريش</li><li>المسد</li><li>الكافرون</li><li>العلق</li><li>القدر</li><li>البينة</li></ol></li>
+      <li class="s4"><h3>المرحلةُ الرابعة</h3><ol><li>الزلزلة</li><li>القارعة</li><li>الطارق</li><li>الانفطار</li><li>التكوير</li><li>الانشقاق</li></ol></li>
+      <li class="s5"><h3>المرحلةُ الخامسة</h3><ol><li>العاديات</li><li>الشمس</li><li>الليل</li><li>الأعلى</li><li>الغاشية</li><li>البلد</li></ol></li>
+      <li class="s6"><h3>المرحلةُ السادسة</h3><ol><li>البروج</li><li>الفجر</li><li>عبس</li><li>المطففين</li><li>النبأ</li><li>النازعات</li><li>النصر</li></ol></li>
     </ol>
   </section>
 
