@@ -30,7 +30,28 @@
   .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:19px; padding:12px 34px; border-radius:12px; box-shadow:0 3px 0 #163a5b; }
   .note { font-size:15px; color:var(--muted); margin:10px 0 0; }
   footer { border-top:1px solid #DDE4EA; color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
+  .jump { margin:6px 0 0; font-weight:700; font-size:17px; }
+  .jump a { color:var(--navy); }
+  .plan { padding-top:26px; scroll-margin-top:10px; }
+  .intro { margin:0 0 22px; }
+  .stages, .stages ol { list-style:none; margin:0; padding:0; }
+  .stages { counter-reset:m; }
+  .stages > li { counter-increment:m; position:relative; padding:0 64px 26px 0; }
+  .stages > li::before { content:counter(m, arabic-indic); position:absolute; top:0; right:0; z-index:1; width:44px; height:44px; border-radius:50%;
+         display:grid; place-items:center; background:var(--c); color:#fff; font-weight:700; font-size:21px; line-height:1; }
+  .stages > li:not(:last-child)::after { content:""; position:absolute; top:22px; bottom:-22px; right:20px; width:4px; background:#E3D3AC; }
+  .stages h3 { margin:0 0 10px; color:var(--c); font-size:20px; line-height:1.4; }
+  .stages h3 small { display:block; font-size:15px; font-weight:400; color:var(--muted); }
+  .stages ol { display:flex; flex-wrap:wrap; gap:10px 0; }
+  .stages ol li { position:relative; background:var(--b); color:var(--ink); border-radius:10px; padding:3px 14px; margin-inline-end:20px; font-weight:700; font-size:17px; }
+  .stages ol li:not(:last-child)::after { content:""; position:absolute; top:50%; right:100%; width:20px; height:3px; margin-top:-1.5px; background:var(--c); opacity:.45; }
+  .s1,.s4 { --c:#1F4E79; --b:#E9F0F7; } .s2,.s5 { --c:#4A6741; --b:#ECF2E9; } .s3,.s6 { --c:#8A6414; --b:#FBF3E4; }
   @media (max-width:640px) {
+    .stages > li { padding-right:54px; padding-bottom:22px; }
+    .stages > li::before { width:38px; height:38px; font-size:19px; }
+    .stages > li:not(:last-child)::after { right:17px; }
+    .stages ol li { font-size:16px; padding:2px 11px; margin-inline-end:14px; }
+    .stages ol li:not(:last-child)::after { width:14px; }
     body { font-size:17px; line-height:1.8; }
     .wrap { padding:0 26px; }
     h1 { font-size:28px; }
@@ -46,8 +67,10 @@
   <a class="back" href="./">→ مفاتيحُ السُّوَر</a>
   <h1>نموذجٌ: سورةُ الفاتحة</h1>
   <p class="lead">كرّاسةُ الفاتحةِ كاملةً كما تصلُك، فاخترِ النسخةَ والمستوى.</p>
+  <p class="jump"><a href="#khutta">خطّةُ الدروس: المراحلُ وترتيبُ السور ↓</a></p>
 </div></header>
 <main class="wrap">
+  <div class="sample">
   <div class="pick">
     <div class="grp"><span>الطلّاب</span><button data-b="boys-1">الأوّل</button><button data-b="boys-2">الثاني</button></div>
     <div class="grp"><span>الطالبات</span><button data-b="girls-1">الأوّل</button><button data-b="girls-2">الثاني</button></div>
@@ -56,6 +79,21 @@
 <section class="book" id="boys-2" hidden><h2>كرّاساتُ الطلّاب: المستوى الثاني</h2><div class="pages"><a href="assets/namudhaj/boys-2-1.jpg"><img src="assets/namudhaj/boys-2-1.jpg" alt="صفحة ١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-2.jpg"><img src="assets/namudhaj/boys-2-2.jpg" alt="صفحة ٢" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-3.jpg"><img src="assets/namudhaj/boys-2-3.jpg" alt="صفحة ٣" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-4.jpg"><img src="assets/namudhaj/boys-2-4.jpg" alt="صفحة ٤" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-5.jpg"><img src="assets/namudhaj/boys-2-5.jpg" alt="صفحة ٥" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-6.jpg"><img src="assets/namudhaj/boys-2-6.jpg" alt="صفحة ٦" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-7.jpg"><img src="assets/namudhaj/boys-2-7.jpg" alt="صفحة ٧" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-8.jpg"><img src="assets/namudhaj/boys-2-8.jpg" alt="صفحة ٨" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-9.jpg"><img src="assets/namudhaj/boys-2-9.jpg" alt="صفحة ٩" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-10.jpg"><img src="assets/namudhaj/boys-2-10.jpg" alt="صفحة ١٠" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-11.jpg"><img src="assets/namudhaj/boys-2-11.jpg" alt="صفحة ١١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/boys-2-12.jpg"><img src="assets/namudhaj/boys-2-12.jpg" alt="صفحة ١٢" loading="lazy" width="642" height="909"></a></div></section>
 <section class="book" id="girls-1" hidden><h2>كرّاساتُ الطالبات: المستوى الأوّل</h2><div class="pages"><a href="assets/namudhaj/girls-1-1.jpg"><img src="assets/namudhaj/girls-1-1.jpg" alt="صفحة ١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-2.jpg"><img src="assets/namudhaj/girls-1-2.jpg" alt="صفحة ٢" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-3.jpg"><img src="assets/namudhaj/girls-1-3.jpg" alt="صفحة ٣" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-4.jpg"><img src="assets/namudhaj/girls-1-4.jpg" alt="صفحة ٤" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-5.jpg"><img src="assets/namudhaj/girls-1-5.jpg" alt="صفحة ٥" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-6.jpg"><img src="assets/namudhaj/girls-1-6.jpg" alt="صفحة ٦" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-7.jpg"><img src="assets/namudhaj/girls-1-7.jpg" alt="صفحة ٧" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-8.jpg"><img src="assets/namudhaj/girls-1-8.jpg" alt="صفحة ٨" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-9.jpg"><img src="assets/namudhaj/girls-1-9.jpg" alt="صفحة ٩" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-10.jpg"><img src="assets/namudhaj/girls-1-10.jpg" alt="صفحة ١٠" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-11.jpg"><img src="assets/namudhaj/girls-1-11.jpg" alt="صفحة ١١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-1-12.jpg"><img src="assets/namudhaj/girls-1-12.jpg" alt="صفحة ١٢" loading="lazy" width="642" height="909"></a></div></section>
 <section class="book" id="girls-2" hidden><h2>كرّاساتُ الطالبات: المستوى الثاني</h2><div class="pages"><a href="assets/namudhaj/girls-2-1.jpg"><img src="assets/namudhaj/girls-2-1.jpg" alt="صفحة ١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-2.jpg"><img src="assets/namudhaj/girls-2-2.jpg" alt="صفحة ٢" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-3.jpg"><img src="assets/namudhaj/girls-2-3.jpg" alt="صفحة ٣" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-4.jpg"><img src="assets/namudhaj/girls-2-4.jpg" alt="صفحة ٤" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-5.jpg"><img src="assets/namudhaj/girls-2-5.jpg" alt="صفحة ٥" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-6.jpg"><img src="assets/namudhaj/girls-2-6.jpg" alt="صفحة ٦" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-7.jpg"><img src="assets/namudhaj/girls-2-7.jpg" alt="صفحة ٧" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-8.jpg"><img src="assets/namudhaj/girls-2-8.jpg" alt="صفحة ٨" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-9.jpg"><img src="assets/namudhaj/girls-2-9.jpg" alt="صفحة ٩" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-10.jpg"><img src="assets/namudhaj/girls-2-10.jpg" alt="صفحة ١٠" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-11.jpg"><img src="assets/namudhaj/girls-2-11.jpg" alt="صفحة ١١" loading="lazy" width="642" height="909"></a><a href="assets/namudhaj/girls-2-12.jpg"><img src="assets/namudhaj/girls-2-12.jpg" alt="صفحة ١٢" loading="lazy" width="642" height="909"></a></div></section>
+
+  </div>
+
+  <section class="plan" id="khutta">
+    <h2>خطّةُ الدروس</h2>
+    <p class="intro">سورةُ الفاتحةِ وسورُ جزءِ عمَّ في ستِّ مراحل، وهذا ترتيبُها في التدريس.</p>
+    <ol class="stages">
+      <li class="s1"><h3><small>المرحلةُ الأولى</small>التمهيد</h3><ol><li>الفاتحة</li><li>الإخلاص</li><li>الفلق والناس</li><li>العصر</li><li>الكوثر</li></ol></li>
+      <li class="s2"><h3><small>المرحلةُ الثانية</small>النفسُ والمال</h3><ol><li>الضحى</li><li>الشرح</li><li>الماعون</li><li>الهمزة</li><li>التكاثر</li><li>التين</li></ol></li>
+      <li class="s3"><h3><small>المرحلةُ الثالثة</small>الوحيُ والدعوة</h3><ol><li>الفيل وقريش</li><li>المسد</li><li>الكافرون</li><li>العلق</li><li>القدر</li><li>البينة</li></ol></li>
+      <li class="s4"><h3><small>المرحلةُ الرابعة</small>القيامةُ والجزاء</h3><ol><li>الزلزلة</li><li>القارعة</li><li>الطارق</li><li>الانفطار</li><li>التكوير</li><li>الانشقاق</li></ol></li>
+      <li class="s5"><h3><small>المرحلةُ الخامسة</small>الطريقان</h3><ol><li>العاديات</li><li>الشمس</li><li>الليل</li><li>الأعلى</li><li>الغاشية</li><li>البلد</li></ol></li>
+      <li class="s6"><h3><small>المرحلةُ السادسة</small>السورُ الطِّوال</h3><ol><li>البروج</li><li>الفجر</li><li>عبس</li><li>المطففين</li><li>النبأ</li><li>النازعات</li><li>النصر</li></ol></li>
+    </ol>
+  </section>
 
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدِّمْ طلبَك</a>
     <p class="note">يلزمُك حسابُ Google.</p>
