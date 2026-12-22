@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تطبعُ ملفّاتِ مفاتيحِ السُّوَر؟</title>
+<meta name="description" content="ما في مجلّدِ المرحلةِ من ملفّات، وكيف يُطبَعُ كلٌّ منها، وأداةٌ تجهّزُ الكرّاسةَ للطباعةِ كتيّبًا يُطوى.">
+<style>
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
+  :root { --navy:#1F4E79; --ink:#12212E; --green:#4A6741; --gold:#C9A34E; --cream:#FBF3E4; --sky:#E9F0F7; --muted:#5b6773; --line:#DDE4EA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { background:var(--cream); border-bottom:4px solid var(--gold); padding-block:26px 20px; }
+  .back { color:var(--navy); font-weight:700; text-decoration:none; font-size:16px; }
+  h1 { font-weight:700; color:var(--navy); font-size:34px; line-height:1.3; margin:6px 0 4px; }
+  .lead { margin:0; }
+  section { padding:30px 0 4px; }
+  h2 { font-weight:700; color:var(--navy); font-size:26px; margin:0 0 16px; }
+  h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
+  .files { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; }
+  .files li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; }
+  .files h3 { margin:0 0 2px; font-size:20px; color:var(--navy); }
+  .files .for { margin:0 0 8px; font-weight:700; color:var(--green); font-size:16px; }
+  .files p { margin:0; font-size:16.5px; line-height:1.85; }
+  .files p + p { margin-top:6px; }
+  .tag { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; font-size:14.5px; border-radius:999px; padding:0 12px; margin-top:10px; }
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px; padding:0; list-style:none; counter-reset:s; }
+  .how li { text-align:center; font-size:16.5px; line-height:1.8; counter-increment:s; }
+  .how svg { display:block; width:100%; max-width:190px; height:auto; margin:0 auto 6px; }
+  .how b { display:block; color:var(--navy); }
+  .how b::before { content:counter(s, arabic-indic) " · "; color:var(--gold); }
+  .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:34px; }
+  .tool { background:#fff; border:1px solid #E1E8EE; border-radius:14px; padding:6px 20px 20px; }
+  fieldset { border:0; margin:20px 0 0; padding:0; min-width:0; }
+  legend { padding:0; font-weight:700; color:var(--navy); font-size:19px; }
+  legend span { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#fff; margin-inline-end:8px; font-size:17px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .opt { display:block; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; line-height:1.7; }
+  .opt:has(input:checked) { border-color:var(--navy); background:var(--sky); }
+  .opt input { accent-color:var(--navy); margin-inline-end:6px; width:17px; height:17px; vertical-align:-2px; }
+  .opt b { color:var(--navy); }
+  .opt small { display:block; color:var(--muted); font-size:15px; }
+  .sub { margin:10px 0 0; font-size:16.5px; }
+  .sub label { display:block; cursor:pointer; }
+  .sub input[type=checkbox], .sub input[type=radio] { accent-color:var(--navy); width:17px; height:17px; vertical-align:-2px; margin-inline-end:6px; }
+  .sub small { color:var(--muted); font-size:15px; }
+  .pick { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:10px; }
+  .fbtn { display:inline-block; border:2px solid var(--navy); color:var(--navy); font-weight:700; border-radius:12px; padding:6px 22px; cursor:pointer; background:#fff; }
+  .fbtn:focus-within { outline:2px solid var(--gold); outline-offset:2px; }
+  .fbtn input { position:absolute; opacity:0; width:1px; height:1px; }
+  #fname { color:var(--muted); font-size:16px; overflow-wrap:anywhere; }
+  .range { margin-top:10px; font-size:16.5px; }
+  .range input { font:inherit; width:4.2em; text-align:center; border:1px solid #C9D3DC; border-radius:10px; padding:2px 6px; margin-inline:6px; }
+  .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font:inherit; font-weight:700; font-size:19px; padding:10px 34px; border:0; border-radius:12px; box-shadow:0 3px 0 #163a5b; cursor:pointer; }
+  .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #163a5b; }
+  .btn[disabled] { background:#9fb1c2; box-shadow:none; cursor:default; }
+  .go { margin-top:20px; }
+  .out { margin-top:18px; background:#ECF2E9; border-radius:12px; padding:14px 18px 16px; }
+  .out[hidden], .err[hidden], [hidden] { display:none; }
+  .out p { margin:0 0 8px; }
+  .out .ok { font-weight:700; color:var(--green); }
+  .out .dl { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 12px; }
+  .out .dl a { background:var(--green); box-shadow:0 3px 0 #364d30; font-size:17px; padding:8px 24px; }
+  .out ol { margin:0; padding-inline-start:1.4em; font-size:16.5px; }
+  .err { margin-top:16px; background:#FBECEA; color:#8C3A30; border-radius:12px; padding:12px 18px; font-weight:700; }
+  .priv { font-size:15.5px; color:var(--muted); margin:14px 0 0; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
+  @media (max-width:640px) {
+    body { font-size:17px; line-height:1.8; }
+    .wrap { padding:0 26px; }
+    h1 { font-size:28px; }
+    .lead { font-size:16px; }
+    h2 { font-size:23px; margin-bottom:14px; }
+    .files { grid-template-columns:1fr; gap:12px; }
+    .how { gap:8px; }
+    .how li { font-size:15px; }
+    .opts { grid-template-columns:1fr; }
+    .tool { padding:4px 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="./">→ مفاتيحُ السُّوَر</a>
+  <h1>كيف تطبعُ الملفّات؟</h1>
+  <p class="lead">في مجلّدِ كلِّ مرحلةٍ ثلاثةُ أنواعٍ من الملفّات، ولكلِّ نوعٍ طريقةٌ في الطباعة.</p>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>ما في المجلّد؟</h2>
+    <ul class="files">
+      <li>
+        <h3>الكرّاسة</h3>
+        <p class="for">لكلِّ طالبٍ نسخة</p>
+        <p>اثنتا عشرةَ صفحةً صغيرة، تُطبَعُ على ثلاثِ ورقاتِ A4 من الوجهَين، ثمّ تُطوى من وسطِها فتصيرُ كتيّبًا.</p>
+        <p>والأحسنُ لها ورقٌ سميكٌ قليلًا، نحوَ ١٢٠ غرامًا.</p>
+        <span class="tag">جهِّزْها بالأداةِ أدناه</span>
+      </li>
+      <li>
+        <h3>ملحقُ المربّي</h3>
+        <p class="for">لك أنت، لا للطالب</p>
+        <p>ورقةٌ واحدةٌ تقرؤُها قبلَ الدرس. اطبعْها كما هي على ورقةِ A4 عاديّة.</p>
+        <span class="tag">لا تحتاجُ إلى الأداة</span>
+      </li>
+      <li>
+        <h3>جدولُ المفاتيح</h3>
+        <p class="for">لكلِّ طالبٍ ورقةٌ في كلِّ مرحلة</p>
+        <p>ورقةٌ بنصفِ حجمِ A4 فيها مفاتيحُ سُوَرِ المرحلة. وهي في المستوى الأوّلِ صفحتانِ في بعضِ المراحل، فتُطبَعانِ على وجهَي الورقة.</p>
+        <span class="tag">جهِّزْه بالأداةِ أدناه</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>كيف تصيرُ الكرّاسةُ كتيّبًا؟</h2>
+    <ol class="how">
+      <li>
+        <svg viewBox="0 0 190 120" aria-hidden="true">
+          <rect x="52" y="14" width="86" height="92" rx="4" fill="#fff" stroke="#1F4E79" stroke-width="2.5"/>
+          <path d="M66 36h58M66 50h58M66 64h58M66 78h36" stroke="#C9A34E" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <b>جهِّزِ الملفّ</b>تضعُ الأداةُ كلَّ صفحتَين متجاورتَين في مكانِهما الصحيح.
+      </li>
+      <li>
+        <svg viewBox="0 0 190 120" aria-hidden="true">
+          <rect x="34" y="34" width="130" height="66" rx="4" fill="#E9F0F7" stroke="#1F4E79" stroke-width="2"/>
+          <rect x="28" y="27" width="130" height="66" rx="4" fill="#E9F0F7" stroke="#1F4E79" stroke-width="2"/>
+          <rect x="22" y="20" width="130" height="66" rx="4" fill="#fff" stroke="#1F4E79" stroke-width="2.5"/>
+          <path d="M87 20v66" stroke="#1F4E79" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M33 36h42M33 48h42M33 60h26M99 36h42M99 48h42M99 60h26" stroke="#C9A34E" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <b>اطبعْ</b>ثلاثُ ورقاتٍ من الوجهَين، وفي كلِّ وجهٍ صفحتان.
+      </li>
+      <li>
+        <svg viewBox="0 0 190 120" aria-hidden="true">
+          <path d="M96 22 150 14v84l-54 8z" fill="#E9F0F7" stroke="#1F4E79" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M96 22 42 14v84l54 8z" fill="#fff" stroke="#1F4E79" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M54 34 84 38M54 48 84 52M54 62 74 65" stroke="#C9A34E" stroke-width="4" stroke-linecap="round"/>
+          <path d="M108 38 138 34M108 52 138 48M108 65 128 62" stroke="#C9A34E" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <b>اطوِ</b>ضعِ الأوراقَ الثلاثَ بعضَها فوقَ بعضٍ كما خرجَت، واطوِها معًا من وسطِها.
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" id="adat">
+    <h2>أداةُ تجهيزِ الطباعة</h2>
+    <form class="tool" id="f">
+      <fieldset>
+        <legend><span>١</span>ماذا تطبع؟</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="what" value="kutayyib" checked><b>كرّاسة</b><small>كتيّبٌ يُطوى من وسطِه</small></label>
+          <label class="opt"><input type="radio" name="what" value="jadwal"><b>جدولُ المفاتيح</b><small>نسختانِ في الورقة، تُقَصُّ من وسطِها</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>٢</span>اخترِ الملفّ</legend>
+        <div class="pick">
+          <label class="fbtn"><input type="file" id="file" accept="application/pdf,.pdf">اخترْ ملفَّ PDF</label>
+          <span id="fname">نزِّلِ الملفَّ من مجلّدِك إلى جهازِك أوّلًا، ثمّ اخترْه هنا.</span>
+        </div>
+        <div class="range" id="range" hidden>
+          <label>اطبعْ من الصفحةِ<input type="number" id="from" min="1" value="1" inputmode="numeric"></label>
+          <label>إلى الصفحةِ<input type="number" id="to" min="1" value="1" inputmode="numeric"></label>
+          <br><small style="color:var(--muted);font-size:15px">هي صفحةُ مرحلتِك من الجدول، أو صفحتاها. وكلُّ صفحتَين تُطبَعانِ على وجهَي ورقةٍ واحدة.</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>٣</span>طابعتُك</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="printer" value="duplex" checked><b>تطبعُ على الوجهَين وحدَها</b><small>تقلبُ الورقةَ من غيرِ أن تمسَّها</small></label>
+          <label class="opt"><input type="radio" name="printer" value="single"><b>تطبعُ على وجهٍ واحد</b><small>تعيدُ الأوراقَ إليها بيدِك</small></label>
+        </div>
+        <div class="sub" id="sub-duplex">
+          <label><input type="radio" name="flip" value="long" checked>القلبُ على الحافّةِ الطويلة <small>(وهو المعتادُ في الطابعات، فاتركْه إن لم تعرف)</small></label>
+          <label><input type="radio" name="flip" value="short">القلبُ على الحافّةِ القصيرة</label>
+        </div>
+        <div class="sub" id="sub-single" hidden>
+          <label><input type="checkbox" id="rev">اعكسْ ترتيبَ الوجهِ الثاني <small>(إن كانت آخرُ ورقةٍ خرجَت هي أوّلَ ورقةٍ تدخلُ حين تعيدُ الأوراق)</small></label>
+        </div>
+      </fieldset>
+
+      <div class="go"><button class="btn" type="submit" id="go" disabled>جهِّزْ ملفَّ الطباعة</button></div>
+      <p class="err" id="err" hidden></p>
+      <div class="out" id="out" hidden>
+        <p class="ok" id="ok"></p>
+        <div class="dl" id="dl"></div>
+        <ol id="steps"></ol>
+      </div>
+      <p class="priv">ملفُّك لا يُرفَعُ إلى أيِّ مكان: الأداةُ تعملُ في متصفّحِك وعلى جهازِك وحدَه.</p>
+    </form>
+  </section>
+</main>
+<footer>مفاتيحُ السُّوَر</footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A4W = 841.89, A4H = 595.28, HALF = A4W / 2;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('f'), fileIn = $('file'), bytes = null, baseName = '', nPages = 0;
+  var ar = function (n) { return Number(n).toLocaleString('ar-EG', { useGrouping: false }); };
+  var val = function (name) { return form.elements[name].value; };
+
+  /* ترتيبُ الكتيّبِ العربيّ: يُفتَحُ من اليمين، فالغلافُ في النصفِ الأيسرِ من ظاهرِ الورقةِ الأولى.
+     كلُّ وجهٍ: [الصفحةُ اليسرى، الصفحةُ اليمنى]، والرقمُ من ١، وما زادَ على عددِ الصفحاتِ فارغ. */
+  function bookletSides(n) {
+    var N = Math.ceil(n / 4) * 4, sides = [];
+    for (var i = 0; i < N / 4; i++) {
+      sides.push([2 * i + 1, N - 2 * i]);       /* وجهُ الورقة */
+      sides.push([N - 2 * i - 1, 2 * i + 2]);   /* ظهرُها */
+    }
+    return sides;
+  }
+  /* جدولُ المفاتيح: الصفحةُ نفسُها مرّتَين في كلِّ وجه، وكلُّ صفحتَين على وجهَي ورقة */
+  function twinSides(from, to) {
+    var sides = [];
+    for (var p = from; p <= to; p++) sides.push([p, p]);
+    if (sides.length % 2 && sides.length > 1) sides.push([0, 0]);
+    return sides;
+  }
+
+  async function makeDoc(sides, rotateBacks, backFlags) {
+    var out = await PDFLib.PDFDocument.create();
+    var need = [];
+    sides.forEach(function (s) { s.forEach(function (p) { if (p >= 1 && p <= nPages && need.indexOf(p) < 0) need.push(p); }); });
+    var emb = need.length ? await out.embedPdf(bytes, need.map(function (p) { return p - 1; })) : [];
+    var get = function (p) { var i = need.indexOf(p); return i < 0 ? null : emb[i]; };
+    sides.forEach(function (s, k) {
+      var page = out.addPage([A4W, A4H]);
+      var rot = rotateBacks && backFlags[k];
+      s.forEach(function (p, slot) {
+        var e = get(p); if (!e) return;
+        var sc = Math.min(HALF / e.width, A4H / e.height);
+        var w = e.width * sc, h = e.height * sc;
+        var x = slot * HALF + (HALF - w) / 2, y = (A4H - h) / 2;
+        if (rot) page.drawPage(e, { x: A4W - x, y: A4H - y, xScale: sc, yScale: sc, rotate: PDFLib.degrees(180) });
+        else page.drawPage(e, { x: x, y: y, xScale: sc, yScale: sc });
+      });
+    });
+    out.setTitle(baseName + ' (للطباعة)');
+    return out.save();
+  }
+
+  function link(data, name, label) {
+    var a = document.createElement('a');
+    a.className = 'btn'; a.textContent = label; a.download = name;
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
+    return a;
+  }
+  function fail(msg) { $('err').textContent = msg; $('err').hidden = false; $('out').hidden = true; }
+
+  function refresh() {
+    var jadwal = val('what') === 'jadwal', single = val('printer') === 'single';
+    $('range').hidden = !jadwal || !bytes;
+    $('sub-duplex').hidden = single; $('sub-single').hidden = !single;
+    $('go').disabled = !bytes;
+    $('out').hidden = true; $('err').hidden = true;
+  }
+  form.addEventListener('change', function (e) { if (e.target !== fileIn) refresh(); });
+
+  fileIn.addEventListener('change', async function () {
+    var f = fileIn.files[0]; bytes = null; nPages = 0;
+    if (!f) { refresh(); return; }
+    try {
+      var buf = new Uint8Array(await f.arrayBuffer());
+      var doc = await PDFLib.PDFDocument.load(buf);
+      nPages = doc.getPageCount(); bytes = buf;
+      baseName = f.name.replace(/\.pdf$/i, '');
+      $('fname').textContent = f.name + ' · ' + ar(nPages) + (nPages > 10 ? ' صفحة' : nPages > 2 ? ' صفحات' : nPages === 2 ? ' صفحتان' : ' صفحة');
+      $('from').max = $('to').max = nPages; $('from').value = 1; $('to').value = Math.min(nPages, 1);
+      refresh();
+    } catch (err) {
+      $('fname').textContent = f.name;
+      refresh();
+      fail('لم أستطعْ قراءةَ هذا الملفّ. تأكّدْ أنّه ملفُّ PDF نزّلتَه من مجلّدِك كما هو.');
+    }
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault(); if (!bytes) return;
+    var jadwal = val('what') === 'jadwal', single = val('printer') === 'single';
+    var sides;
+    if (jadwal) {
+      var a = parseInt($('from').value, 10), b = parseInt($('to').value, 10);
+      if (!(a >= 1 && b >= a && b <= nPages)) { fail('رقمُ الصفحةِ خارجَ الملفّ: فيه ' + ar(nPages) + ' من الصفحات.'); return; }
+      sides = twinSides(a, b);
+    } else sides = bookletSides(nPages);
+    var oneSided = sides.length === 1;
+    var sheets = Math.ceil(sides.length / 2);
+    $('go').disabled = true; $('err').hidden = true;
+    try {
+      var dl = $('dl'), steps = []; dl.textContent = '';
+      var isBack = sides.map(function (_, k) { return k % 2 === 1; });
+      if (!single || oneSided) {
+        var data = await makeDoc(sides, !single && val('flip') === 'long', isBack);
+        dl.appendChild(link(data, baseName + '_للطباعة.pdf', 'نزِّلْ ملفَّ الطباعة'));
+        steps.push('افتحِ الملفَّ واطبعْه على ورقِ A4' + (oneSided ? '' : '، واخترْ في نافذةِ الطباعةِ «على الوجهَين»') + '.');
+      } else {
+        var fronts = sides.filter(function (_, k) { return k % 2 === 0; });
+        var backs = sides.filter(function (_, k) { return k % 2 === 1; });
+        if ($('rev').checked) backs.reverse();
+        dl.appendChild(link(await makeDoc(fronts, false, []), baseName + '_للطباعة_١-الوجه-الأول.pdf', '١ · نزِّلِ الوجهَ الأوّل'));
+        dl.appendChild(link(await makeDoc(backs, false, []), baseName + '_للطباعة_٢-الوجه-الثاني.pdf', '٢ · نزِّلِ الوجهَ الثاني'));
+        steps.push('اطبعِ الملفَّ الأوّلَ على ورقِ A4.');
+        steps.push('أعِدِ الأوراقَ إلى الطابعةِ ليُطبَعَ وجهُها الأبيض، ثمّ اطبعِ الملفَّ الثاني.');
+        steps.push('جرِّبْ أوّلَ مرّةٍ على ورقٍ عاديّ: فإن جاءَ ظهرُ الورقةِ مقلوبًا فأدِرِ الأوراقَ نصفَ دورةٍ قبلَ إعادتِها، وإن جاءَت الصفحاتُ في غيرِ أوراقِها فاعكسِ الترتيبَ في الخطوةِ ٣ أعلاه.');
+      }
+      steps.push('اخترْ في نافذةِ الطباعةِ «الحجمَ الفعليّ» أو ١٠٠٪، لا «ملاءمةَ الصفحة».');
+      if (!single && !oneSided) steps.push('إن جاءَ ظهرُ الورقةِ مقلوبًا فغيِّرِ القلبَ في الخطوةِ ٣ أعلاه إلى الحافّةِ ' + (val('flip') === 'long' ? 'القصيرة' : 'الطويلة') + '، وجهِّزِ الملفَّ من جديد.');
+      steps.push(jadwal ? 'قُصَّ كلَّ ورقةٍ من وسطِها، فتخرجَ منها نسختانِ لطالبَين.'
+                        : 'ضعِ الأوراقَ بعضَها فوقَ بعضٍ كما خرجَت، والغلافُ إلى الخارج، واطوِها معًا من وسطِها. وإن شئتَ فثبِّتْها بدبّوسَين في خطِّ الطيّ.');
+      $('ok').textContent = 'ملفُّ الطباعةِ جاهز: ' + (sheets === 1 ? 'ورقةُ A4 واحدة' : sheets === 2 ? 'ورقتا A4' : ar(sheets) + ' ورقاتِ A4') +
+        (jadwal ? '' : ' لكلِّ كرّاسة') + '.';
+      $('steps').textContent = '';
+      steps.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('steps').appendChild(li); });
+      $('out').hidden = false;
+      $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      fail('تعذّرَ تجهيزُ الملفّ. جرِّبْ متصفّحًا آخر، أو راسِلْني من الصفحةِ الرئيسة.');
+    }
+    $('go').disabled = false;
+  });
+
+  window.__imposition = { bookletSides: bookletSides, twinSides: twinSides };
+  refresh();
+})();
+</script>
+</body>
+</html>
