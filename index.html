@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<meta name="description" content="كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ. غايتُها أن يتربّى الناشئةُ على معاني القرآن، فيخرجوا من كلِّ سورةٍ بمفاتيحِها، وهي المعاني التي تدورُ عليها.">
+<meta name="description" content="كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ للناشئة، تُقرّبُ إليهم معانيَها بأسلوبٍ تفاعليّ، وتقفُ بهم على مفاتيحِ كلِّ سورة، ليفهموا كلامَ اللهِ ويتربَّوا عليه.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
@@ -91,6 +91,17 @@
   .goal { margin:8px 0 0; font-size:19px; line-height:1.9; max-width:25em; text-wrap:balance; }
   .goal b { color:var(--navy); }
   @media (max-width:640px) { .lead { font-size:20px; } .goal { font-size:17px; margin-top:6px; } }
+  .faq details { border:1px solid #DDE4EA; border-radius:14px; margin-bottom:10px; padding:0 18px; }
+  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+         padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--gold); border-width:0 3px 3px 0;
+         transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
+  .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
+  .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+  .faq p { margin:0 0 14px; }
+  .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
+  @media (max-width:640px) { .faq details { padding:0 16px; } .faq summary { font-size:18px; } }
   .band .cta { padding:26px 0 0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
@@ -101,8 +112,8 @@
   <div class="wrap hero">
     <div class="txt">
       <h1>مفاتيحُ السُّوَر</h1>
-      <p class="lead">كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ</p>
-      <p class="goal">غايتُها أن يتربّى الناشئةُ على معاني القرآن، فيخرجوا من كلِّ سورةٍ <b>بمفاتيحِها</b>، وهي المعاني التي تدورُ عليها.</p>
+      <p class="lead">كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ للناشئة</p>
+      <p class="goal">تُقرّبُ إليهم معانيَها بأسلوبٍ تفاعليّ، وتقفُ بهم على <b>مفاتيحِ</b> كلِّ سورة، ليفهموا كلامَ اللهِ ويتربَّوا عليه.</p>
     </div>
     <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
   </div>
@@ -156,6 +167,27 @@
     </div>
   </section>
 
+  <section class="faq">
+    <h2>أسئلةٌ عن الكرّاسات</h2>
+    <details>
+      <summary>ما غايتُها؟</summary>
+      <p>غايتُها أن يفهمَ الناشئةُ معانيَ القرآنِ ويتربَّوا عليها، وذلك من خلالِ سورِ جزءِ عمَّ التي يحفظونها غالبًا.</p>
+    </details>
+    <details>
+      <summary>لِمَ سُمّيَت «مفاتيحَ السُّوَر»؟</summary>
+      <p>لأنّ في كلِّ سورةٍ معانيَ مهمّةً هي مفاتيحُها، وإدراكُ هذه المفاتيحِ يفتحُ أبوابًا من العلمِ باللهِ تعالى، وفهمِ كلامِه ومرادِه.</p>
+    </details>
+    <details>
+      <summary>ما الكرّاسة؟</summary>
+      <p>الكرّاسةُ وسيلةٌ لتقريبِ معاني السورة، صيغَتْ بأسلوبٍ تفاعليٍّ جذّابٍ يناسبُ كلَّ مرحلةٍ عمريّة. وهي تُسهّلُ على المربّي إلقاءَ الدرس، وعلى الطالبِ المتابعةَ والمذاكرة.</p>
+    </details>
+    <details>
+      <summary>ما مصادرُها؟</summary>
+      <p>للتفسيرِ ثلاثةُ مصادر:</p>
+      <ul><li>«تفسيرُ جزءِ عمَّ» لابنِ عثيمين</li><li>«تيسيرُ الكريمِ الرحمن» للسعديّ</li><li>«تفسيرُ القرآنِ العظيم» لابنِ كثير</li></ul>
+      <p>والأحاديثُ من الصحيحَينِ وكتبِ السنن، ولا يُذكَرُ فيها حديثٌ ضعيف.</p>
+    </details>
+  </section>
 
   <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصلْ معي</button></div>
   <section class="contact" id="tawasul" hidden>
