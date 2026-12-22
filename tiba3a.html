@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كيف تطبعُ ملفّاتِ مفاتيحِ السُّوَر؟</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="ما في مجلّدِ المرحلةِ من ملفّات، وكيف يُطبَعُ كلٌّ منها، وأداةٌ تجهّزُ الكرّاسةَ للطباعةِ كتيّبًا يُطوى.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
@@ -31,6 +32,10 @@
   .how svg { display:block; width:100%; max-width:190px; height:auto; margin:0 auto 6px; }
   .how b { display:block; color:var(--navy); }
   .how b::before { content:counter(s, arabic-indic) " · "; color:var(--gold); }
+  .staple { display:grid; grid-template-columns:230px 1fr; gap:22px; align-items:center; background:var(--cream); border-radius:14px; padding:14px 22px; margin-top:22px; }
+  .staple svg { display:block; width:100%; height:auto; }
+  .staple p { margin:0; font-size:16.5px; line-height:1.85; }
+  .staple b { display:block; color:var(--navy); font-size:18px; }
   .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:34px; }
   .tool { background:#fff; border:1px solid #E1E8EE; border-radius:14px; padding:6px 20px 20px; }
   fieldset { border:0; margin:20px 0 0; padding:0; min-width:0; }
@@ -46,6 +51,8 @@
   .sub label { display:block; cursor:pointer; }
   .sub input[type=checkbox], .sub input[type=radio] { accent-color:var(--navy); width:17px; height:17px; vertical-align:-2px; margin-inline-end:6px; }
   .sub small { color:var(--muted); font-size:15px; }
+  .sub.more { border-top:1px dashed var(--line); padding-top:10px; }
+  .sub select { font:inherit; font-size:16px; border:1px solid #C9D3DC; border-radius:10px; padding:2px 10px; margin-inline-start:8px; background:#fff; }
   .pick { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:10px; }
   .fbtn { display:inline-block; border:2px solid var(--navy); color:var(--navy); font-weight:700; border-radius:12px; padding:6px 22px; cursor:pointer; background:#fff; }
   .fbtn:focus-within { outline:2px solid var(--gold); outline-offset:2px; }
@@ -77,6 +84,8 @@
     .how { gap:8px; }
     .how li { font-size:15px; }
     .opts { grid-template-columns:1fr; }
+    .staple { grid-template-columns:1fr; gap:10px; padding:14px 18px; }
+    .staple svg { max-width:260px; margin:0 auto; }
     .tool { padding:4px 16px 18px; }
   }
 </style>
@@ -144,6 +153,22 @@
         <b>اطوِ</b>ضعِ الأوراقَ الثلاثَ بعضَها فوقَ بعضٍ كما خرجَت، واطوِها معًا من وسطِها.
       </li>
     </ol>
+    <div class="staple">
+      <svg viewBox="0 0 430 200" role="img" aria-label="خرّازةٌ طويلةُ الذراعِ تخرزُ الأوراقَ على خطِّ وسطِها">
+        <rect x="52" y="30" width="300" height="150" rx="4" fill="#E9F0F7" stroke="#1F4E79" stroke-width="2"/>
+        <rect x="46" y="24" width="300" height="150" rx="4" fill="#E9F0F7" stroke="#1F4E79" stroke-width="2"/>
+        <rect x="40" y="18" width="300" height="150" rx="4" fill="#fff" stroke="#1F4E79" stroke-width="2.5"/>
+        <path d="M190 18v150" stroke="#1F4E79" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M190 50v16" stroke="#C9A34E" stroke-width="5" stroke-linecap="round"/>
+        <rect x="186" y="112" width="234" height="24" rx="8" fill="#B9C4CE" stroke="#5b6773" stroke-width="2"/>
+        <path d="M262 124h150" stroke="#5b6773" stroke-width="1.5" stroke-dasharray="2 8"/>
+        <rect x="340" y="107" width="12" height="34" rx="3" fill="#fff" stroke="#5b6773" stroke-width="2"/>
+        <rect x="176" y="104" width="92" height="40" rx="14" fill="#22303C"/>
+        <rect x="184" y="113" width="12" height="22" rx="3" fill="#C9A34E"/>
+        <path d="M212 124h44" stroke="#5b6773" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p><b>وإن أردتَ أن تثبّتَ الكرّاسة</b>فتلزمُك خرّازةٌ طويلةُ الذراع، لأنّ الخرّازةَ العاديّةَ لا تصلُ إلى وسطِ الورقة. ضعِ الأوراقَ مفتوحةً والغلافُ إلى أعلى، واخرِزْها خرزتَين على خطِّ الوسط، ثمّ اطوِها.</p>
+    </div>
   </section>
 
   <section class="band" id="adat">
@@ -181,7 +206,13 @@
           <label><input type="radio" name="flip" value="short">القلبُ على الحافّةِ القصيرة</label>
         </div>
         <div class="sub" id="sub-single" hidden>
-          <label><input type="checkbox" id="rev">اعكسْ ترتيبَ الوجهِ الثاني <small>(إن كانت آخرُ ورقةٍ خرجَت هي أوّلَ ورقةٍ تدخلُ حين تعيدُ الأوراق)</small></label>
+          <label><input type="radio" name="feed" value="front" checked>الورقُ يدخلُ من الأمام <small>(من دُرجٍ أسفلَ الطابعة، وهو الأكثر)</small></label>
+          <label><input type="radio" name="feed" value="back">الورقُ يدخلُ من الخلف <small>(يقفُ الورقُ في ظهرِ الطابعةِ وينزلُ منها)</small></label>
+        </div>
+        <div class="sub more">
+          <label>حجمُ الورق
+            <select id="paper"><option value="a4" selected>A4</option><option value="letter">Letter (في أمريكا وكندا)</option></select></label>
+          <label><input type="checkbox" id="margin">اتركْ هامشًا أبيضَ حولَ كلِّ صفحة <small>(إن كانت طابعتُك تقطعُ أطرافَ الصفحة)</small></label>
         </div>
       </fieldset>
 
@@ -202,7 +233,8 @@
 <script>
 (function () {
   'use strict';
-  var A4W = 841.89, A4H = 595.28, HALF = A4W / 2;
+  var PAPERS = { a4: [841.89, 595.28], letter: [792, 612] }, A4W, A4H, HALF, PAD = 0;
+  function setPaper() { var s = PAPERS[$('paper').value]; A4W = s[0]; A4H = s[1]; HALF = A4W / 2; PAD = $('margin').checked ? 14.17 : 0; }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('f'), fileIn = $('file'), bytes = null, baseName = '', nPages = 0;
   var ar = function (n) { return Number(n).toLocaleString('ar-EG', { useGrouping: false }); };
@@ -237,7 +269,7 @@
       var rot = rotateBacks && backFlags[k];
       s.forEach(function (p, slot) {
         var e = get(p); if (!e) return;
-        var sc = Math.min(HALF / e.width, A4H / e.height);
+        var sc = Math.min((HALF - 2 * PAD) / e.width, (A4H - 2 * PAD) / e.height);
         var w = e.width * sc, h = e.height * sc;
         var x = slot * HALF + (HALF - w) / 2, y = (A4H - h) / 2;
         if (rot) page.drawPage(e, { x: A4W - x, y: A4H - y, xScale: sc, yScale: sc, rotate: PDFLib.degrees(180) });
@@ -286,7 +318,8 @@
   form.addEventListener('submit', async function (e) {
     e.preventDefault(); if (!bytes) return;
     var jadwal = val('what') === 'jadwal', single = val('printer') === 'single';
-    var sides;
+    var sides; setPaper();
+    var paperName = $('paper').value === 'letter' ? 'Letter' : 'A4';
     if (jadwal) {
       var a = parseInt($('from').value, 10), b = parseInt($('to').value, 10);
       if (!(a >= 1 && b >= a && b <= nPages)) { fail('رقمُ الصفحةِ خارجَ الملفّ: فيه ' + ar(nPages) + ' من الصفحات.'); return; }
@@ -301,22 +334,24 @@
       if (!single || oneSided) {
         var data = await makeDoc(sides, !single && val('flip') === 'long', isBack);
         dl.appendChild(link(data, baseName + '_للطباعة.pdf', 'نزِّلْ ملفَّ الطباعة'));
-        steps.push('افتحِ الملفَّ واطبعْه على ورقِ A4' + (oneSided ? '' : '، واخترْ في نافذةِ الطباعةِ «على الوجهَين»') + '.');
+        steps.push('افتحِ الملفَّ واطبعْه على ورقِ ' + paperName + (oneSided ? '' : '، واخترْ في نافذةِ الطباعةِ «على الوجهَين»') + '.');
       } else {
         var fronts = sides.filter(function (_, k) { return k % 2 === 0; });
         var backs = sides.filter(function (_, k) { return k % 2 === 1; });
-        if ($('rev').checked) backs.reverse();
+        var back = val('feed') === 'back';
+        if (!back) backs.reverse();
         dl.appendChild(link(await makeDoc(fronts, false, []), baseName + '_للطباعة_١-الوجه-الأول.pdf', '١ · نزِّلِ الوجهَ الأوّل'));
-        dl.appendChild(link(await makeDoc(backs, false, []), baseName + '_للطباعة_٢-الوجه-الثاني.pdf', '٢ · نزِّلِ الوجهَ الثاني'));
-        steps.push('اطبعِ الملفَّ الأوّلَ على ورقِ A4.');
-        steps.push('أعِدِ الأوراقَ إلى الطابعةِ ليُطبَعَ وجهُها الأبيض، ثمّ اطبعِ الملفَّ الثاني.');
-        steps.push('جرِّبْ أوّلَ مرّةٍ على ورقٍ عاديّ: فإن جاءَ ظهرُ الورقةِ مقلوبًا فأدِرِ الأوراقَ نصفَ دورةٍ قبلَ إعادتِها، وإن جاءَت الصفحاتُ في غيرِ أوراقِها فاعكسِ الترتيبَ في الخطوةِ ٣ أعلاه.');
+        dl.appendChild(link(await makeDoc(backs, back, backs.map(function () { return true; })), baseName + '_للطباعة_٢-الوجه-الثاني.pdf', '٢ · نزِّلِ الوجهَ الثاني'));
+        steps.push('اطبعِ الملفَّ الأوّلَ على ورقِ ' + paperName + '.');
+        steps.push(back ? 'خذِ الأوراقَ كلَّها معًا واقلبْها على حافّتِها الطويلة، ثمّ أعِدْها إلى الطابعة، واطبعِ الملفَّ الثاني.'
+                        : 'خذِ الأوراقَ كلَّها معًا وأعِدْها إلى الدُّرجِ كما خرجَت، بلا قلبٍ ولا تدوير، ثمّ اطبعِ الملفَّ الثاني.');
+        steps.push('جرِّبْ أوّلَ مرّةٍ على ورقٍ عاديّ. فإن لم تخرجِ الصفحاتُ في مواضعِها فاخترْ في الخطوةِ ٣ أعلاه «' + (back ? 'الورقُ يدخلُ من الأمام' : 'الورقُ يدخلُ من الخلف') + '»، وجهِّزِ الملفَّ من جديد.');
       }
       steps.push('اخترْ في نافذةِ الطباعةِ «الحجمَ الفعليّ» أو ١٠٠٪، لا «ملاءمةَ الصفحة».');
       if (!single && !oneSided) steps.push('إن جاءَ ظهرُ الورقةِ مقلوبًا فغيِّرِ القلبَ في الخطوةِ ٣ أعلاه إلى الحافّةِ ' + (val('flip') === 'long' ? 'القصيرة' : 'الطويلة') + '، وجهِّزِ الملفَّ من جديد.');
       steps.push(jadwal ? 'قُصَّ كلَّ ورقةٍ من وسطِها، فتخرجَ منها نسختانِ لطالبَين.'
-                        : 'ضعِ الأوراقَ بعضَها فوقَ بعضٍ كما خرجَت، والغلافُ إلى الخارج، واطوِها معًا من وسطِها. وإن شئتَ فثبِّتْها بدبّوسَين في خطِّ الطيّ.');
-      $('ok').textContent = 'ملفُّ الطباعةِ جاهز: ' + (sheets === 1 ? 'ورقةُ A4 واحدة' : sheets === 2 ? 'ورقتا A4' : ar(sheets) + ' ورقاتِ A4') +
+                        : 'ضعِ الأوراقَ بعضَها فوقَ بعضٍ كما خرجَت، والغلافُ إلى الخارج، واطوِها معًا من وسطِها. وإن شئتَ فاخرِزْها قبلَ الطيِّ خرزتَين على خطِّ الوسط.');
+      $('ok').textContent = 'ملفُّ الطباعةِ جاهز: ' + (sheets === 1 ? 'ورقةُ ' + paperName + ' واحدة' : sheets === 2 ? 'ورقتا ' + paperName : ar(sheets) + ' ورقاتِ ' + paperName) +
         (jadwal ? '' : ' لكلِّ كرّاسة') + '.';
       $('steps').textContent = '';
       steps.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('steps').appendChild(li); });
@@ -329,7 +364,7 @@
   });
 
   window.__imposition = { bookletSides: bookletSides, twinSides: twinSides };
-  refresh();
+  setPaper(); refresh();
 })();
 </script>
 </body>
