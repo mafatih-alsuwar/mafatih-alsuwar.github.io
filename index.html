@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<meta name="description" content="تفسيرُ جزءِ عمَّ للناشئة: كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ كلَّها، ليفهمَ الناشئةُ معانيَ القرآنِ ويتربَّوا عليها.">
+<meta name="description" content="كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ للناشئة، ليفهموا معانيَ القرآنِ ويتربَّوا عليها.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
@@ -88,17 +88,18 @@
     .cta { padding:22px 0 30px; }
   }
   .lead { font-size:25px; font-weight:700; line-height:1.6; }
-  .about { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .about div { border:1px solid #DDE4EA; border-top:4px solid var(--gold); border-radius:14px; padding:14px 18px 16px; }
-  .about h2 { font-size:21px; margin:0 0 6px; }
-  .about h2::before { content:none; }
-  .about p { margin:0; }
-  @media (max-width:640px) {
-    .lead { font-size:20px; }
-    .about { grid-template-columns:1fr; gap:10px; }
-    .about div { border-top:1px solid #DDE4EA; border-inline-start:4px solid var(--gold); padding:10px 16px 12px; }
-    .about h2 { font-size:19px; margin:0 0 2px; }
-  }
+  @media (max-width:640px) { .lead { font-size:20px; } }
+  .faq details { border:1px solid #DDE4EA; border-radius:14px; margin-bottom:10px; padding:0 18px; }
+  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+         padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--gold); border-width:0 3px 3px 0;
+         transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
+  .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
+  .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+  .faq p { margin:0 0 14px; }
+  .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
+  @media (max-width:640px) { .faq details { padding:0 16px; } .faq summary { font-size:18px; } }
   .band .cta { padding:26px 0 0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
@@ -109,19 +110,13 @@
   <div class="wrap hero">
     <div class="txt">
       <h1>مفاتيحُ السُّوَر</h1>
-      <p class="lead">تفسيرُ جزءِ عمَّ للناشئة</p>
+      <p class="lead">كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ للناشئة</p>
     </div>
     <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="about">
-    <div><h2>ما هي؟</h2><p>كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ كلَّها، وفيها أنشطةٌ يعملُها الطالبُ بيدِه.</p></div>
-    <div><h2>ما غايتُها؟</h2><p>أن يفهمَ الناشئةُ معانيَ القرآن، ويتربَّوا عليها.</p></div>
-    <div><h2>لِمَ هذا الاسم؟</h2><p>لأنّ في كلِّ سورةٍ معانيَ هي مفاتيحُها، إذا عرفَها الناشئُ انفتحَ له فهمُ السورة.</p></div>
-  </section>
-
   <section>
     <h2>لِمَن هي؟</h2>
     <p class="who">لكلِّ مَن يدرّسُها: معلّمٍ أو معلّمةٍ في صفٍّ أو حلقة، أو أبٍ أو أمٍّ مع ولدِهما في البيت. وتختارُ لطلّابِك المستوى والنسخة.</p>
@@ -169,6 +164,27 @@
     </div>
   </section>
 
+  <section class="faq">
+    <h2>أسئلةٌ عن الكرّاسات</h2>
+    <details>
+      <summary>ما غايةُ الكرّاسات؟</summary>
+      <p>أن يفهمَ الناشئةُ معانيَ القرآن، ويتربَّوا عليها.</p>
+    </details>
+    <details>
+      <summary>لِمَ سُمّيَت «مفاتيحَ السُّوَر»؟</summary>
+      <p>لأنّ في كلِّ سورةٍ معانيَ هي مفاتيحُها، إذا عرفَها الناشئُ انفتحَ له فهمُ السورة.</p>
+    </details>
+    <details>
+      <summary>ماذا في الكرّاسة؟</summary>
+      <p>نصُّ السورةِ من المصحف، وتفسيرُ آياتِها، وصفحاتٌ لمفاتيحِها، ونشاطٌ يعملُه الطالبُ بيدِه. ومعها ملحقٌ للمربّي يعينُه على الدرس.</p>
+    </details>
+    <details>
+      <summary>ما مصادرُها؟</summary>
+      <p>في التفسيرِ ثلاثةُ كتب:</p>
+      <ul><li>«تفسيرُ جزءِ عمَّ» لابنِ عثيمين</li><li>«تيسيرُ الكريمِ الرحمن» للسعديّ</li><li>«تفسيرُ القرآنِ العظيم» لابنِ كثير</li></ul>
+      <p>والأحاديثُ من الصحيحَينِ وكتبِ السنن، ولا يُذكَرُ فيها حديثٌ ضعيف.</p>
+    </details>
+  </section>
 
   <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصلْ معي</button></div>
   <section class="contact" id="tawasul" hidden>
