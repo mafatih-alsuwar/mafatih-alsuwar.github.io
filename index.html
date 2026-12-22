@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاتيحُ السُّوَر</title>
-<meta name="description" content="كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ. غايتُها أن يتربّى الناشئةُ على معاني القرآن، فيخرجوا من كلِّ سورةٍ بمفاتيحِها، وهي المعاني التي تدورُ عليها.">
+<meta name="description" content="تفسيرُ جزءِ عمَّ للناشئة: كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ كلَّها، ليفهمَ الناشئةُ معانيَ القرآنِ ويتربَّوا عليها.">
 <style>
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
@@ -88,9 +88,17 @@
     .cta { padding:22px 0 30px; }
   }
   .lead { font-size:25px; font-weight:700; line-height:1.6; }
-  .goal { margin:8px 0 0; font-size:19px; line-height:1.9; max-width:25em; text-wrap:balance; }
-  .goal b { color:var(--navy); }
-  @media (max-width:640px) { .lead { font-size:20px; } .goal { font-size:17px; margin-top:6px; } }
+  .about { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .about div { border:1px solid #DDE4EA; border-top:4px solid var(--gold); border-radius:14px; padding:14px 18px 16px; }
+  .about h2 { font-size:21px; margin:0 0 6px; }
+  .about h2::before { content:none; }
+  .about p { margin:0; }
+  @media (max-width:640px) {
+    .lead { font-size:20px; }
+    .about { grid-template-columns:1fr; gap:10px; }
+    .about div { border-top:1px solid #DDE4EA; border-inline-start:4px solid var(--gold); padding:10px 16px 12px; }
+    .about h2 { font-size:19px; margin:0 0 2px; }
+  }
   .band .cta { padding:26px 0 0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
@@ -101,14 +109,19 @@
   <div class="wrap hero">
     <div class="txt">
       <h1>مفاتيحُ السُّوَر</h1>
-      <p class="lead">كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ</p>
-      <p class="goal">غايتُها أن يتربّى الناشئةُ على معاني القرآن، فيخرجوا من كلِّ سورةٍ <b>بمفاتيحِها</b>، وهي المعاني التي تدورُ عليها.</p>
+      <p class="lead">تفسيرُ جزءِ عمَّ للناشئة</p>
     </div>
     <div class="kids"><img src="assets/salma.png" alt="سلمى"><img src="assets/sami.png" alt="سامي"></div>
   </div>
 </header>
 
 <main class="wrap">
+  <section class="about">
+    <div><h2>ما هي؟</h2><p>كرّاساتٌ تفسّرُ سورَ جزءِ عمَّ كلَّها، وفيها أنشطةٌ يعملُها الطالبُ بيدِه.</p></div>
+    <div><h2>ما غايتُها؟</h2><p>أن يفهمَ الناشئةُ معانيَ القرآن، ويتربَّوا عليها.</p></div>
+    <div><h2>لِمَ هذا الاسم؟</h2><p>لأنّ في كلِّ سورةٍ معانيَ هي مفاتيحُها، إذا عرفَها الناشئُ انفتحَ له فهمُ السورة.</p></div>
+  </section>
+
   <section>
     <h2>لِمَن هي؟</h2>
     <p class="who">لكلِّ مَن يدرّسُها: معلّمٍ أو معلّمةٍ في صفٍّ أو حلقة، أو أبٍ أو أمٍّ مع ولدِهما في البيت. وتختارُ لطلّابِك المستوى والنسخة.</p>
