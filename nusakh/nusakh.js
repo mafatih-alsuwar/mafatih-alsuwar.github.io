@@ -62,6 +62,8 @@
     };
 
     box.append(el('b', book.sura), el('a', 'افتح', { href: url }), bCopy, bShare);
+    // نسخةُ المربّي بلا نسخٍ ولا مشاركة، حتى لا تُرسَلَ إلى الأولادِ خطأً.
+    if (book.murabbi) box.append(el('a', 'نسخة المربي', { href: book.murabbi, className: 'murabbi' }));
     li.append(pic, box);
     return li;
   }

@@ -17,6 +17,7 @@ h2 { font-weight:700; color:var(--navy); font-size:24px; margin:28px 0 14px; }
 .do b { font-size:20px; color:var(--navy); line-height:1.5; }
 .do a, .do button { font:inherit; font-size:16px; font-weight:700; line-height:1.6; text-align:center; border-radius:999px; padding:4px 14px; cursor:pointer; text-decoration:none; border:2px solid var(--navy); background:#fff; color:var(--navy); }
 .do a { background:var(--navy); color:#fff; }
+.do a.murabbi { background:var(--green); border-color:var(--green); }
 .do button.done { border-color:var(--green); color:var(--green); }
 .do :focus-visible, .books a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
 .books .wait { justify-content:space-between; padding:10px 18px; border-style:dashed; box-shadow:none; background:#FAFBFC; color:var(--muted); }
