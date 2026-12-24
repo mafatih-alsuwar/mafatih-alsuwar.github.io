@@ -114,6 +114,17 @@
   .goal { margin:8px 0 0; font-size:19px; line-height:1.9; max-width:25em; margin-inline:auto; text-wrap:balance; }
   .goal b { color:var(--navy); }
   @media (max-width:640px) { .lead { font-size:20px; } .goal { font-size:17px; margin-top:6px; } }
+  .faq details { border:1px solid #DDE4EA; border-radius:14px; margin-bottom:10px; padding:0 18px; }
+  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
+         padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--gold); border-width:0 3px 3px 0;
+         transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
+  .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
+  .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+  .faq p { margin:0 0 14px; }
+  .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
+  @media (max-width:640px) { .faq details { padding:0 16px; } .faq summary { font-size:18px; } }
   .band .cta { padding:0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
@@ -164,6 +175,30 @@
     </div>
     <a class="sample" href="namudhaj.html"><img src="assets/namudhaj/boys-1-1.jpg" alt="" width="642" height="909"><div><b>نموذج: سورة الفاتحة</b><p>درس الفاتحة كاملًا للطلاب والطالبات، ومعه نسخة المربي.</p><i>افتحه</i></div></a>
     <p class="more"><a href="khutta.html">خطة الدروس: المراحل وترتيب السور ←</a></p>
+  </section>
+
+  <!-- هذه الأسئلة في موضعين: index.html وtalab.html، فما غُيّر في أحدهما يُغيَّر في الآخر -->
+  <section class="faq">
+    <h2>أسئلة عن الكراسات</h2>
+    <details>
+      <summary>ما غايتها؟</summary>
+      <p>غايتها أن يفهم الناشئة معاني القرآن ويتربوا عليها، وذلك من خلال سور جزء عمّ التي يحفظونها غالبًا.</p>
+    </details>
+    <details>
+      <summary>لِمَ سُمّيت «مفاتيحَ السُّوَر»؟</summary>
+      <p>لأن في كل سورة معاني مهمة هي مفاتيحها، وإدراك هذه المفاتيح يفتح أبوابًا من العلم بالله تعالى، وفهم كلامه ومراده.</p>
+    </details>
+    <details>
+      <summary>ما الكراسة؟</summary>
+      <p>الكراسة وسيلة لتقريب معاني السورة، صيغت بأسلوب تفاعلي جذاب يناسب كل مرحلة عمرية. وهي تسهّل على المربي إلقاء الدرس، وعلى الطالب المتابعة والمذاكرة.</p>
+    </details>
+    <details>
+      <summary>ما مصادرها؟</summary>
+      <p>للتفسير ثلاثة مصادر:</p>
+      <ul><li>«تفسير جزء عمّ» لابن عثيمين</li><li>«تيسير الكريم الرحمن» للسعدي</li><li>«تفسير القرآن العظيم» لابن كثير</li></ul>
+      <p>والأحاديث من الصحيحين وكتب السنن، ولا يُذكر فيها حديث ضعيف.</p>
+      <p>ونص السور من مصحف المدينة النبوية، من إصدار مجمع الملك فهد.</p>
+    </details>
   </section>
 
   <section class="band">
