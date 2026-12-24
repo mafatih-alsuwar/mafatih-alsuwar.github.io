@@ -169,6 +169,8 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 #turn::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:#CBE8BB;transform-origin:100% 50%;animation:run var(--t) linear forwards}
 @keyframes run{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 #khus{display:block;width:fit-content;margin-top:8px;font-size:14px;line-height:1.8;color:#1F4E79;text-underline-offset:4px}
+#qf{margin-top:8px;font-size:12px;line-height:1.7;color:#6B5A2E;text-align:right}
+#qf a{color:inherit}
 #home{display:inline-block;margin-top:12px;font-size:16px;line-height:1.7;color:#1F4E79;text-underline-offset:4px}
 
 #echo.low{bottom:16.5mm;font-size:13pt;padding:1mm 4mm}
@@ -461,7 +463,7 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 </nav>
 <div id="pen" class="kit" hidden><div class="tools2"><button id="penRub" aria-pressed="false"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 28l-9-9L18 5l11 11-12 12Z"/><path d="M11 12l11 11M11 29h18"/></svg>امحي</button><button id="penUndo"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 5l6 6-6 6"/><path d="M29 11H13a8 8 0 0 0 0 16h6"/></svg>تراجع</button><button class="ok" id="penOk">تمّ</button></div><div class="cr"></div></div>
 <div id="desk" tabindex="-1" role="dialog" aria-modal="true" hidden><header><h2></h2><button class="ok" id="ok">تمّ</button></header><div id="room"></div><div class="kit"><div class="tools2" id="deskTools"></div><div class="cr"></div></div></div>
-<div id="list" role="dialog" aria-modal="true" hidden><div><div class="top"><b>الصفحات</b><button class="ok" id="listOk">أغلق</button></div><div id="toc"></div><div id="voice" hidden></div><div id="wipe"></div><p id="credit">التلاوة: الشيخ محمود خليل الحصريّ رحمه الله، المصحف المرتّل. <span dir="ltr">Quran data provided by <a href="https://quran.foundation" target="_blank" rel="noopener">Quran Foundation</a></span><br>وإذا لم توجد الشبكة: الشيخ محمّد أيّوب رحمه الله، من تسجيلات مجمّع الملك فهد لطباعة المصحف الشريف</p><a id="khus" href="khususiya.html" target="_blank" rel="noopener">الخصوصيّة وشروط الاستعمال</a><a id="home" href="namudhaj.html#girls-1">موقع مفاتيح السور</a></div></div>
+<div id="list" role="dialog" aria-modal="true" hidden><div><div class="top"><b>الصفحات</b><button class="ok" id="listOk">أغلق</button></div><div id="toc"></div><div id="voice" hidden></div><div id="wipe"></div><p id="credit">التلاوة: الشيخ محمّد أيّوب رحمه الله، من تسجيلات مجمّع الملك فهد لطباعة المصحف الشريف</p><a id="khus" href="khususiya.html" target="_blank" rel="noopener">الخصوصيّة وشروط الاستعمال</a><p id="qf" dir="ltr">Quran data provided by <a href="https://quran.foundation" target="_blank" rel="noopener">Quran Foundation</a></p><a id="home" href="namudhaj.html#girls-1">موقع مفاتيح السور</a></div></div>
 <script>
 /*
  * حركةُ سامي وسلمى للكتيّبِ الإلكترونيّ. ملفٌّ مولَّد: يُعدَّلُ مصدر/محرك.js ثمّ يُشغَّلُ مصدر/بناء.py.
@@ -943,11 +945,11 @@ function stopSay() { clearTimeout(late); queue = []; endEcho(); if (nowSeg) mark
 $('#say').onclick = () => nowSeg ? stopSay() : say(SEGS.filter(s => !s.tap && shown().includes(s.page)).map(s => s.id));
 
 /* اختيار القارئ في قائمة الصفحات، ولا يظهر إلّا إن كان في النسخة قارئ ثان */
-const VO = typeof AUDIO === 'object' ? Object.entries(AUDIO.voices || {}).filter(v => v[1].files) : [], credit0 = $('#credit')?.textContent;
+const VO = typeof AUDIO === 'object' ? Object.entries(AUDIO.voices || {}) : [], credit0 = $('#credit')?.textContent;
 function paintVoice() {
   if (!VO.length) return; const v = main() ? st.voice || 'husary' : 'ayyub';
   $('#voice').hidden = false; $('#voice').innerHTML = '<b>القارئ</b>' + [...VO, ['ayyub', { name: 'محمّد أيّوب' }]].map(([k, o]) => `<button role="radio" data-v="${k}" aria-checked="${k === v}">${o.name}</button>`).join('');
-  $('#credit').textContent = main()?.credit || credit0;
+  $('#credit').textContent = main()?.credit || credit0; if ($('#qf')) $('#qf').hidden = !main();
 }
 $('#voice').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { stopSay(); st.voice = b.dataset.v; save(); paintVoice(); } };
 paintVoice();
