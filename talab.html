@@ -59,12 +59,12 @@
   .talab { padding-bottom:44px; }
   .talab .lead { margin-bottom:18px; }
   .talab form { display:grid; gap:18px; max-width:640px; }
-  .talab form[hidden], .talab .pick .other[hidden] { display:none; }
+  .talab .lead[hidden], .talab form[hidden], .talab .pick .other[hidden] { display:none; }
   .talab label, .talab legend { font-weight:700; color:var(--navy); font-size:17px; padding:0; }
   .talab .f { display:grid; gap:4px; }
   .talab .opt { font-weight:400; color:var(--muted); font-size:14px; }
   .talab .help { margin:0; font-size:15px; color:var(--muted); line-height:1.7; }
-  .talab input[type=text], .talab input[type=email] { font:inherit; font-size:17px; color:var(--ink); width:100%;
+  .talab input[type=text], .talab input[type=email], .talab input[type=tel] { font:inherit; font-size:17px; color:var(--ink); width:100%;
          border:1px solid #C9D3DC; border-radius:10px; padding:8px 12px; background:#fff; }
   .talab input:focus-visible { outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
   .talab fieldset { border:0; margin:0; padding:0; display:grid; gap:6px; min-width:0; }
@@ -153,7 +153,7 @@
 
   <section class="talab" id="istimara">
     <h2>استمارة الطلب</h2>
-    <p class="lead">تملؤها مرة واحدة، فإذا قُبل طلبك وصلتك رسالة فيها رابط الكراسات ورابط استمارة الملاحظات.</p>
+    <p class="lead" id="tlead">تملؤها مرة واحدة، فإذا قُبل طلبك وصلتك رسالة فيها رابط الكراسات ورابط استمارة الملاحظات.</p>
     <form id="tform" novalidate>
       <div class="f">
         <label for="t-name">اسمك، أو اسم الجهة التي تدرّس فيها</label>
@@ -165,8 +165,9 @@
         <p class="help" id="t-email-help">عليه تصلك رسالة القبول. وليكن بريد حسابك في Google، فبه تملأ استمارة الملاحظات بعد الدروس.</p>
       </div>
       <div class="f">
-        <label for="t-email2">أعد كتابة بريدك</label>
-        <input type="email" id="t-email2" name="email2" required maxlength="120" autocomplete="off" dir="ltr" inputmode="email">
+        <label for="t-phone">رقم هاتفك <span class="opt">(اختياري)</span></label>
+        <input type="tel" id="t-phone" name="phone" maxlength="30" autocomplete="tel" dir="ltr" inputmode="tel" aria-describedby="t-phone-help">
+        <p class="help" id="t-phone-help">لنتواصل معك إن لم تصلك الرسالة. واكتبه مع رمز الدولة.</p>
       </div>
       <fieldset data-need="edition">
         <legend>أيّ النسختين تريد؟</legend>
@@ -228,7 +229,7 @@
       <p class="fail" id="tfail" role="alert" hidden></p>
       <button class="btn send" type="submit">أرسل الطلب</button>
     </form>
-    <p class="thanks" id="tthanks" role="status" tabindex="-1" hidden>وصل طلبك، جزاك الله خيرًا. وستصلك رسالة على بريدك حين يُقبل.</p>
+    <p class="thanks" id="tthanks" role="status" tabindex="-1" hidden>وصل طلبك، جزاك الله خيرًا. فإذا قُبل وصلتك على بريدك رسالة فيها رابط الكراسات ورابط استمارة الملاحظات.</p>
   </section>
 </main>
 <footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
@@ -236,13 +237,14 @@
 (function () {
   // عنوانُ برنامجِ الاستقبال (Apps Script). وهو عنوانٌ علنيٌّ لا سرَّ فيه.
   var ENDPOINT = '';
+  var PHONE_REQUIRED = false;   // إن صارَ الرقمُ واجبًا: true هنا وفي البرنامج، وتُحذَفُ «(اختياري)» من عنوانِه
   var form = document.getElementById('tform'), fail = document.getElementById('tfail');
   var btn = form.querySelector('.send'), opened = Date.now(), busy = false;
   var other = form.elements.whereOther;
   var MSG = {
     name: 'اكتب اسمك أو اسم الجهة.',
     email: 'اكتب بريدك الإلكتروني صحيحًا.',
-    email2: 'البريدان مختلفان، فراجعهما.',
+    phone: 'اكتب رقم هاتفك صحيحًا مع رمز الدولة، أو اترك الخانة فارغة.',
     edition: 'اختر نسخة واحدة على الأقل.',
     levels: 'اختر مستوى واحدًا على الأقل.',
     agree: 'لا يُرسل الطلب إلا بالموافقة على الشروط.',
@@ -282,11 +284,18 @@
     if (box) { box.appendChild(p); return box.querySelector('input'); }
     input.setAttribute('aria-invalid', 'true'); input.parentNode.appendChild(p); return input;
   }
+  /** الأرقامُ العربيّةُ تُقبَلُ كاللاتينيّة، وتُتركُ المسافاتُ والشرطاتُ والأقواس. */
+  function phoneOk(v) {
+    v = v.replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x0660; })
+         .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x06F0; })
+         .replace(/[\s().\-\u200E\u200F]/g, '');
+    return /^(\+|00)?\d{7,15}$/.test(v);
+  }
   function check(d) {
     var wrong = [];
     if (!d.name) wrong.push('name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) wrong.push('email');
-    else if (d.email.toLowerCase() !== d.email2.toLowerCase()) wrong.push('email2');
+    if (d.phone ? !phoneOk(d.phone) : PHONE_REQUIRED) wrong.push('phone');
     if (!d.edition.length) wrong.push('edition');
     if (!d.levels.length) wrong.push('levels');
     if (!d.agree) wrong.push('agree');
@@ -300,7 +309,7 @@
     clear();
     var el = form.elements, where = el.where.value;
     var d = {
-      name: el.name.value.trim(), email: el.email.value.trim(), email2: el.email2.value.trim(),
+      name: el.name.value.trim(), email: el.email.value.trim(), phone: el.phone.value.trim(),
       edition: vals('edition'), levels: vals('levels'),
       city: el.city.value.trim(), count: el.count.value.trim(),
       where: where === '__other__' ? other.value.trim() : where,
@@ -317,7 +326,7 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw r.error || 'net';
-        form.hidden = true;
+        form.hidden = true; document.getElementById('tlead').hidden = true;
         var t = document.getElementById('tthanks'); t.hidden = false; t.focus();
         t.scrollIntoView({ block: 'center' });
       })
