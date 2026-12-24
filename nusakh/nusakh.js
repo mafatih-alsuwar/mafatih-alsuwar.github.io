@@ -67,9 +67,6 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
-  function download(f) {
-    return button('تنزيل', async function (b) { b.textContent = 'لحظة…'; save(await file(f)); return 'نُزّل ✓'; });
-  }
   function shareFile(f) {
     return button('مشاركة', async function (b) {
       b.textContent = 'لحظة…';
@@ -81,24 +78,26 @@
       }
     });
   }
-  function print(f) {
-    return button('طباعة', async function (b) {
-      var w = window.open('', '_blank');
+  // قارئُ المتصفّحِ فيه الطباعةُ والتنزيل. والمتصفّحُ الذي لا قارئَ فيه، ككثيرٍ من متصفّحاتِ أندرويد، يُنزَّلُ إليه الملفُّ باسمِه.
+  function openFile(f) {
+    return button('افتح', async function (b) {
+      var w = navigator.pdfViewerEnabled === false ? null : window.open('', '_blank');
       b.textContent = 'لحظة…';
       try {
-        var url = URL.createObjectURL(await file(f));
-        if (w) w.location = url; else location.href = url;
+        var x = await file(f);
+        if (!w) { save(x); return 'نُزّل، افتحه'; }
+        w.location = URL.createObjectURL(x);
       } catch (e) { if (w) w.close(); throw e; }
-    });
+    }, 'main');
   }
   // أداةُ الطباعةِ في الموقع: يُترَكُ لها الملفُّ في مخزنِ المتصفّح، فتفتحُه من غيرِ أن يختارَه المربّي.
   function tool(f) {
-    return button('جهّزها للطباعة', async function (b) {
+    return button('أداة الطباعة', async function (b) {
       b.textContent = 'لحظة…';
       var x = await file(f), c = await caches.open('tiba3a');
       await c.put('malaf', new Response(x, { headers: { 'X-Name': encodeURIComponent(f.name) } }));
       location.href = '../tiba3a.html#malaf';
-    }, 'main');
+    });
   }
   function shareLink(url, text) {
     return button('مشاركة', async function () {
@@ -138,26 +137,26 @@
 
   function student(page) {
     var ul = el('ul', '', { className: 'list' }), t = page.tables;
-    if (t) ul.append(card('جدول المفاتيح', '', [row('ورقة فارغة يملؤها الطالب بعد كل سورة', [print(t.blank), download(t.blank), shareFile(t.blank)])]));
+    if (t) ul.append(card('جدول المفاتيح', '', [row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank), shareFile(t.blank)])]));
     page.books.forEach(function (b) {
       if (!b.url && !b.print) { ul.append(waiting(b)); return; }
       var url = b.url && new URL(b.url, location.href).href;
       ul.append(card(b.sura, b.cover, [
         row('النسخة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
-        row('النسخة المطبوعة', b.print && [tool(b.print), download(b.print), shareFile(b.print)])
+        row('النسخة المطبوعة', b.print && [openFile(b.print), shareFile(b.print), tool(b.print)])
       ]));
     });
     return ul;
   }
   function teacher(page) {
     var ul = el('ul', '', { className: 'list' }), t = page.tables;
-    if (t) ul.append(card('جدول المفاتيح', '', [row('الورقة مملوءة، تراجع بها', [print(t.full), download(t.full), shareFile(t.full)])]));
+    if (t) ul.append(card('جدول المفاتيح', '', [row('الورقة مملوءة، تراجع بها', [openFile(t.full), shareFile(t.full)])]));
     page.books.forEach(function (b) {
       if (!b.murabbi && !b.guide) { ul.append(waiting(b)); return; }
       var url = b.murabbi && new URL(b.murabbi, location.href).href;
       ul.append(card(b.sura, b.cover, [
         row('نسخة المربي الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, 'نسخة المربي، ' + b.sura + '، ' + page.level)]),
-        row('ملحق المربي المطبوع', b.guide && [print(b.guide), download(b.guide), shareFile(b.guide)])
+        row('ملحق المربي المطبوع', b.guide && [openFile(b.guide), shareFile(b.guide)])
       ]));
     });
     return ul;
