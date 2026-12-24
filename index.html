@@ -263,6 +263,13 @@
     kids.addEventListener('click', function () { greet('tap'); });
     kids.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') greet('tap'); });
   })();
+  // القادمُ من زرِّ «تعرّف على الكراسات واطلبها» يجدُ أجوبةَ الأسئلةِ مفتوحةً، فيمرُّ بها قبلَ زرِّ الطلب
+  function asila() {
+    if (location.hash !== '#asila') return;
+    document.querySelectorAll('#asila details').forEach(function (d) { d.open = true; });
+  }
+  addEventListener('hashchange', asila);
+  asila();
   document.getElementById('copen').addEventListener('click', function () {
     var sec = document.getElementById('tawasul'), open = sec.hidden;
     sec.hidden = !open; this.setAttribute('aria-expanded', open);
