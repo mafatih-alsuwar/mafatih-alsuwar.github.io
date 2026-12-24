@@ -176,6 +176,13 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 #bNext.soon::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:#CBE8BB;transform-origin:100% 50%;animation:run 2s linear forwards}
 @media(max-height:480px){#desk.words #room{flex-direction:row}#mini{max-width:34%}#desk.words .kit{padding:3px 8px}#desk.words .tools2 svg{width:20px;height:20px}#desk.words .cr{flex-basis:300px}#desk.words .cr button{height:38px}#desk.words .tools2{flex-basis:380px}}
 @media(prefers-reduced-motion:reduce){#caret{animation:none}}
+/* الجوّالُ بالوضعِ الأفقيّ */
+.tall #stage{overflow:hidden auto;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tall #stage::-webkit-scrollbar{display:none}
+.tall #stage::after{content:"";position:absolute;top:0;left:0;width:1px;height:var(--end);pointer-events:none}
+.tall .haraka,.tall .haraka *{touch-action:pan-y pinch-zoom}
+.tall #hint,.tall #back,.tall #turn{bottom:calc(var(--bar) + 6px);padding-block:3px;font-size:16px}
+@media(max-height:480px){.cr{flex-basis:300px}#pen{gap:4px 12px}#pen .cr button{height:40px}}
 :root{--desk0:#7BA1C5;--desk:#527EA9;--desk2:#41698F;--brown:#1A4569;--sun:#D6E2EE;--paper:#F5F8FB;--on:#1F4E79;}
 </style>
 </head>
@@ -683,7 +690,7 @@ const stage = $('#stage'), edge = $('#edge');
 const pgs = [null, ...$$('.pg:not(.blank)')], blank = $('.pg.blank'), N = pgs.length - 1;
 pgs.forEach((p, i) => p && p.classList.add(i % 2 ? 'l' : 'r'));      // الكتابُ من اليمين: الزوجيّةُ يمينًا
 const spreads = [[null, 1]]; for (let i = 2; i <= N; i += 2) spreads.push([i, i + 1 <= N ? i + 1 : null]);
-let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null;
+let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, tall = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null;
 const spOf = p => p >> 1, clampP = p => Math.min(N, Math.max(1, p));
 const place = (pg, x, y, z) => { pg.style.transform = `matrix(${sc},0,0,${sc},${x},${y})`; pg.style.clipPath = ''; pg.style.zIndex = z; pg.style.opacity = ''; pg.querySelector('.sh').style.background = ''; pg.classList.add('on'); };
 const spineX = s => { const [r, l] = spreads[s]; return ox + (r && l ? 0 : (r ? -W : W) * sc / 2); };
@@ -693,7 +700,10 @@ function layout() {
   vw = stage.clientWidth; vh = stage.clientHeight;
   const pad = vw < 700 ? 6 : 26, one = Math.min((vw - pad * 2) / W, (vh - pad * 2) / H), dbl = Math.min((vw - pad * 2) / (2 * W), (vh - pad * 2) / H);
   two = dbl >= one * 0.92; sc = two ? dbl : one; ox = vw / 2; oy = (vh - H * sc) / 2;
-  document.body.classList.toggle('two', two);
+  // الجوّالُ بالوضعِ الأفقيّ: صفحةٌ واحدةٌ بحجمٍ يُقرَأ، تُنزَّلُ رأسيًّا وتُقلَبُ أفقيًّا
+  tall = vh < 440 && vw > vh;
+  if (tall) { two = false; sc = Math.min(vw - pad * 2, 620) / W; oy = 10; stage.style.setProperty('--end', H * sc + 20 + 'px'); } else stage.scrollTop = 0;
+  document.body.classList.toggle('two', two); document.body.classList.toggle('tall', tall);
   rest();
 }
 function base(S, r, l) {                                             // الظلُّ تحتَ الكتابِ وحافّةُ الورق
@@ -788,7 +798,7 @@ function glide(f, x0, y0, cy, go) {
     if (busy !== f) return;
     const t = Math.min(1, (now - t0) / ms), k = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
     if (t < 1) { draw(f, x0 + (x1 - x0) * k, y0 + (cy - y0) * k + up * low * Math.sin(Math.PI * k), cy); requestAnimationFrame(step); }
-    else { if (go) { cur = f.to; st.page = cur; save(); } rest(); }
+    else { if (go) { cur = f.to; st.page = cur; save(); } rest(); if (go && tall) stage.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); }
   };
   requestAnimationFrame(step);
 }
@@ -806,7 +816,7 @@ stage.addEventListener('pointermove', e => {
   if (!g.f) {
     if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
     const f = begin(dx > 0 ? 1 : -1); if (!f) { g = null; return; }
-    g.f = f; g.cy = g.y - stage.getBoundingClientRect().top < oy + H * sc * .33 ? 0 : H; stage.setPointerCapture(g.id); justDragged = true;
+    g.f = f; g.cy = g.y - stage.getBoundingClientRect().top + stage.scrollTop < oy + H * sc * .33 ? 0 : H; stage.setPointerCapture(g.id); justDragged = true;
   }
   const k = Math.abs(dx) * Math.sign(dx * g.f.dir) / sc * 2, away = Math.max(0, Math.min(2 * W, k));
   g.px = g.f.P0 + (g.f.P1 - g.f.P0) * away / (2 * W); g.py = Math.max(-H * .15, Math.min(H * 1.15, g.cy + dy / sc * .55)); g.away = away;
@@ -836,12 +846,15 @@ $('#next').onclick = () => turn(1); $('#prev').onclick = () => turn(-1);
 
 /* ---------- عند استقرارِ الصفحة ---------- */
 let goBack = 0, hinted = false; const figs = [];
+// وإن كانَ الرسمُ أسفلَ الصفحةِ لا يُرى، انتظرَ حتّى يصلَ إليه الطفل
+const greet = () => { for (const f of figs) if (f.due && !busy) { const b = f.fig.svg.getBoundingClientRect(); if (!tall || (b.top + b.bottom) / 2 < vh && b.bottom > 40) { f.due = false; f.fig.play('tap'); } } };
+stage.addEventListener('scroll', greet, { passive: true });
 const canSay = () => $('#say').disabled = !nowSeg && !SEGS.some(s => !s.tap && shown().includes(s.page));
 function settle() {
   const on = shown();
   for (const f of figs) { const v = on.includes(f.page); if (v !== f.vis) {
     // كلّما فُتِحَت صفحتُه تحرّكَ حركةَ اللمسِ نفسَها، بعدَ أن تستقرَّ الورقةُ ليراها الطفلُ من أوّلِها
-    f.vis = v; clearTimeout(f.wait); f.fig.show(v); if (v) f.wait = setTimeout(() => f.fig.play('tap'), 300); } }
+    f.vis = v; clearTimeout(f.wait); f.fig.show(v); f.due = v; if (v) f.wait = setTimeout(greet, 300); } }
   const b = $('#back'); if (goBack && !on.includes(goBack) && on.includes(2)) { b.hidden = false; b.textContent = 'عُدْ إِلَى الصَّفْحَةِ ' + ar(goBack); } else { b.hidden = true; if (goBack && on.includes(goBack)) goBack = 0; }
   canSay();
   const h = $('#hint');
@@ -856,8 +869,8 @@ const SEGS = typeof AUDIO === 'object' ? AUDIO.segs : [], snd = new Audio(), url
 let queue = [], nowSeg = null, part = 0, raf = 0;
 const fileUrl = n => urls[n] ||= URL.createObjectURL(new Blob([Uint8Array.from(atob(AUDIO.files[n]), c => c.charCodeAt(0))], { type: 'audio/mpeg' }));
 const mark = (id, on) => $$(`[data-audio="${id}"]`).forEach(e => e.classList.toggle('say', on));
-function say(ids) { const again = nowSeg && nowSeg.id === ids[0]; stopSay(); if (again) return; queue = ids.map(i => SEGS.find(s => s.id === i)).filter(Boolean); if (!queue.length) return; window.Haraka?.quiet(true); $('#say').disabled = false; $('#say').setAttribute('aria-pressed', 'true'); $('#say span').textContent = 'قِفْ'; nextSeg(); }
-function nextSeg() { if (nowSeg) mark(nowSeg.id, false); nowSeg = queue.shift(); part = 0; if (!nowSeg) return stopSay(); mark(nowSeg.id, true); playPart(); }
+function say(ids) { const again = nowSeg && nowSeg.id === ids[0]; stopSay(); if (again) return; queue = ids.map(i => SEGS.find(s => s.id === i)).filter(Boolean); if (!queue.length) return; window.Haraka?.quiet(true); $('#say').disabled = false; $('#hint').style.opacity = 0; $('#say').setAttribute('aria-pressed', 'true'); $('#say span').textContent = 'قِفْ'; nextSeg(); }
+function nextSeg() { if (nowSeg) mark(nowSeg.id, false); nowSeg = queue.shift(); part = 0; if (!nowSeg) return stopSay(); mark(nowSeg.id, true); if (tall) { const e = $(`[data-audio="${nowSeg.id}"]`), b = e?.getBoundingClientRect(); if (b && (b.top < 8 || b.bottom > vh - 50)) stage.scrollBy({ top: b.top - vh * .3, behavior: still.matches ? 'auto' : 'smooth' }); } playPart(); }
 function playPart() { const p = nowSeg.parts[part]; if (!p) return void setTimeout(() => nowSeg && nextSeg(), 260); if (!AUDIO.files[p.src]) { part++; return playPart(); } snd.src = fileUrl(p.src); start(); }
 // إن منعَ المتصفّحُ الصوتَ لم تنقطعِ القراءة، بل يُطلَبُ من الطفلِ لمسةٌ تُكمِلُها
 const start = () => snd.play().catch(e => { if (e.name === 'AbortError' || !nowSeg) return; const b = $('#turn'); b.style.setProperty('--t', '0s'); b.textContent = 'الْمِسْ هُنَا لِتُكْمِلَ'; b.hidden = false; });
