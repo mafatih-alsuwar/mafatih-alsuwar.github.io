@@ -19,7 +19,7 @@ h2 { font-weight:700; color:var(--navy); font-size:24px; margin:28px 0 14px; }
 .do a { background:var(--navy); color:#fff; }
 .do button.done { border-color:var(--green); color:var(--green); }
 .do :focus-visible, .books a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-.bad { margin:34px 0; background:var(--cream); border-inline-start:5px solid var(--gold); border-radius:10px; padding:8px 18px; }
+.note { margin:34px 0; background:var(--cream); border-inline-start:5px solid var(--gold); border-radius:10px; padding:8px 18px; }
 footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
 @media (max-width:640px) {
   body { font-size:17px; line-height:1.8; }

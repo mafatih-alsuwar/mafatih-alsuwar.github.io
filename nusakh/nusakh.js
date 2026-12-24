@@ -38,15 +38,15 @@
     pic.setAttribute('aria-hidden', 'true');
     pic.append(el('img', '', { src: book.cover, alt: '', width: 642, height: 909 }));
 
-    var bCopy = el('button', 'نسخُ الرابط', { type: 'button' });
+    var bCopy = el('button', 'نسخ الرابط', { type: 'button' });
     bCopy.setAttribute('aria-live', 'polite');
     bCopy.onclick = async function () {
-      if (!await copy(url)) { prompt('انسخِ الرابطَ من هنا:', url); return; }
-      bCopy.textContent = 'نُسِخَ ✓'; bCopy.classList.add('done');
-      setTimeout(function () { bCopy.textContent = 'نسخُ الرابط'; bCopy.classList.remove('done'); }, 2000);
+      if (!await copy(url)) { prompt('انسخ الرابط من هنا:', url); return; }
+      bCopy.textContent = 'نُسخ ✓'; bCopy.classList.add('done');
+      setTimeout(function () { bCopy.textContent = 'نسخ الرابط'; bCopy.classList.remove('done'); }, 2000);
     };
 
-    var bShare = el('button', 'مشاركةُ الرابط', { type: 'button' });
+    var bShare = el('button', 'مشاركة الرابط', { type: 'button' });
     bShare.onclick = function () {
       var text = book.sura + '، ' + level;
       // المتصفّحُ الذي لا قائمةَ مشاركةٍ فيه يفتحُ واتساب.
@@ -54,7 +54,7 @@
       else open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
     };
 
-    box.append(el('b', book.sura), el('a', 'افتحْ', { href: url }), bCopy, bShare);
+    box.append(el('b', book.sura), el('a', 'افتح', { href: url }), bCopy, bShare);
     li.append(pic, box);
     return li;
   }
@@ -64,15 +64,16 @@
     try { page = code ? await load(code) : null; } catch (e) { failed = true; }
     if (code !== location.hash.slice(1)) return;
     if (!page) {
-      document.getElementById('title').textContent = 'النسخُ الإلكترونيّة';
-      main.replaceChildren(el('p', failed ? 'لم تُفتَحِ الصفحة. تحقَّقْ من الاتّصالِ ثمّ أعِدِ المحاولة.'
-        : 'هذا الرابطُ ناقصٌ أو غيرُ صحيح. افتحْه كما هو في الرسالةِ التي وصلَتْك.', { className: 'bad' }));
+      document.getElementById('title').textContent = 'النسخ الإلكترونية';
+      main.replaceChildren(el('p', failed ? 'لم تُفتح الصفحة. تحقق من الاتصال ثم أعد المحاولة.'
+        : 'هذا الرابط ناقص أو غير صحيح. افتحه كما هو في الرسالة التي وصلتك.', { className: 'note' }));
       return;
     }
-    document.getElementById('title').textContent = 'النسخُ الإلكترونيّة: ' + page.stage;
+    document.getElementById('title').textContent = 'النسخ الإلكترونية: ' + page.stage;
     var ul = el('ul', '', { className: 'books' });
     page.books.forEach(function (b) { ul.append(card(b, page.level)); });
-    main.replaceChildren(el('h2', page.edition + ': ' + page.level), ul);
+    main.replaceChildren(el('h2', page.edition + ': ' + page.level), page.books.length ? ul
+      : el('p', 'لم يجهز شيء من النسخ الإلكترونية لهذه المرحلة بعد، وتُضاف هنا كلما جهزت إن شاء الله.', { className: 'note' }));
   }
 
   addEventListener('hashchange', render);
