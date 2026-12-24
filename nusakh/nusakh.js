@@ -176,6 +176,9 @@
     tabs.hidden = !page;
     document.getElementById('title').textContent = page ? page.stage : 'صفحة المشاركة';
     document.getElementById('sub').textContent = page ? page.edition + '، ' + page.level : '';
+    var notes = document.getElementById('notes');
+    notes.hidden = !(page && page.notes);
+    if (page && page.notes) notes.href = page.notes;
     if (!page) {
       main.replaceChildren(el('p', failed ? 'لم تُفتح الصفحة. تحقق من الاتصال ثم أعد المحاولة.'
         : 'هذا الرابط ناقص أو غير صحيح. افتحه كما هو في الرسالة التي وصلتك.', { className: 'note' }));
