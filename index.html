@@ -24,7 +24,7 @@
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
   :root { --navy:#1F4E79; --ink:#12212E; --green:#4A6741; --gold:#C9A34E; --cream:#FBF3E4; --sky:#E9F0F7; --muted:#5b6773; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
+  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.8; font-size:18px; }
   .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
   header { background:var(--cream); border-bottom:4px solid var(--gold); }
   .hero { display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px; padding-block:34px 36px; }
@@ -38,22 +38,24 @@
          font-size:19px; padding:12px 34px; border-radius:12px; box-shadow:0 3px 0 #163a5b; }
   .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #163a5b; }
   section { padding:34px 0 8px; }
-  h2 { font-weight:700; color:var(--navy); font-size:26px; margin:0 0 16px; }
-  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none; }
-  .chips li { background:var(--sky); border-radius:10px; padding:3px 14px; font-weight:700; color:var(--navy); }
-  .chips li.alt { background:#ECF2E9; color:var(--green); }
-  .chips small { font-weight:400; }
-  .sample { display:flex; gap:18px; align-items:center; max-width:433px; margin:18px 0 0; border:1px solid #DDE4EA; border-radius:14px; padding:14px; box-shadow:0 2px 6px rgba(18,33,46,.08); color:inherit; text-decoration:none; }
-  .sample img { flex:none; display:block; width:104px; height:147px; object-fit:cover; object-position:top; border:1px solid #DDE4EA; border-radius:8px; }
-  .sample div { flex:1; min-width:0; }
-  .sample b { display:block; font-size:20px; color:var(--navy); line-height:1.5; }
-  .sample p { margin:4px 0 10px; font-size:16px; line-height:1.75; }
-  .sample i { display:inline-block; font-style:normal; font-weight:700; font-size:16px; line-height:1.6; color:var(--navy); border:2px solid var(--navy); border-radius:999px; padding:3px 24px; }
+  h2 { font-weight:700; color:var(--navy); font-size:26px; line-height:1.4; margin:0 0 16px; }
+  .lv { list-style:none; margin:0; padding:0; }
+  .lv li { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 14px; padding:7px 0; border-top:1px solid #E7ECF0; line-height:1.7; }
+  .lv li:first-child { border-top:0; }
+  .lv b { min-width:4.2em; color:var(--navy); }
+  .lv small { font-size:15px; color:var(--muted); }
+  .sample { display:grid; gap:18px; color:inherit; text-decoration:none; }
+  .sample .txt > span { display:block; margin:2px 0 14px; }
+  .sample strong { display:block; font-size:26px; line-height:1.4; color:var(--navy); }
+  .sample strong::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
+  .sample i { display:inline-block; font-style:normal; font-weight:700; font-size:17px; line-height:1.6; color:var(--navy); background:#fff; border:2px solid var(--navy); border-radius:12px; padding:8px 26px; }
   .sample:hover i { background:var(--navy); color:#fff; }
-  .sample:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .sample:focus-visible { outline:3px solid var(--gold); outline-offset:6px; border-radius:8px; }
+  .pp { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+  .pp img { display:block; width:100%; height:auto; border:1px solid #DDE4EA; border-radius:8px; background:#fff; box-shadow:0 2px 8px rgba(18,33,46,.12); }
   .more { margin:16px 0 0; font-weight:700; }
   .more.plan { margin-top:6px; }
-  .more a { color:var(--navy); }
+  .more a { color:var(--navy); display:inline-block; padding-block:8px; margin-block:-8px; }
   .btn2 { display:inline-block; color:var(--navy); font-weight:700; font-size:18px; padding:10px 26px; border-radius:12px; border:2px solid var(--navy); text-decoration:none; }
   .who { margin:0 0 14px; }
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
@@ -61,9 +63,9 @@
 
   .pickers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { border:1px solid #DDE4EA; border-radius:14px; padding:14px 18px 16px; }
-  .card h3 { margin:0 0 8px; font-size:19px; color:var(--navy); }
-  .card .ages { margin:12px 0 0; }
-  .ages { font-size:16.5px; color:var(--muted); margin:14px 0 16px; line-height:1.8; }
+  .card h3 { margin:0 0 4px; font-size:20px; line-height:1.5; color:var(--navy); }
+  .card .ages { margin:8px 0 0; }
+  .ages { font-size:16px; color:var(--muted); line-height:1.75; }
   .terms { background:var(--cream); border-radius:14px; padding:18px 22px; border-inline-start:5px solid var(--gold); }
   .terms p { margin:0; }
   .terms p + p { margin-top:6px; }
@@ -73,17 +75,18 @@
   .cta { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 14px; padding:30px 0 40px; }
   .cta .btn2 { margin:0; }
   .cbtn { text-align:center; border-top:1px solid #DDE4EA; padding:22px 0 30px; }
-  .cbtn .btn2 { font-family:inherit; background:#fff; cursor:pointer; margin:0; font-size:16px; padding:6px 22px; border-width:1.5px; }
+  .cbtn .btn2 { font-family:inherit; background:#fff; cursor:pointer; margin:0; font-size:17px; padding:8px 24px; border-width:1.5px; }
   .contact { padding-bottom:44px; }
   .contact[hidden] { display:none; }
   .contact form { display:grid; gap:12px; max-width:560px; }
   .contact label { display:grid; gap:4px; font-weight:700; color:var(--navy); font-size:16px; }
   .contact input, .contact select, .contact textarea { font:inherit; font-weight:400; font-size:17px; color:var(--ink);
-         border:1px solid #C9D3DC; border-radius:10px; padding:8px 12px; background:#fff; width:100%; }
+         border:1px solid #7C8894; border-radius:10px; padding:8px 12px; background:#fff; width:100%; }
   .contact textarea { min-height:130px; resize:vertical; }
   .contact input:focus, .contact select:focus, .contact textarea:focus { outline:2px solid var(--gold); border-color:var(--gold); }
   .contact .send { justify-self:start; border:0; cursor:pointer; font-family:inherit; }
   .contact .thanks { background:#ECF2E9; color:var(--green); border-radius:12px; padding:14px 18px; font-weight:700; margin:0; }
+  footer a { display:inline-block; padding:8px 12px; }
   footer { border-top:1px solid #DDE4EA; color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
@@ -94,17 +97,15 @@
     .kids > span { --h:130px; }
     .btn { font-size:18px; padding:10px 30px; }
     section { padding:30px 0 6px; }
-    h2 { font-size:23px; margin-bottom:14px; }
-    .chips { gap:8px; }
-    .ages { font-size:16px; }
+    h2 { font-size:22px; margin-bottom:12px; }
+    .card h3 { font-size:18px; }
+      .sample strong { font-size:22px; }
+    .pp { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+    .pp img:nth-child(1) { display:none; }
     .pickers { grid-template-columns:1fr; gap:12px; }
       .band { margin-top:30px; padding-bottom:24px; }
     .card { padding:12px 16px 14px; }
-    .sample { max-width:none; gap:14px; padding:12px; margin-top:16px; }
-    .sample b { font-size:18px; }
-    .sample p { font-size:15px; line-height:1.7; margin-bottom:8px; }
-    .chips li { padding:2px 11px; font-size:16px; }
-    .terms { padding:16px 18px; font-size:16px; }
+            .terms { padding:16px 18px; font-size:16px; }
     .cta { padding:22px 0 30px; }
   }
   .lead { font-size:25px; font-weight:700; line-height:1.6; }
@@ -113,13 +114,14 @@
   @media (max-width:640px) { .lead { font-size:20px; } .goal { font-size:17px; margin-top:6px; } }
   .faq details { border:1px solid #DDE4EA; border-radius:14px; margin-bottom:10px; padding:0 18px; }
   .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
-         padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; }
+         padding:10px 0; font-weight:700; color:var(--navy); font-size:20px; line-height:1.5; min-height:48px; }
   .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--gold); border-width:0 3px 3px 0;
+  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--navy); border-width:0 3px 3px 0;
          transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
   .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
   .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
   .faq p { margin:0 0 14px; }
+  .faq p, .faq ul { max-width:38em; }
   .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
   @media (max-width:640px) { .faq details { padding:0 16px; } .faq summary { font-size:18px; } }
   .band .cta { padding:0; }
@@ -133,15 +135,16 @@
     .hero .txt { order:1; min-width:0; }
     .kids > [data-who=sami] { order:2; }
   }
-  /* الشاشةُ العريضة */
-  @media (min-width:1000px) {
-    .wrap { max-width:1200px; }
-    .hero { gap:72px; }
-    .pickers { grid-template-columns:1.3fr 1fr; }
-    main > section:first-child { display:grid; grid-template-columns:2fr 1fr; column-gap:16px; }
-    main > section:first-child > * { grid-column:1 / -1; }
-    main > section:first-child > .pickers { grid-column:1; }
-    main > section:first-child > .sample { grid-column:2; max-width:none; margin:0; }
+  /* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
+  @media (max-height:480px) and (orientation:landscape) {
+    .hero { padding-block:14px 16px; }
+    .kids > span { --h:120px; }
+    h1 { font-size:34px; margin-bottom:4px; }
+    .goal { margin-top:2px; }
+  }
+  /* التابلتُ فما فوق */
+  @media (min-width:700px) {
+    .sample { grid-template-columns:1fr 1.35fr; align-items:center; gap:32px; }
     .faq { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; align-items:start; }
     .faq h2 { grid-column:1 / -1; margin-bottom:4px; }
     .faq details { margin:0; }
@@ -151,6 +154,11 @@
     .terms > :nth-child(3) { grid-area:3 / 1; margin-bottom:0; }
     .terms > :nth-child(4) { grid-area:2 / 2; margin-top:6px; }
     .terms > :nth-child(5) { grid-area:3 / 2; }
+  }
+  /* الشاشةُ العريضة */
+  @media (min-width:1000px) {
+    .wrap { max-width:1200px; }
+    .hero { gap:72px; }
   }
 </style>
 </head>
@@ -173,24 +181,30 @@
     <div class="pickers">
       <div class="card">
         <h3>المستوى</h3>
-        <ul class="chips">
-          <li>الأول</li>
-          <li>الثاني</li>
-          <li>الثالث <small>(قيد الإعداد)</small></li>
+        <ul class="lv">
+          <li><b>الأول</b>من ٧ إلى ٩ سنوات</li>
+          <li><b>الثاني</b>من ١٠ إلى ١٢ سنة</li>
+          <li><b>الثالث</b>من ١٣ سنة فما فوق <small>(قيد الإعداد)</small></li>
         </ul>
-        <p class="ages">يناسب المستوى الأول في الأغلب الأطفال من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالث من ١٣ فما فوق. وقد يختلف ذلك بحسب مستوى الفهم والقراءة، والمربي أعلم بمن يدرّسه.</p>
+        <p class="ages">هذا في الأغلب، وقد يختلف بحسب مستوى الفهم والقراءة، والمربي أعلم بمن يدرّسه.</p>
       </div>
       <div class="card">
         <h3>النسخة</h3>
-        <ul class="chips">
-          <li class="alt">الطلاب</li>
-          <li class="alt">الطالبات</li>
+        <ul class="lv">
+          <li><b>الطلاب</b>الخطاب فيها للطالب</li>
+          <li><b>الطالبات</b>الخطاب فيها للطالبة</li>
         </ul>
-        <p class="ages">الكراسة واحدة في محتواها، والخطاب في نسخة الطالبات للطالبة.</p>
+        <p class="ages">الكراسة واحدة في محتواها.</p>
       </div>
     </div>
-    <a class="sample" href="namudhaj.html"><img src="assets/namudhaj/boys-1-1.jpg" alt="" width="642" height="909"><div><b>نموذج: سورة الفاتحة</b><p>درس الفاتحة كاملًا للطلاب والطالبات، ومعه نسخة المربي.</p><i>افتحه</i></div></a>
     <p class="more"><a href="khutta.html">خطة الدروس: المراحل وترتيب السور ←</a></p>
+  </section>
+
+  <section class="band">
+    <a class="sample" href="namudhaj.html">
+      <span class="txt"><strong>نموذج: سورة الفاتحة</strong><span>درس الفاتحة كاملًا للطلاب والطالبات، ومعه نسخة المربي.</span><i>شاهد نموذجًا</i></span>
+      <span class="pp"><img src="assets/namudhaj/boys-1-1.jpg" alt="" width="642" height="909"><img src="assets/namudhaj/boys-1-4.jpg" alt="" width="642" height="909"><img src="assets/namudhaj/boys-1-6.jpg" alt="" width="642" height="909"><img src="assets/namudhaj/boys-1-8.jpg" alt="" width="642" height="909"></span>
+    </a>
   </section>
 
   <!-- هذه الأسئلة في موضعين: index.html وtalab.html، فما غُيّر في أحدهما يُغيَّر في الآخر -->
@@ -218,7 +232,7 @@
   </section>
 
   <section class="band">
-    <div class="cta"><a class="btn" href="talab.html">قدّم طلبك</a><a class="btn2" href="namudhaj.html">شاهد نموذجًا</a></div>
+    <div class="cta"><a class="btn" href="talab.html">قدّم طلبك</a></div>
   </section>
 
   <section>
@@ -256,7 +270,7 @@
     <iframe name="cform-sink" title="" hidden></iframe>
   </section>
 </main>
-<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
+<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصية وشروط الاستعمال</a></footer>
 <script src="assets/tarhib.js"></script>
 <script>
   // ترحيبُ سامي وسلمى معًا: يحلُّ المتحرّكُ محلَّ الصورة، وتبقى الصورةُ إن لم يعملِ الملفّ
