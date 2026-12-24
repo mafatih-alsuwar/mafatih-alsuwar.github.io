@@ -32,6 +32,13 @@
     return ok;
   }
 
+  // السورةُ التي لم يجهزْ كتيّبُها ليس لها url، فيظهرُ اسمُها في موضعِه من خطّةِ الدروس.
+  function waiting(book) {
+    var li = el('li', '', { className: 'wait' });
+    li.append(el('b', book.sura), el('span', 'تُضاف حين تجهز'));
+    return li;
+  }
+
   function card(book, level) {
     var url = new URL(book.url, location.href).href;
     var li = el('li'), pic = el('a', '', { href: url, tabIndex: -1 }), box = el('div', '', { className: 'do' });
@@ -71,9 +78,8 @@
     }
     document.getElementById('title').textContent = 'النسخ الإلكترونية: ' + page.stage;
     var ul = el('ul', '', { className: 'books' });
-    page.books.forEach(function (b) { ul.append(card(b, page.level)); });
-    main.replaceChildren(el('h2', page.edition + ': ' + page.level), page.books.length ? ul
-      : el('p', 'لم يجهز شيء من النسخ الإلكترونية لهذه المرحلة بعد، وتُضاف هنا كلما جهزت إن شاء الله.', { className: 'note' }));
+    page.books.forEach(function (b) { ul.append(b.url ? card(b, page.level) : waiting(b)); });
+    main.replaceChildren(el('h2', page.edition + ': ' + page.level), ul);
   }
 
   addEventListener('hashchange', render);
