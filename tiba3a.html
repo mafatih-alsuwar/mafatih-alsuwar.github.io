@@ -257,8 +257,8 @@
   }
   form.addEventListener('change', function (e) { if (e.target !== fileIn) refresh(); });
 
-  fileIn.addEventListener('change', async function () {
-    var f = fileIn.files[0]; bytes = null; nPages = 0;
+  async function take(f) {
+    bytes = null; nPages = 0;
     if (!f) { refresh(); return; }
     try {
       var buf = new Uint8Array(await f.arrayBuffer());
@@ -271,7 +271,17 @@
       refresh();
       fail('لم أستطع قراءة هذا الملف. تأكد أنه ملف الكراسة الذي نزّلته من مجلدك كما هو.');
     }
-  });
+  }
+  fileIn.addEventListener('change', function () { take(fileIn.files[0]); });
+
+  // ملفٌّ جاءَ من صفحةِ المشاركة: تتركُه في مخزنِ المتصفّحِ وتفتحُ هذه الصفحةَ عند #malaf.
+  if (location.hash === '#malaf' && window.caches) (async function () {
+    var c = await caches.open('tiba3a'), url = new URL('nusakh/malaf', location.href).href, res = await c.match(url);
+    if (!res) return;
+    var f = new File([await res.blob()], decodeURIComponent(res.headers.get('X-Name') || 'malaf.pdf'), { type: 'application/pdf' });
+    await take(f);
+    $('adat').scrollIntoView();
+  })().catch(function () {});
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault(); if (!bytes) return;
