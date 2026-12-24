@@ -61,18 +61,12 @@
   .who { margin:0 0 14px; }
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
   .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:30px; }
-  .band .steps li { border-color:#E1E8EE; }
 
   .pickers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { border:1px solid #DDE4EA; border-radius:14px; padding:14px 18px 16px; }
   .card h3 { margin:0 0 8px; font-size:19px; color:var(--navy); }
   .card .ages { margin:12px 0 0; }
   .ages { font-size:16.5px; color:var(--muted); margin:14px 0 16px; line-height:1.8; }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; counter-reset:s; }
-  .steps li { background:#fff; border:1px solid #DDE4EA; border-radius:14px; padding:16px 18px; counter-increment:s; }
-  .steps li::before { content:counter(s, arabic-indic); display:inline-grid; place-items:center; width:34px; height:34px;
-         border-radius:50%; background:var(--gold); color:#fff; font-weight:700; margin-bottom:6px; }
-  .steps b { display:block; color:var(--navy); font-size:19px; }
   .terms { background:var(--cream); border-radius:14px; padding:18px 22px; border-inline-start:5px solid var(--gold); }
   .terms p { margin:0; }
   .terms p + p { margin-top:6px; }
@@ -113,9 +107,6 @@
     .sample b { font-size:18px; }
     .sample p { font-size:15px; line-height:1.7; margin-bottom:8px; }
     .chips li { padding:2px 11px; font-size:16px; }
-    .steps { grid-template-columns:1fr; gap:10px; }
-    .steps li { padding:14px 16px; display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:start; }
-    .steps li::before { margin:2px 0 0; grid-row:span 2; }
     .terms { padding:16px 18px; font-size:16px; }
     .cta { padding:22px 0 30px; }
   }
@@ -123,18 +114,7 @@
   .goal { margin:8px 0 0; font-size:19px; line-height:1.9; max-width:25em; margin-inline:auto; text-wrap:balance; }
   .goal b { color:var(--navy); }
   @media (max-width:640px) { .lead { font-size:20px; } .goal { font-size:17px; margin-top:6px; } }
-  .faq details { border:1px solid #DDE4EA; border-radius:14px; margin-bottom:10px; padding:0 18px; }
-  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;
-         padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; }
-  .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--gold); border-width:0 3px 3px 0;
-         transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
-  .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
-  .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
-  .faq p { margin:0 0 14px; }
-  .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
-  @media (max-width:640px) { .faq details { padding:0 16px; } .faq summary { font-size:18px; } }
-  .band .cta { padding:26px 0 0; }
+  .band .cta { padding:0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
   /* الشاشةُ العريضةُ والجوّالُ أفقيًّا: سلمى عن يمينِ العنوانِ وسامي عن يسارِه */
@@ -186,38 +166,8 @@
     <p class="more"><a href="khutta.html">خطة الدروس: المراحل وترتيب السور ←</a></p>
   </section>
 
-  <section class="faq" id="asila">
-    <h2>أسئلة عن الكراسات</h2>
-    <details>
-      <summary>ما غايتها؟</summary>
-      <p>غايتها أن يفهم الناشئة معاني القرآن ويتربوا عليها، وذلك من خلال سور جزء عمّ التي يحفظونها غالبًا.</p>
-    </details>
-    <details>
-      <summary>لِمَ سُمّيت «مفاتيحَ السُّوَر»؟</summary>
-      <p>لأن في كل سورة معاني مهمة هي مفاتيحها، وإدراك هذه المفاتيح يفتح أبوابًا من العلم بالله تعالى، وفهم كلامه ومراده.</p>
-    </details>
-    <details>
-      <summary>ما الكراسة؟</summary>
-      <p>الكراسة وسيلة لتقريب معاني السورة، صيغت بأسلوب تفاعلي جذاب يناسب كل مرحلة عمرية. وهي تسهّل على المربي إلقاء الدرس، وعلى الطالب المتابعة والمذاكرة.</p>
-    </details>
-    <details>
-      <summary>ما مصادرها؟</summary>
-      <p>للتفسير ثلاثة مصادر:</p>
-      <ul><li>«تفسير جزء عمّ» لابن عثيمين</li><li>«تيسير الكريم الرحمن» للسعدي</li><li>«تفسير القرآن العظيم» لابن كثير</li></ul>
-      <p>والأحاديث من الصحيحين وكتب السنن، ولا يُذكر فيها حديث ضعيف.</p>
-      <p>ونص السور من مصحف المدينة النبوية، من إصدار مجمع الملك فهد.</p>
-    </details>
-  </section>
-
   <section class="band">
-    <h2>كيف تحصل عليها؟</h2>
-    <ol class="steps">
-      <li><b>قدّم طلبك</b>مرة واحدة، واختر فيه المستوى والنسخة.</li>
-      <li><b>تصلك المرحلة الأولى</b>إذا قُبل طلبك، برسالة على بريدك فيها رابط الملفات.</li>
-      <li><b>اطلب المرحلة التالية</b>إذا أنهيت الأولى، بالطريقة المذكورة في الرسالة.</li>
-    </ol>
-  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">قدّم طلبك</a><a class="btn2" href="namudhaj.html">شاهد نموذجًا</a>
-    <p class="note">يلزمك حساب Google.</p>
+    <div class="cta"><a class="btn" href="talab.html">قدّم طلبك</a><a class="btn2" href="namudhaj.html">شاهد نموذجًا</a>
     <p class="note got">وصلتك الملفات؟ <a href="tiba3a.html">دليل استعمالها وطباعتها ←</a></p>
   </div>
   </section>
@@ -237,7 +187,7 @@
         <li>بيعها بربح.</li>
         <li>مشاركة الملفات مع غير من سبق ذكرهم.</li>
       </ul>
-      <p>ومن أراد الملفات يُدلّ على <a href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform">رابط الطلب</a>.<br>ومن وجد فيها خطأ فلينبّهني مشكورًا.</p>
+      <p>ومن أراد الملفات يُدلّ على <a href="talab.html">رابط الطلب</a>.<br>ومن وجد فيها خطأ فلينبّهني مشكورًا.</p>
     </div>
   </section>
 
@@ -276,13 +226,6 @@
     kids.addEventListener('click', function () { greet('tap'); });
     kids.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') greet('tap'); });
   })();
-  // القادمُ من زرِّ «تعرّف على الكراسات واطلبها» يجدُ أجوبةَ الأسئلةِ مفتوحةً، فيمرُّ بها قبلَ زرِّ الطلب
-  function asila() {
-    if (location.hash !== '#asila') return;
-    document.querySelectorAll('#asila details').forEach(function (d) { d.open = true; });
-  }
-  addEventListener('hashchange', asila);
-  asila();
   document.getElementById('copen').addEventListener('click', function () {
     var sec = document.getElementById('tawasul'), open = sec.hidden;
     sec.hidden = !open; this.setAttribute('aria-expanded', open);
