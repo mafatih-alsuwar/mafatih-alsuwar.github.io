@@ -34,17 +34,13 @@
     const s = Math.sin(2 * Math.PI * t / 0.76);
     return s * (1.4 - 0.4 * s * s) * ease(u(t, 0, 0.3)) * (1 - ease(u(t, 1.5, 2.7)));
   };
-  const rise = (t, a, b) => 1 - ease(u(t, a, b));                              // ما بقيَ من الانخفاض
-  const salam = (t, low) => {
-    const w = t - 0.72, over = bump(t, 0.6, 1.05);
+  // تبدأُ اليدُ مرفوعةً كما في الرسمِ الساكن، وتنتهي إليه
+  const salam = t => {
+    const w = t - 0.3;
     return {
-      arm: -50 * low * rise(t, 0.28, 0.8) + 2.5 * hold(t, 0.4, 3.7, 0.8) + 2 * swing(w - 0.03),
-      wave: -118 * low * rise(t, 0.12, 0.74) + 5 * low * over + 15 * swing(w),
-      fore: 1 - 0.36 * low * bump(t, 0.08, 0.76),                               // الساعدُ يمرُّ أمامَ الجسمِ فيقصرُ للناظر
-      palm: -14 * low * bump(t, 0.25, 0.85) + 13 * swing(w - 0.09),
-      sway: -0.8 * low * bump(t, 0, 0.5) + 1 * hold(t, 0.35, 3.8, 0.8) + 0.5 * swing(w - 0.14),
-      head: 5 * hold(t, 0.42, 4.05, 0.75) + 0.7 * swing(w - 0.18),
-      mouth: 1 + 0.06 * hold(t, 0.4, 3.6, 0.5), brow: -1.6 * hold(t, 0.35, 3.3, 0.4), eye: blink(t, 0.3) * blink(t, 3.3),
+      arm: 2.5 * hold(t, 0.05, 3.35, 0.8) + 2 * swing(w - 0.03), wave: 15 * swing(w), palm: 13 * swing(w - 0.09),
+      sway: 1 * hold(t, 0, 3.45, 0.8) + 0.5 * swing(w - 0.14), head: 5 * hold(t, 0.07, 3.7, 0.75) + 0.7 * swing(w - 0.18),
+      mouth: 1 + 0.06 * hold(t, 0.05, 3.25, 0.5), brow: -1.6 * hold(t, 0, 2.95, 0.4), eye: blink(t, 2.95),
     };
   };
 
@@ -64,17 +60,16 @@
       idle: [1.7, t => ({ qr: 5 * osc(t, 0, 1.6, 1), head: 1.8 * bump(t, 0, 1.7) })],
     },
     farih: {
-      // ترتفعُ الذراعُ من جانبِ الجسم، ثمّ تلوّح
-      enter: [4.1, t => salam(t, 1)],
-      // تنخفضُ الذراعُ قليلًا تهيّؤًا مع قفزةٍ صغيرة، ثمّ تلوّح
-      tap: [4.1, t => { const p = salam(t, 0.3 * ease(u(t, 0, 0.2))); return { ...p, y: -10 * hop(t, 0.22, 0.56) - 3 * hop(t, 0.58, 0.8) }; }],
+      enter: [3.75, t => salam(t)],
+      // قفزةٌ صغيرةٌ مع أوّلِ التلويح
+      tap: [3.75, t => ({ ...salam(t), y: -10 * hop(t, 0.1, 0.44) - 3 * hop(t, 0.46, 0.68) })],
       idle: [1.8, t => ({ head: 2 * bump(t, 0, 1.8), sway: 0.4 * bump(t, 0.1, 1.8) })],
     },
   };
   ACTS.haair.blink = ACTS.farih.blink = [0.22, t => ({ eye: blink(t, 0) })];
 
   // ---------- المفاصلُ ومراكزُ التكبير، بإحداثيّاتِ الرسمِ المعتمد ----------
-  const REST = { b1: 1, b2: 1, cloud: 1, q: 1, qr: 0, head: 0, brow: 0, eye: 1, y: 0, wave: 0, fore: 1, palm: 0, arm: 0, sway: 0, lamp: 0, mouth: 1 };
+  const REST = { b1: 1, b2: 1, cloud: 1, q: 1, qr: 0, head: 0, brow: 0, eye: 1, y: 0, wave: 0, palm: 0, arm: 0, sway: 0, lamp: 0, mouth: 1 };
   for (let i = 0; i < 7; i++) { REST['r' + i] = 1; REST['l' + i] = 1; }
   const n = v => +v.toFixed(3);
   const scale = (x, y, sx, sy = sx) => `translate(${n(x - x * sx)} ${n(y - y * sy)}) scale(${n(sx)} ${n(sy)})`;
@@ -197,7 +192,7 @@
           this.part.whole.style.display = split ? 'none' : '';
           this.cuts.forEach(g => { g.style.display = split ? '' : 'none'; });
         }
-        this.set('wave', `${turn(q.wave, 20, 186)} ${scale(20, 186, 1, q.fore)}`, !q.wave && q.fore === 1);
+        this.set('wave', turn(q.wave, 20, 186), !q.wave);
         this.set('palm', turn(q.palm, 18.5, 77), !q.palm);
         this.set('arm', turn(q.arm, ...this.shoulder), !q.arm);
         this.set('lamp', turn(q.lamp, 222, 246), !q.lamp);
