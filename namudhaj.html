@@ -33,7 +33,7 @@
   .try { margin:10px 0 8px; }
   .try a { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:5px 20px; border-radius:999px; }
   .try a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .try small { color:var(--muted); font-size:15px; margin-inline-start:6px; }
+  .try small { display:inline-block; color:var(--muted); font-size:15px; margin-inline-start:6px; }
   .pick { position:sticky; top:0; background:#fff; z-index:2; padding:14px 0 10px; border-bottom:1px solid #DDE4EA; }
   .grp { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:4px 0; }
   .grp span { font-weight:700; color:var(--muted); font-size:15px; min-width:4.5em; }
@@ -66,7 +66,7 @@
   <a class="back" href="./">→ مفاتيحُ السُّوَر</a>
   <h1>نموذجٌ: سورةُ الفاتحة</h1>
   <p class="lead">كرّاسةُ الفاتحةِ كاملةً كما تصلُك، فاخترِ النسخةَ والمستوى.</p>
-  <p class="try"><a href="kitab-fatiha.html">جرِّبِ الكتيّبَ الإلكترونيّ</a> <small>للمستوى الأوّل</small></p>
+  <p class="try"><a id="kitab" href="kitab-fatiha-boys-1.html">جرِّبِ الكتيّبَ الإلكترونيّ</a> <small id="kitabFor">للطلّاب، المستوى الأوّل</small></p>
   <p class="jump"><a href="khutta.html">خطّةُ الدروس: المراحلُ وترتيبُ السور ←</a></p>
 </div></header>
 <main class="wrap">
@@ -96,6 +96,8 @@
     if (!document.getElementById(id)) id = 'boys-1';
     document.querySelectorAll('.book').forEach(function (s) { s.hidden = s.id !== id; });
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.b === id); });
+    document.getElementById('kitab').href = 'kitab-fatiha-' + id + '.html';
+    document.getElementById('kitabFor').textContent = (id.indexOf('girls') ? 'للطلّاب' : 'للطالبات') + '، المستوى ' + (id.slice(-1) === '1' ? 'الأوّل' : 'الثاني');
   }
   btns.forEach(function (b) { b.onclick = function () { history.replaceState(null, '', '#' + b.dataset.b); show(b.dataset.b); window.scrollTo(0, 0); }; });
   show(location.hash.slice(1));
