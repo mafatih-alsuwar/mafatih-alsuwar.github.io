@@ -146,11 +146,11 @@
     .faq h2 { grid-column:1 / -1; margin-bottom:4px; }
     .faq details { margin:0; }
     .terms { display:grid; grid-template-columns:1fr 1fr; column-gap:40px; }
-    .terms > :first-child, .terms > :last-child { grid-column:1 / -1; }
-    .terms ul + p, .terms ul + p + ul { grid-column:2; }
-    .terms > p:nth-child(2), .terms > p:nth-child(4) { grid-row:2; margin-top:6px; }
-    .terms > ul { grid-row:3; }
-    .terms > p:last-child { grid-row:4; margin:0; }
+    .terms > :first-child { grid-column:1 / -1; }
+    .terms > :nth-child(2) { grid-area:2 / 1; margin-top:6px; }
+    .terms > :nth-child(3) { grid-area:3 / 1; margin-bottom:0; }
+    .terms > :nth-child(4) { grid-area:2 / 2; margin-top:6px; }
+    .terms > :nth-child(5) { grid-area:3 / 2; }
   }
 </style>
 </head>
