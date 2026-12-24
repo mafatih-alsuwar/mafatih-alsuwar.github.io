@@ -37,7 +37,6 @@
   .seg button { font:inherit; font-size:16px; font-weight:700; line-height:1.7; border:0; border-radius:999px; padding:6px 22px; cursor:pointer; background:none; color:var(--navy); }
   .seg button[aria-pressed="true"] { background:var(--navy); color:#fff; }
   h2 { font-weight:700; color:var(--navy); font-size:24px; margin:26px 0 12px; }
-  h2 small { font-weight:400; font-size:16px; color:var(--muted); margin-inline-start:8px; }
   .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
   .card { display:flex; gap:18px; align-items:center; border:1px solid #DDE4EA; border-radius:14px; padding:14px; box-shadow:0 2px 6px rgba(18,33,46,.08); color:inherit; text-decoration:none; }
   .card img { flex:none; display:block; width:128px; height:181px; object-fit:cover; object-position:top; border:1px solid #DDE4EA; border-radius:8px; }
@@ -74,7 +73,6 @@
     h1 { font-size:28px; }
     .lead { font-size:16px; }
     h2 { font-size:21px; }
-    h2 small { font-size:15px; }
     .pick { gap:10px; margin-top:20px; }
     .grp { width:100%; }
     .grp > span { min-width:3.6em; }
@@ -94,7 +92,7 @@
 <header><div class="wrap">
   <a class="back" href="./">→ مفاتيحُ السُّوَر</a>
   <h1>نموذج: سورة الفاتحة</h1>
-  <p class="lead">درس الفاتحة كاملًا كما يصلك، فاختر النسخة والمستوى.</p>
+  <p class="lead">درس الفاتحة كاملًا كما يصلك. اختر النسخة والمستوى.</p>
 </div></header>
 <main class="wrap">
   <div class="pick">
@@ -108,7 +106,7 @@
     <a class="card" id="kitab"><img alt=""><div><b>الكتيب الإلكتروني</b><p id="kitabP"></p><i>افتحه</i></div></a>
   </div>
 
-  <h2>للمربي <small>وفيهما أجوبة الأسئلة</small></h2>
+  <h2>للمربي</h2>
   <div class="cards">
     <a class="card murabbi" id="mulhaq"><img alt=""><div><b>ملحق المربي المطبوع</b><p>صفحة واحدة فيها أهداف الدرس وما يعينك عليه.</p><i>تصفّحه</i></div></a>
     <a class="card murabbi" id="murabbi"><img alt=""><div><b>نسخة المربي الإلكترونية</b><p>تفتح الكراسة، وتضغط على العلامة، فيظهر لك ما يعينك في ذلك الموضع.</p><i>افتحها</i></div></a>
