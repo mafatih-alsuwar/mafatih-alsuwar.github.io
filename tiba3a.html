@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل استعمال الملفات وطباعتها · مفاتيحُ السُّوَر</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="ما في مجلد المرحلة من ملفات، وكيف يُطبع كل منها، وأداة تجهّز الكراسة للطباعة كتيبًا يُطوى.">
+<meta name="description" content="ما في صفحة المشاركة من ملفات، وكيف يُستعمل كل منها ويُطبع، وأداة تجهّز الكراسة للطباعة كتيبًا يُطوى.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/shiar/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/shiar/icon-180.png">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://mafatih-alsuwar.github.io/tiba3a.html">
 <meta property="og:title" content="دليل استعمال الملفات وطباعتها · مفاتيحُ السُّوَر">
-<meta property="og:description" content="ما في مجلد المرحلة من ملفات، وكيف يُطبع كل منها، وأداة تجهّز الكراسة للطباعة كتيبًا يُطوى.">
+<meta property="og:description" content="ما في صفحة المشاركة من ملفات، وكيف يُستعمل كل منها ويُطبع، وأداة تجهّز الكراسة للطباعة كتيبًا يُطوى.">
 <meta property="og:image" content="https://mafatih-alsuwar.github.io/assets/shiar/rabit.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,11 +36,13 @@
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
   .files { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; }
   .files li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; }
-  .files h3 { margin:0 0 2px; font-size:20px; color:var(--navy); }
-  .files .for { margin:0 0 8px; font-weight:700; color:var(--green); font-size:16px; }
+  .files h4 { margin:0 0 4px; font-size:19px; color:var(--navy); }
+  .files.t h4 { color:var(--green); }
+  .intro { margin:0; }
+  .who { display:inline-block; margin:18px 0 10px; padding:2px 22px; border-radius:10px; background:var(--navy); color:#fff; font-size:18px; }
+  .who.t { background:var(--green); margin-top:24px; }
   .files p { margin:0; font-size:16.5px; line-height:1.85; }
-  .files p + p { margin-top:6px; }
-  .tag { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; font-size:14.5px; border-radius:999px; padding:0 12px; margin-top:10px; }
+  .tag { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; font-size:14.5px; border-radius:999px; padding:0 12px; margin-top:10px; text-decoration:none; }
   .after { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0; padding:0; list-style:none; }
   .after li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; font-size:16.5px; line-height:1.85; }
   .after svg { display:block; height:110px; width:auto; max-width:100%; margin:0 auto 8px; }
@@ -95,31 +97,44 @@
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="./">→ مفاتيحُ السُّوَر</a>
+  <a class="back" id="back" href="./">→ مفاتيحُ السُّوَر</a>
   <h1>دليل استعمال الملفات وطباعتها</h1>
-  <p class="lead">في مجلد كل مرحلة ثلاثة أنواع من الملفات، ولكل نوع طريقة في الطباعة.</p>
+  <p class="lead">ما في صفحة المشاركة من ملفات، وكيف تستعمل كل ملف وتطبعه.</p>
 </div></header>
 
 <main class="wrap">
   <section>
-    <h2>ما في المجلد؟</h2>
+    <h2>ما في صفحة المشاركة؟</h2>
+    <p class="intro">هي الصفحة التي وصلك رابطها في رسالة المرحلة، وفيها قسمان. وما لم يجهز بعد كُتب بجانبه «تُضاف حين تجهز».</p>
+    <h3 class="who">للطالب</h3>
     <ul class="files">
       <li>
-        <h3>الكراسة</h3>
-        <p class="for">لكل طالب نسخة</p>
-        <p>تُطبع على ثلاث ورقات A4 من الوجهين، ثم تُطوى من وسطها فتصير كتيبًا. والأحسن لها ورق سميك قليلًا، نحو ١٢٠ غرامًا.</p>
-        <span class="tag">جهّزها بالأداة أدناه</span>
+        <h4>جدول المفاتيح الفارغ</h4>
+        <p>يملؤه الطالب بعد كل سورة. اطبعه كما هو لكل طالب نسخة، على ورق بمقاس A5، وهو نصف ورقة A4. فإن كان صفحتين فاطبعهما على وجهي ورقة واحدة.</p>
       </li>
       <li>
-        <h3>ملحق المربي</h3>
-        <p class="for">خاص بالمربي</p>
+        <h4>الكراسة المطبوعة</h4>
+        <p>لكل طالب نسخة، على ثلاث ورقات A4 من الوجهين، تُطوى من وسطها فتصير كتيبًا. والأحسن لها ورق سميك قليلًا، نحو ١٢٠ غرامًا.</p>
+        <a class="tag" href="#adat">جهّزها بالأداة أدناه</a>
+      </li>
+      <li>
+        <h4>الكراسة الإلكترونية</h4>
+        <p>لمن لم تتيسر له الطباعة. تُفتح من الجوال أو التابلت أو الحاسوب، ويكتب الطالب فيها ويلوّن.</p>
+      </li>
+    </ul>
+    <h3 class="who t">للمربي</h3>
+    <ul class="files t">
+      <li>
+        <h4>جدول المفاتيح المملوء</h4>
+        <p>تراجع به ما كتبه الطلاب في جداولهم.</p>
+      </li>
+      <li>
+        <h4>ملحق المربي المطبوع</h4>
         <p>ورقة واحدة فيها ما يعينك على إعداد الدرس. وتُطبع كما هي على ورقة A4 عادية.</p>
       </li>
       <li>
-        <h3>جدول المفاتيح</h3>
-        <p class="for">لكل طالب نسخة في كل مرحلة</p>
-        <p>في المجلد جدولان: الفارغ للطالب يملؤه بعد كل سورة، والمملوء لك تراجع به.</p>
-        <p>اطبع الفارغ كما هو لكل طالب نسخة، على ورق بمقاس A5، وهو نصف ورقة A4. فإن كان صفحتين فاطبعهما على وجهي ورقة واحدة.</p>
+        <h4>نسخة المربي الإلكترونية</h4>
+        <p>الكراسة نفسها ومعها الملحق: اضغط على العلامة في الصفحة، فيظهر لك ما يعينك في ذلك الموضع.</p>
       </li>
     </ul>
   </section>
@@ -131,7 +146,7 @@
         <legend><span>١</span>اختر ملف الكراسة</legend>
         <div class="pick">
           <label class="fbtn"><input type="file" id="file" accept="application/pdf,.pdf">اختر ملف PDF</label>
-          <span id="fname">نزّل الملف من مجلدك إلى جهازك أولًا، ثم اختره هنا.</span>
+          <span id="fname">إن جئت بزر «أداة الطباعة» من صفحة المشاركة وجدت الكراسة هنا جاهزة. وإلا فاختر ملفها من جهازك.</span>
         </div>
       </fieldset>
 
@@ -269,7 +284,7 @@
     } catch (err) {
       $('fname').textContent = f.name;
       refresh();
-      fail('لم أستطع قراءة هذا الملف. تأكد أنه ملف الكراسة الذي نزّلته من مجلدك كما هو.');
+      fail('لم أستطع قراءة هذا الملف. تأكد أنه ملف الكراسة كما نزّلته.');
     }
   }
   fileIn.addEventListener('change', function () { take(fileIn.files[0]); });
@@ -317,6 +332,12 @@
     }
     $('go').disabled = false;
   });
+
+  // مَن جاءَ من صفحةِ المشاركةِ يرجعُ إليها، ورابطُها لا يُعرَفُ هنا فيُرجَعُ بتاريخِ المتصفّح.
+  if (/\/nusakh\/$/.test(document.referrer.split('#')[0]) && history.length > 1) {
+    $('back').textContent = '→ صفحة المشاركة';
+    $('back').addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+  }
 
   refresh();
 })();
