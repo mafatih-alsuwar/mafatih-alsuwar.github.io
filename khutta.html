@@ -62,6 +62,16 @@
     h1 { font-size:28px; }
     .lead { font-size:16px; }
   }
+  /* الشاشةُ العريضة */
+  @media (min-width:1000px) {
+    .wrap { max-width:1200px; }
+  }
+  @media (min-width:1200px) {
+    .stages { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, auto); grid-auto-flow:column; column-gap:40px; }
+    .stages > li:nth-child(3)::after { display:none; }
+    .stages ol li { font-size:16px; padding:3px 10px; margin-inline-end:12px; }
+    .stages ol li:not(:first-child)::before { width:12px; }
+  }
 </style>
 </head>
 <body>

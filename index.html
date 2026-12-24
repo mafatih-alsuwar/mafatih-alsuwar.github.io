@@ -132,6 +132,25 @@
     .hero .txt { order:1; min-width:0; }
     .kids > [data-who=sami] { order:2; }
   }
+  /* الشاشةُ العريضة */
+  @media (min-width:1000px) {
+    .wrap { max-width:1200px; }
+    .hero { gap:72px; }
+    .pickers { grid-template-columns:1.3fr 1fr; }
+    main > section:first-child { display:grid; grid-template-columns:2fr 1fr; column-gap:16px; }
+    main > section:first-child > * { grid-column:1 / -1; }
+    main > section:first-child > .pickers { grid-column:1; }
+    main > section:first-child > .sample { grid-column:2; max-width:none; margin:0; }
+    .faq { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; align-items:start; }
+    .faq h2 { grid-column:1 / -1; margin-bottom:4px; }
+    .faq details { margin:0; }
+    .terms { display:grid; grid-template-columns:1fr 1fr; column-gap:40px; }
+    .terms > :first-child, .terms > :last-child { grid-column:1 / -1; }
+    .terms ul + p, .terms ul + p + ul { grid-column:2; }
+    .terms > p:nth-child(2), .terms > p:nth-child(4) { grid-row:2; margin-top:6px; }
+    .terms > ul { grid-row:3; }
+    .terms > p:last-child { grid-row:4; margin:0; }
+  }
 </style>
 </head>
 <body>

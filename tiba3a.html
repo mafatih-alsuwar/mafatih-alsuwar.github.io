@@ -93,6 +93,15 @@
     .after { grid-template-columns:1fr; gap:12px; }
         .tool { padding:4px 16px 18px; }
   }
+  /* الشاشةُ العريضة */
+  @media (min-width:1000px) {
+    .wrap { max-width:1200px; }
+    .tool { display:grid; grid-template-columns:2fr 3fr; column-gap:44px; padding:6px 26px 22px; }
+    .tool > :not(fieldset) { grid-column:1 / -1; justify-self:start; }
+    .tool > .out, .tool > .err { justify-self:stretch; }
+    .after li { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; column-gap:22px; }
+    .after svg { grid-row:1 / span 2; margin:0; align-self:center; }
+  }
 </style>
 </head>
 <body>

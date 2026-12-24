@@ -43,3 +43,22 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; t
   .notes { padding:5px 11px; font-size:14.5px; }
   .btns a, .btns button { font-size:15px; }
 }
+
+/* الشاشةُ العريضة: السورةُ في سطرٍ واحد، غلافُها ثمّ نسختاها متجاورتَين. */
+@media (min-width:1000px) {
+  .wrap { max-width:1200px; }
+  header .wrap { display:grid; grid-template-columns:1fr auto auto; column-gap:12px; }
+  header .back, header h1, .lead { grid-column:1; }
+  header .back { grid-row:1; }
+  header h1 { grid-row:2; }
+  .lead { grid-row:3; }
+  .notes { grid-area:2 / 2 / span 2; align-self:center; margin:0; padding:7px 20px; }
+  #notes { grid-column:3; }
+  .tabs .wrap { grid-template-columns:220px 220px; }
+  .list { grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .card { grid-column:1 / -1; display:grid; grid-template-columns:minmax(200px, 1fr) 2fr 2fr; align-items:center; column-gap:24px; padding:18px 22px; }
+  .row { margin:0; padding:0 24px 0 0; border-top:0; border-inline-start:1px solid var(--line); }
+  .head + .row:last-child { grid-column:2 / -1; display:grid; grid-template-columns:1fr 1fr; align-items:center; column-gap:24px; }
+  .head + .row:last-child h4 { margin:0; }
+  .head + .row:last-child .btns { grid-template-columns:1fr 1fr; padding-inline-start:25px; }
+}
