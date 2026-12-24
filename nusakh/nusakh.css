@@ -1,0 +1,29 @@
+@font-face { font-family:N; src:url(../assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:N; src:url(../assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
+:root { --navy:#1F4E79; --ink:#12212E; --gold:#C9A34E; --cream:#FBF3E4; --muted:#5b6773; --line:#DDE4EA; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
+.wrap { width:100%; max-width:880px; margin:0 auto; padding:0 22px; }
+header { background:var(--cream); border-bottom:4px solid var(--gold); padding-block:26px 20px; }
+.back { color:var(--navy); font-weight:700; text-decoration:none; font-size:16px; }
+h1 { font-weight:700; color:var(--navy); font-size:34px; line-height:1.3; margin:6px 0 4px; }
+.lead { margin:0; }
+main { flex:1; padding-bottom:40px !important; }
+h2 { font-weight:700; color:var(--navy); font-size:24px; margin:28px 0 14px; }
+.books { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:18px; margin:0; padding:0; list-style:none; }
+.books a { display:block; height:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; color:var(--navy); text-decoration:none; text-align:center; box-shadow:0 2px 6px rgba(18,33,46,.08); }
+.books a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.books img { display:block; width:100%; height:auto; border-bottom:1px solid var(--line); }
+.books b { display:block; font-size:19px; padding:8px 10px 0; }
+.books span { display:inline-block; margin:4px 0 14px; padding:3px 24px; border-radius:999px; background:var(--navy); color:#fff; font-weight:700; font-size:16px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
+@media (max-width:640px) {
+  body { font-size:17px; line-height:1.8; }
+  .wrap { padding:0 26px; }
+  h1 { font-size:28px; }
+  .lead { font-size:16px; }
+  h2 { font-size:21px; }
+  .books { grid-template-columns:repeat(2, 1fr); gap:14px; }
+  .books b { font-size:17px; }
+  .books span { padding:2px 18px; font-size:15px; }
+}
