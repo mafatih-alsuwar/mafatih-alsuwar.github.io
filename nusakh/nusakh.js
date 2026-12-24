@@ -1,9 +1,10 @@
 /*
- * صفحةُ النسخِ الإلكترونيّة. لكلِّ مرحلةٍ ومستوًى ونسخةٍ رمزٌ عشوائيٌّ بعدَ # في الرابط، ومنه اسمُ ملفِّها ومفتاحُ فكِّه.
- * والملفّاتُ (*.bin) مشفّرة، والرموزُ ليست في هذا المستودع، فلا يُعرَفُ منه رابطٌ ولا ما وراءَه.
+ * صفحةُ المشاركة. لكلِّ مرحلةٍ ومستوًى ونسخةٍ رمزٌ عشوائيٌّ بعدَ # في الرابط، ومنه اسمُ ملفِّها ومفتاحُ فكِّه.
+ * والملفّاتُ (*.bin) مشفّرة، ومنها المطبوعات، والرموزُ ليست في هذا المستودع، فلا يُعرَفُ منه رابطٌ ولا ما وراءَه.
  */
 (function () {
-  var main = document.getElementById('nusakh');
+  var main = document.getElementById('nusakh'), tabs = document.getElementById('tabs');
+  var WAIT = 'تُضاف حين تجهز';
 
   function el(tag, text, props) {
     var e = Object.assign(document.createElement(tag), props || {});
@@ -12,76 +13,178 @@
   }
   function sha(text) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); }
 
-  async function load(code) {
-    var id = Array.from(new Uint8Array(await sha('name:' + code)), function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 20);
-    var res = await fetch(id + '.bin', { cache: 'no-cache' });
+  async function open(name, code) {
+    var res = await fetch(name + '.bin', { cache: 'no-cache' });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(res.status);
     var data = new Uint8Array(await res.arrayBuffer());
     var key = await crypto.subtle.importKey('raw', await sha('key:' + code), 'AES-GCM', false, ['decrypt']);
-    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
-    return JSON.parse(new TextDecoder().decode(plain));
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
+  }
+  async function load(code) {
+    var id = Array.from(new Uint8Array(await sha('name:' + code)), function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 20);
+    var plain = await open(id, code);
+    return plain && JSON.parse(new TextDecoder().decode(plain));
   }
 
-  async function copy(url) {
-    try { await navigator.clipboard.writeText(url); return true; } catch (e) {}
-    var t = el('textarea', '', { value: url });
+  // الملفُّ المطبوعُ يُجلَبُ عند أوّلِ ضغطة، ثمّ يبقى حاضرًا.
+  var held = {};
+  function file(f) {
+    return held[f.file] || (held[f.file] = open(f.file, location.hash.slice(1)).then(function (b) {
+      if (!b) throw new Error('missing');
+      return new File([b], f.name, { type: 'application/pdf' });
+    }).catch(function (e) { delete held[f.file]; throw e; }));
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    var t = el('textarea', '', { value: text });
     document.body.append(t); t.select();
     var ok = document.execCommand('copy');
     t.remove();
     return ok;
   }
 
-  // السورةُ التي لم يجهزْ كتيّبُها ليس لها url، فيظهرُ اسمُها في موضعِه من خطّةِ الدروس.
+  /* الأزرار */
+  function button(label, run, cls) {
+    var b = el('button', label, { type: 'button', className: cls || '' });
+    b.setAttribute('aria-live', 'polite');
+    b.onclick = async function () {
+      if (b.disabled) return;
+      b.disabled = true;
+      var said;
+      try { said = await run(b); } catch (e) { said = 'لم يُفتح، أعد الضغط'; }
+      b.disabled = false;
+      b.textContent = said || label;
+      if (said) setTimeout(function () { b.textContent = label; }, 2500);
+    };
+    return b;
+  }
+  function link(label, url, cls) { return el('a', label, { href: url, className: cls || '' }); }
+
+  function save(f) {
+    var a = el('a', '', { href: URL.createObjectURL(f), download: f.name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+  function download(f) {
+    return button('تنزيل', async function (b) { b.textContent = 'لحظة…'; save(await file(f)); return 'نُزّل ✓'; });
+  }
+  function shareFile(f) {
+    return button('مشاركة', async function (b) {
+      b.textContent = 'لحظة…';
+      var x = await file(f), d = { files: [x] };
+      if (!navigator.canShare || !navigator.canShare(d)) { save(x); return 'نُزّل لتشاركه'; }
+      try { await navigator.share(d); } catch (e) {
+        if (e.name === 'NotAllowedError') return 'جاهز، اضغط ثانية';
+        if (e.name !== 'AbortError') throw e;
+      }
+    });
+  }
+  function print(f) {
+    return button('طباعة', async function (b) {
+      var w = window.open('', '_blank');
+      b.textContent = 'لحظة…';
+      try {
+        var url = URL.createObjectURL(await file(f));
+        if (w) w.location = url; else location.href = url;
+      } catch (e) { if (w) w.close(); throw e; }
+    });
+  }
+  // أداةُ الطباعةِ في الموقع: يُترَكُ لها الملفُّ في مخزنِ المتصفّح، فتفتحُه من غيرِ أن يختارَه المربّي.
+  function tool(f) {
+    return button('جهّزها للطباعة', async function (b) {
+      b.textContent = 'لحظة…';
+      var x = await file(f), c = await caches.open('tiba3a');
+      await c.put('malaf', new Response(x, { headers: { 'X-Name': encodeURIComponent(f.name) } }));
+      location.href = '../tiba3a.html#malaf';
+    }, 'main');
+  }
+  function shareLink(url, text) {
+    return button('مشاركة', async function () {
+      // المتصفّحُ الذي لا قائمةَ مشاركةٍ فيه يفتحُ واتساب.
+      if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); return; }
+      try { await navigator.share({ title: text, text: text, url: url }); } catch (e) { if (e.name !== 'AbortError') throw e; }
+    });
+  }
+  function copyLink(url) {
+    return button('نسخ الرابط', async function () {
+      if (await copy(url)) return 'نُسخ ✓';
+      prompt('انسخ الرابط من هنا:', url);
+    });
+  }
+
+  /* الصفحة */
+  function row(title, buttons) {
+    var d = el('div', '', { className: 'row' }), g = el('div', '', { className: 'btns' });
+    d.append(el('h4', title));
+    if (buttons) { buttons.forEach(function (b) { g.append(b); }); d.append(g); }
+    else d.append(el('p', WAIT, { className: 'later' }));
+    return d;
+  }
+  function card(title, cover, rows) {
+    var s = el('li', '', { className: 'card' }), h = el('div', '', { className: 'head' });
+    if (cover) h.append(el('img', '', { src: cover, alt: '', width: 642, height: 909 }));
+    h.append(el('h3', title));
+    s.append(h);
+    rows.forEach(function (r) { s.append(r); });
+    return s;
+  }
   function waiting(book) {
     var li = el('li', '', { className: 'wait' });
-    li.append(el('b', book.sura), el('span', 'تُضاف حين تجهز'));
+    li.append(el('b', book.sura), el('span', WAIT));
     return li;
   }
 
-  function card(book, level) {
-    var url = new URL(book.url, location.href).href;
-    var li = el('li'), pic = el('a', '', { href: url, tabIndex: -1 }), box = el('div', '', { className: 'do' });
-    pic.setAttribute('aria-hidden', 'true');
-    pic.append(el('img', '', { src: book.cover, alt: '', width: 642, height: 909 }));
+  function student(page) {
+    var ul = el('ul', '', { className: 'list' }), t = page.tables;
+    if (t) ul.append(card('جدول المفاتيح', '', [row('ورقة فارغة يملؤها الطالب بعد كل سورة', [print(t.blank), download(t.blank), shareFile(t.blank)])]));
+    page.books.forEach(function (b) {
+      if (!b.url && !b.print) { ul.append(waiting(b)); return; }
+      var url = b.url && new URL(b.url, location.href).href;
+      ul.append(card(b.sura, b.cover, [
+        row('النسخة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
+        row('النسخة المطبوعة', b.print && [tool(b.print), download(b.print), shareFile(b.print)])
+      ]));
+    });
+    return ul;
+  }
+  function teacher(page) {
+    var ul = el('ul', '', { className: 'list' }), t = page.tables;
+    if (t) ul.append(card('جدول المفاتيح', '', [row('الورقة مملوءة، تراجع بها', [print(t.full), download(t.full), shareFile(t.full)])]));
+    page.books.forEach(function (b) {
+      if (!b.murabbi && !b.guide) { ul.append(waiting(b)); return; }
+      var url = b.murabbi && new URL(b.murabbi, location.href).href;
+      ul.append(card(b.sura, b.cover, [
+        row('نسخة المربي الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, 'نسخة المربي، ' + b.sura + '، ' + page.level)]),
+        row('ملحق المربي المطبوع', b.guide && [print(b.guide), download(b.guide), shareFile(b.guide)])
+      ]));
+    });
+    return ul;
+  }
 
-    var bCopy = el('button', 'نسخ الرابط', { type: 'button' });
-    bCopy.setAttribute('aria-live', 'polite');
-    bCopy.onclick = async function () {
-      if (!await copy(url)) { prompt('انسخ الرابط من هنا:', url); return; }
-      bCopy.textContent = 'نُسخ ✓'; bCopy.classList.add('done');
-      setTimeout(function () { bCopy.textContent = 'نسخ الرابط'; bCopy.classList.remove('done'); }, 2000);
-    };
-
-    var bShare = el('button', 'مشاركة الرابط', { type: 'button' });
-    bShare.onclick = function () {
-      var text = book.sura + '، ' + level;
-      // المتصفّحُ الذي لا قائمةَ مشاركةٍ فيه يفتحُ واتساب.
-      if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
-      else open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
-    };
-
-    box.append(el('b', book.sura), el('a', 'افتح', { href: url }), bCopy, bShare);
-    // نسخةُ المربّي بلا نسخٍ ولا مشاركة، حتى لا تُرسَلَ إلى الأولادِ خطأً.
-    if (book.murabbi) box.append(el('a', 'نسخة المربي', { href: book.murabbi, className: 'murabbi' }));
-    li.append(pic, box);
-    return li;
+  function show(page, who) {
+    tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.who === who); });
+    document.body.dataset.who = who;
+    main.replaceChildren(who === 'murabbi' ? teacher(page) : student(page));
   }
 
   async function render() {
     var code = location.hash.slice(1), page = null, failed = false;
     try { page = code ? await load(code) : null; } catch (e) { failed = true; }
     if (code !== location.hash.slice(1)) return;
+    tabs.hidden = !page;
+    document.getElementById('title').textContent = page ? page.stage : 'صفحة المشاركة';
+    document.getElementById('sub').textContent = page ? page.edition + '، ' + page.level : '';
     if (!page) {
-      document.getElementById('title').textContent = 'النسخ الإلكترونية';
       main.replaceChildren(el('p', failed ? 'لم تُفتح الصفحة. تحقق من الاتصال ثم أعد المحاولة.'
         : 'هذا الرابط ناقص أو غير صحيح. افتحه كما هو في الرسالة التي وصلتك.', { className: 'note' }));
       return;
     }
-    document.getElementById('title').textContent = 'النسخ الإلكترونية: ' + page.stage;
-    var ul = el('ul', '', { className: 'books' });
-    page.books.forEach(function (b) { ul.append(b.url ? card(b, page.level) : waiting(b)); });
-    main.replaceChildren(el('h2', page.edition + ': ' + page.level), ul);
+    tabs.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () { show(page, b.dataset.who); window.scrollTo(0, 0); };
+    });
+    show(page, 'talib');
   }
 
   addEventListener('hashchange', render);
