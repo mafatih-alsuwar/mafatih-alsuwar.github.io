@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الخصوصيّة وشروط الاستعمال</title>
-<meta name="claude:search" content="صفحةُ الخصوصيّةِ وشروطِ الاستعمالِ في موقعِ «مفاتيح السور»: ما يُحفَظُ في جهازِ الطفل، ومن أينَ تأتي التلاوة، وكيف يُتواصَلُ مع صاحبِ الموقع. Privacy policy and terms of use.">
+<title>الخصوصية وشروط الاستعمال</title>
+<meta name="claude:search" content="صفحةُ الخصوصيةِ وشروطِ الاستعمالِ في موقعِ «مفاتيح السور»: ما يُحفَظُ في جهازِ الطفل، ومن أينَ تأتي التلاوة، وكيف يُتواصَلُ مع صاحبِ الموقع. Privacy policy and terms of use.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/shiar/favicon.svg" type="image/svg+xml">
@@ -14,21 +14,23 @@
 @font-face{font-family:N;src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--navy:#1F4E79;--ink:#12212E;--gold:#C9A34E;--cream:#FBF3E4;--muted:#5b6773}
 *{box-sizing:border-box}
-body{margin:0;font-family:N,"Noto Naskh Arabic",serif;color:var(--ink);background:#fff;line-height:1.9;font-size:18px}
+body{margin:0;font-family:N,"Noto Naskh Arabic",serif;color:var(--ink);background:#fff;line-height:1.8;font-size:18px}
 .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 main{max-width:760px;margin:0;padding-bottom:40px}
-.back{color:var(--navy);font-weight:700;text-decoration:none;font-size:16px}
+.back{color:var(--navy);font-weight:700;text-decoration:none;font-size:16px;display:inline-block;padding-block:8px;margin-block:-8px}
 header{background:var(--cream);border-bottom:4px solid var(--gold);padding-block:26px 20px}
 h1{font-weight:700;font-size:34px;line-height:1.3;color:var(--navy);margin:6px 0 4px}
-h2{font-weight:700;font-size:26px;color:var(--navy);margin:30px 0 12px}
+h2{font-weight:700;font-size:26px;line-height:1.4;color:var(--navy);margin:30px 0 12px}
 h2::before{content:"";display:inline-block;width:6px;height:.9em;background:var(--gold);border-radius:3px;margin-inline-end:10px;vertical-align:-.08em}
 ul{margin:0;padding-inline-start:22px}
-li{margin:8px 0}
+li{margin:8px 0;max-width:38em}
 li::marker{color:var(--gold)}
 a{color:var(--navy);font-weight:700;text-underline-offset:4px}
 footer{border-top:1px solid #DDE4EA;color:var(--muted);font-size:15px;text-align:center;padding:18px 0 26px}
-footer a{color:inherit;font-weight:400}
-@media (max-width:640px){body{font-size:17px;line-height:1.8}.wrap{padding:0 26px}h1{font-size:28px}h2{font-size:23px}}
+footer a{color:inherit;font-weight:400;display:inline-block;padding:8px 12px}
+@media (max-width:640px){body{font-size:17px;line-height:1.8}.wrap{padding:0 26px}h1{font-size:28px}h2{font-size:22px}}
+/* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
+@media (max-height:480px) and (orientation:landscape){header{padding-block:12px 10px}}
 /* الشاشةُ العريضة */
 @media (min-width:1000px) {
     .wrap { max-width:1200px; }
@@ -42,9 +44,9 @@ footer a{color:inherit;font-weight:400}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="back" href="./">→ مفاتيحُ السُّوَر</a><h1>الخصوصيّة وشروط الاستعمال</h1></div></header>
+<header><div class="wrap"><a class="back" href="./">→ مفاتيحُ السُّوَر</a><h1>الخصوصية وشروط الاستعمال</h1></div></header>
 <div class="wrap"><main>
-<h2>الخصوصيّة</h2>
+<h2>الخصوصية</h2>
 <ul>
 <li>ما يكتبه الطفل ويرسمه ويلوّنه في الكتيب يبقى في جهازه، ولا يصل إلينا منه شيء. ويمحوه زر «أبدأ من جديد» في قائمة الصفحات.</li>
 <li>إذا ضغط الطفل «شارك» ذهب الملف إلى مَن يختاره هو.</li>
@@ -62,6 +64,6 @@ footer a{color:inherit;font-weight:400}
 <h2>التواصل</h2>
 <p>للسؤال أو الطلب: <a dir="ltr" href="mailto:Ycabbani@gmail.com">Ycabbani@gmail.com</a></p>
 </main></div>
-<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html">الخصوصيّة وشروط الاستعمال</a></footer>
+<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html">الخصوصية وشروط الاستعمال</a></footer>
 </body>
 </html>

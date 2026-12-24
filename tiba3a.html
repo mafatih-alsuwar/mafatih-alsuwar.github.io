@@ -25,26 +25,26 @@
   @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
   :root { --navy:#1F4E79; --ink:#12212E; --green:#4A6741; --gold:#C9A34E; --cream:#FBF3E4; --sky:#E9F0F7; --muted:#5b6773; --line:#DDE4EA; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.9; font-size:18px; }
+  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.8; font-size:18px; }
   .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
   header { background:var(--cream); border-bottom:4px solid var(--gold); padding-block:26px 20px; }
-  .back { color:var(--navy); font-weight:700; text-decoration:none; font-size:16px; }
+  .back { color:var(--navy); font-weight:700; text-decoration:none; font-size:16px; display:inline-block; padding-block:8px; margin-block:-8px; }
   h1 { font-weight:700; color:var(--navy); font-size:34px; line-height:1.3; margin:6px 0 4px; }
   .lead { margin:0; }
   section { padding:30px 0 4px; }
-  h2 { font-weight:700; color:var(--navy); font-size:26px; margin:0 0 16px; }
+  h2 { font-weight:700; color:var(--navy); font-size:26px; line-height:1.4; margin:0 0 16px; }
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
   .files { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0; padding:0; list-style:none; }
   .files li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; }
-  .files h4 { margin:0 0 4px; font-size:19px; color:var(--navy); }
+  .files h4 { margin:0 0 4px; font-size:20px; line-height:1.5; color:var(--navy); }
   .files.t h4 { color:var(--green); }
   .intro { margin:0; }
-  .who { display:inline-block; margin:18px 0 10px; padding:2px 22px; border-radius:10px; background:var(--navy); color:#fff; font-size:18px; }
-  .who.t { background:var(--green); margin-top:24px; }
-  .files p { margin:0; font-size:16.5px; line-height:1.85; }
-  .tag { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; font-size:14.5px; border-radius:999px; padding:0 12px; margin-top:10px; text-decoration:none; }
+  .who { margin:18px 0 10px; color:var(--navy); font-size:22px; line-height:1.4; }
+  .who.t { color:var(--green); margin-top:24px; }
+  .files p { margin:0; font-size:16px; line-height:1.85; }
+  .tag { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; font-size:15px; border-radius:999px; padding:0 12px; margin-top:10px; text-decoration:none; }
   .after { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0; padding:0; list-style:none; }
-  .after li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; font-size:16.5px; line-height:1.85; }
+  .after li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; font-size:16px; line-height:1.85; }
   .after svg { display:block; height:110px; width:auto; max-width:100%; margin:0 auto 8px; }
   .after b { display:block; color:var(--navy); font-size:19px; }
   .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:34px; }
@@ -52,14 +52,14 @@
   .tool { background:#fff; border:1px solid #E1E8EE; border-radius:14px; padding:6px 20px 20px; }
   fieldset { border:0; margin:20px 0 0; padding:0; min-width:0; }
   legend { padding:0; font-weight:700; color:var(--navy); font-size:19px; }
-  legend span { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#fff; margin-inline-end:8px; font-size:17px; }
+  legend span { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#8A6414; color:#fff; margin-inline-end:8px; font-size:17px; }
   .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
   .opt { display:block; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; line-height:1.7; }
   .opt:has(input:checked) { border-color:var(--navy); background:var(--sky); }
   .opt input { accent-color:var(--navy); margin-inline-end:6px; width:17px; height:17px; vertical-align:-2px; }
   .opt b { color:var(--navy); }
   .opt small { display:block; color:var(--muted); font-size:15px; }
-  .sub { margin:10px 0 0; font-size:16.5px; }
+  .sub { margin:10px 0 0; font-size:16px; }
   .sub label { display:block; cursor:pointer; }
   .sub input[type=checkbox], .sub input[type=radio] { accent-color:var(--navy); width:17px; height:17px; vertical-align:-2px; margin-inline-end:6px; }
   .sub small { color:var(--muted); font-size:15px; }
@@ -78,20 +78,25 @@
   .out .ok { font-weight:700; color:var(--green); }
   .out .dl { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 12px; }
   .out .dl a { background:var(--green); box-shadow:0 3px 0 #364d30; font-size:17px; padding:8px 24px; }
-  .out ol { margin:0; padding-inline-start:1.4em; font-size:16.5px; }
+  .out ol { margin:0; padding-inline-start:1.4em; font-size:16px; }
   .err { margin-top:16px; background:#FBECEA; color:#8C3A30; border-radius:12px; padding:12px 18px; font-weight:700; }
-  .priv { font-size:15.5px; color:var(--muted); margin:14px 0 0; }
+  .priv { font-size:15px; color:var(--muted); margin:14px 0 0; }
+  footer a { display:inline-block; padding:8px 12px; }
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
     .wrap { padding:0 26px; }
     h1 { font-size:28px; }
     .lead { font-size:16px; }
-    h2 { font-size:23px; margin-bottom:14px; }
+    h2 { font-size:22px; margin-bottom:12px; }
     .files { grid-template-columns:1fr; gap:12px; }
     .opts { grid-template-columns:1fr; }
     .after { grid-template-columns:1fr; gap:12px; }
         .tool { padding:4px 16px 18px; }
+  }
+  /* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
+  @media (max-height:480px) and (orientation:landscape) {
+    header { padding-block:12px 10px; }
   }
   /* الشاشةُ العريضة */
   @media (min-width:1000px) {
@@ -220,7 +225,7 @@
     </ul>
   </section>
 </main>
-<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
+<footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصية وشروط الاستعمال</a></footer>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script>
