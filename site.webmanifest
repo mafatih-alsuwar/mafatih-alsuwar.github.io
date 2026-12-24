@@ -1,0 +1,14 @@
+{
+  "name": "مفاتيحُ السُّوَر",
+  "short_name": "مفاتيح السور",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#1F4E79",
+  "background_color": "#FBF3E4",
+  "icons": [
+    { "src": "/assets/shiar/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/shiar/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
