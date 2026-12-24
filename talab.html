@@ -55,6 +55,40 @@
   .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
   .faq p { margin:0 0 14px; }
   .faq ul { margin:-10px 0 8px; padding-inline-start:24px; }
+  /* استمارةُ الطلب */
+  .talab { padding-bottom:44px; }
+  .talab .lead { margin-bottom:18px; }
+  .talab form { display:grid; gap:18px; max-width:640px; }
+  .talab form[hidden], .talab .pick .other[hidden] { display:none; }
+  .talab label, .talab legend { font-weight:700; color:var(--navy); font-size:17px; padding:0; }
+  .talab .f { display:grid; gap:4px; }
+  .talab .opt { font-weight:400; color:var(--muted); font-size:14px; }
+  .talab .help { margin:0; font-size:15px; color:var(--muted); line-height:1.7; }
+  .talab input[type=text], .talab input[type=email] { font:inherit; font-size:17px; color:var(--ink); width:100%;
+         border:1px solid #C9D3DC; border-radius:10px; padding:8px 12px; background:#fff; }
+  .talab input:focus-visible { outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
+  .talab fieldset { border:0; margin:0; padding:0; display:grid; gap:6px; min-width:0; }
+  .talab .pick { display:flex; flex-wrap:wrap; gap:8px 10px; }
+  .talab .pick label { display:flex; align-items:center; gap:8px; font-weight:400; color:var(--ink); cursor:pointer;
+         border:1px solid #C9D3DC; border-radius:10px; padding:6px 14px; background:#fff; }
+  .talab .pick label:has(:checked) { border-color:var(--navy); background:var(--sky); }
+  .talab .pick input:not(.other) { width:18px; height:18px; accent-color:var(--navy); margin:0; flex:none; }
+  .talab .pick .other { flex:1 1 200px; }
+  .talab .terms { background:var(--cream); border-radius:14px; padding:16px 20px; border-inline-start:5px solid var(--gold); font-size:16px; }
+  .talab .terms p { margin:0; }
+  .talab .terms p + p { margin-top:6px; }
+  .talab .terms ul { margin:2px 0 10px; padding-inline-start:24px; }
+  .talab .terms ul:last-child { margin-bottom:0; }
+  .talab .agree { display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .talab .agree input { width:20px; height:20px; accent-color:var(--navy); margin:0; flex:none; }
+  .talab .bad { margin:0; color:#A12B2B; font-size:15px; font-weight:700; }
+  .talab [aria-invalid=true] { border-color:#A12B2B !important; }
+  .talab .send { justify-self:start; border:0; cursor:pointer; font-family:inherit; }
+  .talab .send[disabled] { opacity:.6; cursor:default; }
+  .talab .thanks { background:#ECF2E9; color:var(--green); border-radius:12px; padding:14px 18px; font-weight:700; margin:0; max-width:640px; }
+  .talab .fail { background:#FBECEC; color:#A12B2B; border-radius:12px; padding:12px 16px; margin:0; font-weight:700; }
+  .talab .fail a { color:inherit; }
+  .talab .hp { position:absolute; inset-inline-start:-9999px; width:1px; height:1px; overflow:hidden; }
   @media (max-width:640px) {
     body { font-size:17px; line-height:1.8; }
     .wrap { padding:0 26px; }
@@ -114,11 +148,187 @@
       <li><b>تصلك المرحلة الأولى</b>إذا قُبل طلبك، برسالة على بريدك فيها رابط الملفات.</li>
       <li><b>اطلب المرحلة التالية</b>إذا أنهيت الأولى، بالطريقة المذكورة في الرسالة.</li>
     </ol>
-    <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1V6t7WXGhrJ4jN6jPaLp50AkWsJSeDzY0GxA8RZXIa6U/viewform?hl=ar">افتح استمارة الطلب</a>
-      <p class="note">يلزمك حساب Google.</p>
-    </div>
+    <div class="cta"><a class="btn" href="#istimara">املأ استمارة الطلب</a></div>
+  </section>
+
+  <section class="talab" id="istimara">
+    <h2>استمارة الطلب</h2>
+    <p class="lead">تملؤها مرة واحدة، فإذا قُبل طلبك وصلتك رسالة فيها رابط الكراسات ورابط استمارة الملاحظات.</p>
+    <form id="tform" novalidate>
+      <div class="f">
+        <label for="t-name">اسمك، أو اسم الجهة التي تدرّس فيها</label>
+        <input type="text" id="t-name" name="name" required maxlength="100" autocomplete="name">
+      </div>
+      <div class="f">
+        <label for="t-email">بريدك الإلكتروني</label>
+        <input type="email" id="t-email" name="email" required maxlength="120" autocomplete="email" dir="ltr" inputmode="email" aria-describedby="t-email-help">
+        <p class="help" id="t-email-help">عليه تصلك رسالة القبول. وليكن بريد حسابك في Google، فبه تملأ استمارة الملاحظات بعد الدروس.</p>
+      </div>
+      <div class="f">
+        <label for="t-email2">أعد كتابة بريدك</label>
+        <input type="email" id="t-email2" name="email2" required maxlength="120" autocomplete="off" dir="ltr" inputmode="email">
+      </div>
+      <fieldset data-need="edition">
+        <legend>أيّ النسختين تريد؟</legend>
+        <p class="help">يجوز أن تختار كلتيهما.</p>
+        <div class="pick">
+          <label><input type="checkbox" name="edition" value="كراسات الطلاب">كراسات الطلاب</label>
+          <label><input type="checkbox" name="edition" value="كراسات الطالبات">كراسات الطالبات</label>
+        </div>
+      </fieldset>
+      <fieldset data-need="levels">
+        <legend>أيّ المستويات تريد؟</legend>
+        <p class="help">يناسب المستوى الأول في الأغلب الأطفال من ٧ إلى ٩ سنوات، والثاني من ١٠ إلى ١٢، والثالث من ١٣ فما فوق. وقد يختلف ذلك بحسب مستوى الفهم والقراءة، والمربي أعلم بمن يدرّسه.</p>
+        <div class="pick">
+          <label><input type="checkbox" name="levels" value="المستوى الأول">المستوى الأول</label>
+          <label><input type="checkbox" name="levels" value="المستوى الثاني">المستوى الثاني</label>
+          <label><input type="checkbox" name="levels" value="المستوى الثالث (قيد الإعداد)">المستوى الثالث (قيد الإعداد)</label>
+        </div>
+      </fieldset>
+      <div class="f">
+        <label for="t-city">مدينة الإقامة <span class="opt">(اختياري)</span></label>
+        <input type="text" id="t-city" name="city" maxlength="100" autocomplete="address-level2">
+      </div>
+      <div class="f">
+        <label for="t-count">كم عدد من تدرّسهم؟ وما أعمارهم؟ <span class="opt">(اختياري)</span></label>
+        <input type="text" id="t-count" name="count" maxlength="200" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend>أين تدرّس؟ <span class="opt">(اختياري)</span></legend>
+        <div class="pick">
+          <label><input type="radio" name="where" value="في البيت">في البيت</label>
+          <label><input type="radio" name="where" value="في حلقة أو مدرسة">في حلقة أو مدرسة</label>
+          <label><input type="radio" name="where" value="__other__">غير ذلك</label>
+          <input type="text" class="other" name="whereOther" maxlength="100" aria-label="أين تدرّس؟ غير ذلك" autocomplete="off" hidden>
+        </div>
+      </fieldset>
+      <div class="f">
+        <label for="t-how">كيف عرفت عن مفاتيح السور؟ <span class="opt">(اختياري)</span></label>
+        <input type="text" id="t-how" name="how" maxlength="200" autocomplete="off">
+      </div>
+      <fieldset data-need="agree">
+        <legend>شروط الاستعمال</legend>
+        <div class="terms">
+          <p>© ٢٠٢٦ إعداد: يوسف حسام الدين قبّاني.</p>
+          <p><b>يجوز للمربي:</b></p>
+          <ul>
+            <li>طباعة الكراسات للتدريس، وتوزيعها مع ملفاتها المرافقة.</li>
+            <li>مشاركة الملفات مع من يدرّسهم وأوليائهم ومن يشاركه في التدريس.</li>
+          </ul>
+          <p><b>ولا يجوز إلا بإذن مكتوب:</b></p>
+          <ul>
+            <li>الاقتطاع من الكراسات أو التعديل فيها.</li>
+            <li>بيعها بربح.</li>
+            <li>مشاركة الملفات مع غير من سبق ذكرهم، ولهم أن يطلبوها من رابط الطلب.</li>
+          </ul>
+        </div>
+        <label class="agree"><input type="checkbox" name="agree" value="1" required>أوافق على شروط الاستعمال وألتزم بها</label>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>اترك هذه الخانة فارغة<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fail" id="tfail" role="alert" hidden></p>
+      <button class="btn send" type="submit">أرسل الطلب</button>
+    </form>
+    <p class="thanks" id="tthanks" role="status" tabindex="-1" hidden>وصل طلبك، جزاك الله خيرًا. وستصلك رسالة على بريدك حين يُقبل.</p>
   </section>
 </main>
 <footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
+<script>
+(function () {
+  // عنوانُ برنامجِ الاستقبال (Apps Script). وهو عنوانٌ علنيٌّ لا سرَّ فيه.
+  var ENDPOINT = '';
+  var form = document.getElementById('tform'), fail = document.getElementById('tfail');
+  var btn = form.querySelector('.send'), opened = Date.now(), busy = false;
+  var other = form.elements.whereOther;
+  var MSG = {
+    name: 'اكتب اسمك أو اسم الجهة.',
+    email: 'اكتب بريدك الإلكتروني صحيحًا.',
+    email2: 'البريدان مختلفان، فراجعهما.',
+    edition: 'اختر نسخة واحدة على الأقل.',
+    levels: 'اختر مستوى واحدًا على الأقل.',
+    agree: 'لا يُرسل الطلب إلا بالموافقة على الشروط.',
+    fast: 'انتظر لحظة ثم أرسل مرة أخرى.',
+    full: 'تعذّر استقبال الطلبات اليوم، فحاول غدًا.',
+    net: 'لم يصل الطلب. تأكد من اتصالك ثم أرسل مرة أخرى، وإن تكرر ذلك فراسلني من «تواصل معي» في <a href="./">الصفحة الرئيسة</a>.'
+  };
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'where') return;
+    other.hidden = form.elements.where.value !== '__other__';
+    if (!other.hidden) other.focus();
+  });
+
+  // ما صُحِّحَ يزولُ عنه خطؤه
+  function settle(e) {
+    var box = e.target.closest('.f, fieldset'), p = box && box.querySelector('.bad');
+    if (p) p.remove();
+    e.target.removeAttribute('aria-invalid');
+  }
+  form.addEventListener('input', settle);
+  form.addEventListener('change', settle);
+
+  function vals(name) {
+    return [].filter.call(form.querySelectorAll('[name="' + name + '"]'), function (i) { return i.checked; })
+             .map(function (i) { return i.value; });
+  }
+  function clear() {
+    [].forEach.call(form.querySelectorAll('.bad'), function (p) { p.remove(); });
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (i) { i.removeAttribute('aria-invalid'); });
+    fail.hidden = true;
+  }
+  /** يكتبُ الخطأَ تحتَ خانتِه، ويُرجِعُ أوّلَ ما يُركَّزُ عليه. */
+  function bad(key) {
+    var p = document.createElement('p'); p.className = 'bad'; p.textContent = MSG[key];
+    var box = form.querySelector('[data-need="' + key + '"]'), input = form.elements[key];
+    if (box) { box.appendChild(p); return box.querySelector('input'); }
+    input.setAttribute('aria-invalid', 'true'); input.parentNode.appendChild(p); return input;
+  }
+  function check(d) {
+    var wrong = [];
+    if (!d.name) wrong.push('name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) wrong.push('email');
+    else if (d.email.toLowerCase() !== d.email2.toLowerCase()) wrong.push('email2');
+    if (!d.edition.length) wrong.push('edition');
+    if (!d.levels.length) wrong.push('levels');
+    if (!d.agree) wrong.push('agree');
+    return wrong;
+  }
+  function show(key) { fail.innerHTML = MSG[key] || MSG.net; fail.hidden = false; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    clear();
+    var el = form.elements, where = el.where.value;
+    var d = {
+      name: el.name.value.trim(), email: el.email.value.trim(), email2: el.email2.value.trim(),
+      edition: vals('edition'), levels: vals('levels'),
+      city: el.city.value.trim(), count: el.count.value.trim(),
+      where: where === '__other__' ? other.value.trim() : where,
+      how: el.how.value.trim(), agree: el.agree.checked,
+      website: el.website.value, ms: Date.now() - opened
+    };
+    var wrong = check(d);
+    if (wrong.length) { var first = wrong.map(bad)[0]; first.focus(); return; }
+    if (!ENDPOINT) { show('net'); return; }
+
+    busy = true; btn.disabled = true; btn.textContent = 'يُرسَل…';
+    // النصُّ يُرسَلُ text/plain فلا يسبقُه طلبُ استئذان (preflight)، وبرنامجُ Google لا يجيبُ عنه.
+    fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(d), redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw r.error || 'net';
+        form.hidden = true;
+        var t = document.getElementById('tthanks'); t.hidden = false; t.focus();
+        t.scrollIntoView({ block: 'center' });
+      })
+      .catch(function (err) {
+        var key = typeof err === 'string' ? err : 'net';
+        if (MSG[key] && form.elements[key] || form.querySelector('[data-need="' + key + '"]')) bad(key).focus();
+        else show(key);
+      })
+      .then(function () { busy = false; btn.disabled = false; btn.textContent = 'أرسل الطلب'; });
+  });
+})();
+</script>
 </body>
 </html>
