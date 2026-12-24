@@ -122,6 +122,14 @@
   .band .cta { padding:26px 0 0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
+  /* الشاشةُ العريضةُ والجوّالُ أفقيًّا: سلمى عن يمينِ العنوانِ وسامي عن يسارِه */
+  @media (min-width:641px), (min-width:540px) and (orientation:landscape) {
+    .hero { flex-direction:row; justify-content:center; gap:clamp(20px, 5vw, 48px); }
+    .kids { display:contents; }
+    .kids > span { flex:none; cursor:pointer; }
+    .hero .txt { order:1; min-width:0; }
+    .kids > [data-who=sami] { order:2; }
+  }
 </style>
 </head>
 <body>
