@@ -1087,7 +1087,7 @@ function settle() {
   canSay(); if (on.includes(N)) ready();
   const h = $('#hint');
   if (!hinted && on.includes(1)) { h.textContent = 'اسحب الصفحة لتقلبها'; h.style.opacity = 1; }
-  else if (!hinted && b.hidden && !$('#say').disabled) { hinted = true; h.textContent = SEGS.every(isAya) ? 'المس الآية تسمعها' : 'المس الكلام تسمعه'; h.style.opacity = 1; setTimeout(() => h.style.opacity = 0, 4500); }
+  else if (!hinted && b.hidden && !$('#say').disabled) { hinted = true; h.textContent = SEGS.every(isAya) ? 'المس الآية لتسمعها' : 'المس الكلام لتسمعه'; h.style.opacity = 1; setTimeout(() => h.style.opacity = 0, 4500); }
   else h.style.opacity = 0;
 }
 $('#back').onclick = () => { const p = goBack; goBack = 0; jump(p); };
