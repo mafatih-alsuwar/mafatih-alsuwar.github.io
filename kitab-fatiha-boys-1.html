@@ -210,6 +210,8 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 .picking .bin{cursor:pointer}
 .has .binhint{display:none}
 .hold{display:flex;flex-direction:column;gap:.9mm;color:var(--ink)}
+/* في الوضعِ الأفقيِّ تملأُ البطاقاتُ الشاشة، فالسحبُ الرأسيُّ عليها يُنزِّلُ الصفحة، والأفقيُّ يحملُ البطاقة */
+.tall .card{touch-action:pan-y pinch-zoom}
 .hold .card{font-size:12.5pt!important;padding:.3mm 1.5mm!important;gap:1.5mm!important;line-height:1.4!important;min-height:7.4mm}
 .hold .card>span{width:6mm!important;height:6mm!important;font-size:10pt!important}
 .task.old{position:absolute!important;left:1mm;right:1mm;bottom:1mm;pointer-events:none;display:none!important}
@@ -852,7 +854,7 @@ function fit() {                                                      // الو�
 function open() { if (K.busy()) return; K.stopSay(); window.Haraka?.quiet(true); from = document.activeElement; box.hidden = false; draw(LAST); box.focus({ preventScroll: true }); }
 function close() { if (box.hidden) return; unwin(); choose(null); box.hidden = true; window.Haraka?.quiet(false); from?.focus?.({ preventScroll: true }); }
 $('#jOk').onclick = close;
-addEventListener('resize', () => { if (!box.hidden) fit(); });
+new ResizeObserver(() => { if (!box.hidden) fit(); }).observe(room);      // لا resize وحده: يصل في الآيفون عند القلب قبل أن يستقرّ المقاس
 addEventListener('keydown', e => {                                    // والجدول مفتوح لا تصل المفاتيح إلى الكتاب
   if (box.hidden) return; e.stopImmediatePropagation();
   if (e.key === 'Escape') close();
@@ -890,7 +892,7 @@ const stage = $('#stage'), edge = $('#edge');
 const pgs = [null, ...$$('.pg:not(.blank)')], blank = $('.pg.blank'), N = pgs.length - 1;
 pgs.forEach((p, i) => p && p.classList.add(i % 2 ? 'l' : 'r'));      // الكتاب من اليمين: الزوجيّة يمينا
 const spreads = [[null, 1]]; for (let i = 2; i <= N; i += 2) spreads.push([i, i + 1 <= N ? i + 1 : null]);
-let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, tall = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null;
+let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, tall = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null, g = null;      // g: السحبة الجارية
 const spOf = p => p >> 1, clampP = p => Math.min(N, Math.max(1, p));
 const place = (pg, x, y, z) => { pg.style.transform = `matrix(${sc},0,0,${sc},${x},${y})`; pg.style.clipPath = ''; pg.style.zIndex = z; pg.style.opacity = ''; pg.querySelector('.sh').style.background = ''; pg.classList.add('on'); };
 const spineX = s => { const [r, l] = spreads[s]; return ox + (r && l ? 0 : (r ? -W : W) * sc / 2); };
@@ -914,7 +916,7 @@ function base(S, r, l) {                                             // الظل
   $('#sr').style.cssText = `left:${b}px;top:${oy + 2}px;width:${rw}px;height:${H * sc - 4}px`;
 }
 function rest() {
-  busy = null;
+  busy = null; g = null;      // ومن قلب جهازه وإصبعه على الورقة انتهى سحبه، فلا تبقى مرفوعة
   const on = shown(); for (const p of pgs) if (p && !on.includes(pgs.indexOf(p))) p.classList.remove('on'); blank.classList.remove('on');
   if (two) { const s = spOf(cur), S = spineX(s), [r, l] = spreads[s]; base(S, r, l); if (r) place(pgs[r], S, oy, 1); if (l) place(pgs[l], S - W * sc, oy, 1); }
   else { const x = ox - W * sc / 2; base(x + W * sc, null, cur); place(pgs[cur], x, oy, 1); }
@@ -1008,7 +1010,7 @@ function jump(p) { p = clampP(p); if (busy) rest(); stopSay(); if (shown().inclu
   rest(); turn(d); }
 
 /* ---------- الإيماء ---------- */
-let g = null, justDragged = false;
+let justDragged = false;
 stage.addEventListener('pointerdown', e => { justDragged = false; if (!e.isPrimary || e.button || busy || pen.on || (window.visualViewport?.scale || 1) > 1.05) return; g = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId }; });
 stage.addEventListener('pointermove', e => {
   if (!g || e.pointerId !== g.id) return;
@@ -1359,7 +1361,7 @@ for (const c of cards) {
   // في الجوّال أفقيّا قد تكون الخانة تحت الشاشة، فتنزل الصفحة إذا بلغت البطاقة طرفها
   const roll = () => { if (!d?.on) return; const v = d.y > vh - 60 && bins[0].getBoundingClientRect().bottom > vh - 10 ? 5 : d.y < 50 ? -5 : 0; if (tall && v) { stage.scrollTop += v; follow(); } tick = requestAnimationFrame(roll); };
   c.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button || busy || pen.on) return; e.stopPropagation(); justDragged = false; d = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, top: stage.scrollTop }; c.setPointerCapture(e.pointerId); });
-  c.addEventListener('pointermove', e => { if (!d || !e.isPrimary) return; e.stopPropagation(); d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6) return; d.on = true; choose(null); stopSay(); c.classList.add('drag'); $('#hint').style.opacity = 0; roll(); } follow(); });
+  c.addEventListener('pointermove', e => { if (!d || !e.isPrimary) return; e.stopPropagation(); d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6 || tall && e.pointerType === 'touch' && Math.abs(d.y - d.y0) > Math.abs(d.x - d.x0)) return; d.on = true; choose(null); stopSay(); c.classList.add('drag'); $('#hint').style.opacity = 0; roll(); } follow(); });
   const end = e => { if (!d || !e.isPrimary) return; const h = d; d = null; cancelAnimationFrame(tick); if (!h.on) return; justDragged = true; setTimeout(() => justDragged = false); const w = e.type === 'pointercancel' ? null : where(h.x, h.y); c.classList.remove('drag'); c.style.transform = ''; bins.forEach(b => b.classList.remove('over')); if (w) put(c, w === 'home' ? null : w.dataset.bin); };
   c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
 }
@@ -1465,7 +1467,12 @@ $('#keep').onclick = async () => {
 window.Jadwal?.init({ st, save, stopSay, busy: () => busy || pen.on });
 paintAll();
 if (window.Haraka) pgs.forEach((p, i) => { if (p) for (const f of Haraka.upgrade(p, { auto: false }) || []) { f.io?.disconnect(); f.show(false); figs.push({ page: i, fig: f, vis: false }); } });
-addEventListener('resize', layout);
+// إذا قلب الآيفون وصل حدث resize أحيانا والعرض جديد والارتفاع قديم، ولا حدث بعده، فتبقى الصفحة مقصوصة لا تنزّل.
+// فيراقب المكان نفسه، ويعاد القياس بعد القلب، ولا يعاد الترتيب إلّا إذا تغيّر المقاس
+const refit = () => { if (stage.clientWidth !== vw || stage.clientHeight !== vh) layout(); };
+addEventListener('resize', refit); new ResizeObserver(refit).observe(stage);
+const turned = () => { for (const t of [100, 350, 800, 1500]) setTimeout(refit, t); };
+addEventListener('orientationchange', turned); addEventListener('pageshow', turned);
 window.claude?.hot?.snapshot?.(() => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} return { st }; });
 const boot = d => { if (d?.st) { Object.assign(st, d.st); cur = clampP(st.page | 0); paintAll(); paintVoice(); } layout(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
