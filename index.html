@@ -124,6 +124,9 @@
   .band .cta { padding:0; }
   .band .btn2 { background:#fff; }
   .cbtn { margin-top:34px; }
+  .taawun { text-align:center; margin:34px 0 0; }
+  .taawun a { color:var(--navy); font-weight:700; display:inline-block; padding-block:8px; margin-block:-8px; }
+  .taawun + .cbtn { margin-top:26px; }
   /* الشاشةُ العريضةُ والجوّالُ أفقيًّا: سلمى عن يمينِ العنوانِ وسامي عن يسارِه */
   @media (min-width:641px), (min-width:540px) and (orientation:landscape) {
     .hero { flex-direction:row; justify-content:center; gap:clamp(20px, 5vw, 48px); }
@@ -255,6 +258,7 @@
     </div>
   </section>
 
+  <p class="taawun">بالتعاون مع <a href="https://nur-rahman.com/" target="_blank" rel="noopener">مؤسسة نور الرحمن</a></p>
   <div class="cbtn"><button class="btn2" type="button" id="copen" aria-expanded="false" aria-controls="tawasul">تواصل معي</button></div>
   <section class="contact" id="tawasul" hidden>
     <h2>تواصل معي</h2>
