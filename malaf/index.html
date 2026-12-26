@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>ملف للطباعة · مفاتيحُ السُّوَر</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+@font-face{font-family:N;src:url(../assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:N;src:url(../assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:20px/1.7 N,"Geeza Pro",serif;color:#12212E;background:#fff;text-align:center}
+main{padding:20px}h1{margin:0;font-size:26px;color:#1F4E79}p{margin:2px 0 18px;color:#364552}
+button{font:inherit;font-weight:700;min-height:46px;padding:4px 26px;margin:4px;border:0;border-radius:99px;background:#E9F0F7;color:#1F4E79;cursor:pointer}
+button:focus-visible{outline:3px solid #C9A34E}
+</style></head>
+<body><main><h1 id="t">ملف للطباعة</h1><p id="m" role="status">يفتح الملف…</p><div id="b" hidden><button type="button" id="o">افتح</button><button type="button" id="s">مشاركة</button></div></main><script>
+/* ملفٌّ واحدٌ من المطبوعات برابطٍ مباشر: #<اسمُه المشفَّر>.<مفتاحُه>.<وصفُه>. والملفُّ هو نفسُه الذي في صفحةِ المشاركة، وليس في الرابطِ رمزُ تلك الصفحة. */
+(async () => {
+  const $ = i => document.getElementById(i), say = t => $('m').textContent = t;
+  addEventListener('hashchange', () => location.reload());
+  const SUWAR = ['سورة الفاتحة', 'سورة الإخلاص', 'سورة الكافرون', 'سورتا الفلق والناس', 'سورة الكوثر', 'سورة العصر', 'سورة الضحى', 'سورة المسد', 'سورة الشرح', 'سورة الماعون', 'سورة الهمزة', 'سورة التين', 'سورتا الفيل وقريش', 'سورة التكاثر', 'سورة العلق', 'سورة الزلزلة', 'سورة القدر', 'سورة القارعة', 'سورة العاديات', 'سورة الطارق', 'سورة البلد', 'سورة الانفطار', 'سورة الشمس', 'سورة الليل', 'سورة الأعلى', 'سورة الغاشية', 'سورة التكوير', 'سورة الفجر', 'سورة الانشقاق', 'سورة البينة', 'سورة عبس', 'سورة المطففين', 'سورة البروج', 'سورة النبأ', 'سورة النازعات', 'سورة النصر'], RATIB = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'];
+  const [id, key, w = ''] = location.hash.slice(1).split('.'), x = /^([kmfj])(\d\d)([123])([01])$/.exec(w);
+  if (!/^[0-9a-f]{20}$/.test(id) || !/^[\w-]{43}$/.test(key || '')) return say('الرابط ناقص. افتحه كاملا كما وصل.');
+  let title = 'ملف للطباعة';
+  if (x) {
+    const n = +x[2] - 1;
+    title = { k: 'كراسة ' + SUWAR[n], m: 'ملحق المربي، ' + SUWAR[n], f: 'جدول المفاتيح فارغًا، المرحلة ' + RATIB[n], j: 'جدول المفاتيح مملوءًا، المرحلة ' + RATIB[n] }[x[1]]
+      + '، المستوى ' + ['الأول', 'الثاني', 'الثالث'][x[3] - 1] + (x[4] === '1' ? '، للطالبات' : '، للطلاب');
+    $('t').textContent = title; document.title = title + ' · مفاتيحُ السُّوَر';
+  }
+  let file, url;
+  try {
+    const r = await fetch('../nusakh/' + id + '.bin', { cache: 'no-cache' });
+    if (r.status === 404) return say('هذا الرابط قديم أو غير صحيح.'); if (!r.ok) throw r.status;
+    const d = new Uint8Array(await r.arrayBuffer()), raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    file = new File([await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12))], 'مفاتيح-السور_' + title.replace(/، /g, '_').replace(/ /g, '-') + '.pdf', { type: 'application/pdf' });
+    url = URL.createObjectURL(file);
+  } catch (e) { return say('لم يفتح الملف. تحقق من الشبكة ثم أعد فتح الرابط.'); }
+  const save = () => { const a = Object.assign(document.createElement('a'), { href: url, download: file.name }); document.body.append(a); a.click(); a.remove(); };
+  // المتصفّحُ الذي لا قارئَ فيه يُنزَّلُ إليه الملفُّ باسمِه.
+  const show = () => navigator.pdfViewerEnabled === false ? save() : location.href = url;
+  $('o').onclick = show;
+  $('s').onclick = async () => {
+    const d = { files: [file] };
+    if (!navigator.canShare || !navigator.canShare(d)) return save();
+    try { await navigator.share(d); } catch (e) { if (e.name !== 'AbortError') save(); }
+  };
+  $('b').hidden = false; say('الملف جاهز.');
+  // يُفتَحُ وحدَه أوّلَ مرّة، فإن رجعَ إلى هذه الصفحةِ وجدَ الزرَّين.
+  let seen; try { seen = sessionStorage.getItem(id); sessionStorage.setItem(id, 1); } catch (e) {}
+  if (!seen && navigator.pdfViewerEnabled !== false) show();
+})();
+</script></body></html>
