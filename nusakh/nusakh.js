@@ -160,8 +160,8 @@
     return sheet(page, function (b) { return b.url || b.print; }, function (b) {
       var url = b.url && new URL(b.url, location.href).href;
       return [
-        row('النسخة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
-        row('النسخة المطبوعة', b.print && [openFile(b.print), shareFile(b.print), tool(b.print)])
+        row('الكراسة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
+        row('الكراسة المطبوعة', b.print && [openFile(b.print), shareFile(b.print), tool(b.print)])
       ];
     }, t && row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank), shareFile(t.blank)]));
   }
