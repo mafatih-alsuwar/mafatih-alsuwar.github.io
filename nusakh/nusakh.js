@@ -114,52 +114,66 @@
   }
 
   /* الصفحة */
+  // أوّلُ الأزرارِ «افتح»، وموضعُه بجانبِ الاسم، وما بعدَه تحتَه.
   function row(title, buttons) {
-    var d = el('div', '', { className: 'row' }), g = el('div', '', { className: 'btns' });
-    d.append(el('h4', title));
-    if (buttons) { buttons.forEach(function (b) { g.append(b); }); d.append(g); }
-    else d.append(el('p', WAIT, { className: 'later' }));
+    var d = el('div', '', { className: 'row' }), t = el('div', '', { className: 'top' }), g = el('div', '', { className: 'btns' });
+    t.append(el('h4', title));
+    d.append(t);
+    if (!buttons) { d.append(el('p', WAIT, { className: 'later' })); return d; }
+    t.append(buttons[0]);
+    buttons.slice(1).forEach(function (b) { g.append(b); });
+    d.append(g);
     return d;
   }
+  function picture(cover) { return el('img', '', { src: cover, alt: '', width: 260, height: 369 }); }
   function card(title, cover, rows) {
-    var s = el('li', '', { className: 'card' }), h = el('div', '', { className: 'head' });
-    if (cover) h.append(el('img', '', { src: cover, alt: '', width: 642, height: 909 }));
-    h.append(el('h3', title));
-    s.append(h);
-    rows.forEach(function (r) { s.append(r); });
+    var s = el('li', '', { className: cover ? 'card' : 'card wide' }), d = el('div', '', { className: 'in' });
+    if (cover) s.append(picture(cover));
+    d.append(el('h3', title));
+    rows.forEach(function (r) { d.append(r); });
+    s.append(d);
     return s;
   }
-  function waiting(book) {
-    var li = el('li', '', { className: 'wait' });
-    li.append(el('b', book.sura), el('span', WAIT));
-    return li;
+  // الجاهزُ من السورِ أوّلًا، ثمّ جدولُ المفاتيح، ثمّ أغلفةُ ما لم يجهز.
+  function sheet(page, ready, rows, table) {
+    var box = document.createDocumentFragment(), ul = el('ul', '', { className: 'list' });
+    var soon = page.books.filter(function (b) { return !ready(b); });
+    page.books.filter(ready).forEach(function (b) { ul.append(card(b.sura, b.cover, rows(b))); });
+    if (table) ul.append(card('جدول المفاتيح', '', [table]));
+    if (ul.children.length) box.append(ul);
+    if (soon.length) {
+      var next = el('ul', '', { className: 'soon' });
+      next.style.setProperty('--n', soon.length % 4 ? 3 : 4);
+      soon.forEach(function (b) {
+        var li = el('li');
+        if (b.cover) li.append(picture(b.cover));
+        li.append(el('span', b.sura.replace(/^سور(ة|تا) /, '')));
+        next.append(li);
+      });
+      box.append(el('h2', 'سور ' + WAIT), next);
+    }
+    return box;
   }
 
   function student(page) {
-    var ul = el('ul', '', { className: 'list' }), t = page.tables;
-    if (t) ul.append(card('جدول المفاتيح', '', [row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank), shareFile(t.blank)])]));
-    page.books.forEach(function (b) {
-      if (!b.url && !b.print) { ul.append(waiting(b)); return; }
+    var t = page.tables;
+    return sheet(page, function (b) { return b.url || b.print; }, function (b) {
       var url = b.url && new URL(b.url, location.href).href;
-      ul.append(card(b.sura, b.cover, [
+      return [
         row('النسخة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
         row('النسخة المطبوعة', b.print && [openFile(b.print), shareFile(b.print), tool(b.print)])
-      ]));
-    });
-    return ul;
+      ];
+    }, t && row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank), shareFile(t.blank)]));
   }
   function teacher(page) {
-    var ul = el('ul', '', { className: 'list' }), t = page.tables;
-    if (t) ul.append(card('جدول المفاتيح', '', [row('الورقة مملوءة، تراجع بها', [openFile(t.full), shareFile(t.full)])]));
-    page.books.forEach(function (b) {
-      if (!b.murabbi && !b.guide) { ul.append(waiting(b)); return; }
+    var t = page.tables;
+    return sheet(page, function (b) { return b.murabbi || b.guide; }, function (b) {
       var url = b.murabbi && new URL(b.murabbi, location.href).href;
-      ul.append(card(b.sura, b.cover, [
+      return [
         row('نسخة المربي الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, 'نسخة المربي، ' + b.sura + '، ' + page.level)]),
         row('ملحق المربي المطبوع', b.guide && [openFile(b.guide), shareFile(b.guide)])
-      ]));
-    });
-    return ul;
+      ];
+    }, t && row('الورقة مملوءة، تراجع بها', [openFile(t.full), shareFile(t.full)]));
   }
 
   function show(page, who) {

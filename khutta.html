@@ -34,11 +34,11 @@
   .back { color:var(--navy); font-weight:700; text-decoration:none; font-size:var(--t-sm); display:inline-block; padding-block:8px; margin-block:-8px; }
   h1 { font-weight:700; color:var(--navy); font-size:var(--t-h1); line-height:1.3; margin:6px 0 4px; }
   .lead { margin:0; }
-  .cta { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 14px; padding:40px 0 48px; }
+  .cta { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 14px; padding:32px 0 40px; }
   .cta .note, .cta .jump { flex-basis:100%; text-align:center; margin:0; }
   .cta .btn2 { margin:0; }
-  .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:var(--t-h3); line-height:1.7; padding:13px 44px; border-radius:14px; box-shadow:0 3px 0 #163a5b; }
-  .btn2 { display:inline-block; color:var(--navy); font-weight:700; text-align:center; font-size:var(--t-h3); line-height:1.7; padding:10px 32px; border-radius:14px; border:2px solid var(--navy); text-decoration:none; }
+  .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:var(--t); line-height:1.6; padding:9px 34px; border-radius:999px; }
+  .btn2 { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; text-align:center; font-size:var(--t); line-height:1.6; padding:9px 26px; border-radius:999px; text-decoration:none; }
   .note { font-size:var(--t-sm); color:var(--muted); margin:10px 0 0; }
   footer a { display:inline-block; padding:8px 12px; }
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:var(--t-sm); text-align:center; padding:18px 0 26px; }
@@ -63,7 +63,7 @@
     .stages ol li { font-size:var(--t-sm); padding:3px 11px; margin-inline-end:14px; }
     .stages ol li:not(:first-child)::before { width:14px; }
   }
-  @media (max-width:480px) { .btn, .btn2 { display:block; width:100%; } }
+  @media (max-width:480px) { .btn, .btn2 { padding-inline:22px; } }
   /* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
   @media (max-height:480px) and (orientation:landscape) {
     header { padding-block:12px 10px; }
