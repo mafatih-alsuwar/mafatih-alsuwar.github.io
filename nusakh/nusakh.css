@@ -24,6 +24,9 @@ dialog.maqta[open] { display:flex; flex-direction:column; }
 .maqta .bar { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--cream); border-bottom:3px solid var(--gold); padding:8px 18px; }
 .maqta .bar b { color:var(--navy); }
 .maqta .bar button { font:inherit; font-size:16px; font-weight:700; border:0; border-radius:999px; min-height:44px; padding:5px 22px; cursor:pointer; background:var(--navy); color:#fff; }
+.maqta .acts { flex:none; display:flex; gap:8px; }
+.maqta .bar .alt { background:#fff; color:var(--navy); box-shadow:inset 0 0 0 2px var(--navy); }
+@media (max-width:480px) { .maqta .bar { padding:8px 12px; } .maqta .bar b { font-size:15px; line-height:1.5; } .maqta .bar button { padding:5px 16px; } }
 .maqta video { flex:1; min-height:0; width:100%; background:#12212E; }
 body[data-who="murabbi"] { --accent:var(--green); }
 main { flex:1; padding-block:22px 40px !important; }

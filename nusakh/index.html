@@ -34,7 +34,7 @@
 <footer>مفاتيحُ السُّوَر<br><a href="../khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
 <script src="nusakh.js"></script>
 <dialog id="maqtaD" class="maqta" aria-labelledby="maqtaT">
-  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><button type="button" id="maqtaX">إغلاق</button></div>
+  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><span class="acts"><button type="button" id="maqtaS" class="alt">مشاركة</button><button type="button" id="maqtaX">إغلاق</button></span></div>
   <video id="maqtaV" controls playsinline preload="none" poster="../assets/maqta3/isti3mal.jpg" src="../assets/maqta3/isti3mal.mp4"></video>
 </dialog>
 <script>
@@ -42,6 +42,13 @@
     var d = document.getElementById('maqtaD'), v = document.getElementById('maqtaV');
     document.getElementById('maqta3').onclick = function () { d.showModal(); v.play().catch(function () {}); };
     document.getElementById('maqtaX').onclick = function () { d.close(); };
+    var s = document.getElementById('maqtaS'), URL_ = 'https://mafatih-alsuwar.github.io/namudhaj.html#maqta', T = 'كيف تستعمل النسخة الإلكترونية؟ مقطع قصير من مفاتيحِ السُّوَر';
+    s.onclick = function () {
+      if (navigator.share) { navigator.share({ title: T, text: T, url: URL_ }).catch(function () {}); return; }
+      var done = function () { s.textContent = 'نُسخ الرابط'; setTimeout(function () { s.textContent = 'مشاركة'; }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(URL_).then(done, function () { prompt('انسخ الرابط', URL_); });
+      else prompt('انسخ الرابط', URL_);
+    };
     d.addEventListener('close', function () { v.pause(); });
   })();
 </script>

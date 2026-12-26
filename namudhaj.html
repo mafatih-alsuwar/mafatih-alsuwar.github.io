@@ -83,10 +83,14 @@
   .wajiha small { font-weight:400; font-size:inherit; color:var(--muted); }
   .wajiha { margin-inline-start:auto; font-size:var(--t); min-height:48px; }
   dialog.maqta { background:#12212E; }
+  .maqta .acts { flex:none; display:flex; gap:8px; }
+  .maqta .bar .alt { background:#fff; color:var(--navy); box-shadow:inset 0 0 0 2px var(--navy); }
   .maqta video { flex:1; min-height:0; width:100%; background:#12212E; }
   @media (max-width:640px) {
     .pick { gap:10px; margin-top:20px; }
     .wajiha { margin-inline-start:0; }
+    .maqta .bar { padding:8px 12px; }
+    .maqta .bar button { padding:5px 16px; }
     .wajiha small { display:block; }
     .wajiha { text-align:start; line-height:1.5; }
     .grp { width:100%; }
@@ -231,7 +235,7 @@
   show();
 </script>
 <dialog id="maqtaD" class="maqta" aria-labelledby="maqtaT">
-  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><button type="button" id="maqtaX">إغلاق</button></div>
+  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><span class="acts"><button type="button" id="maqtaS" class="alt">مشاركة</button><button type="button" id="maqtaX">إغلاق</button></span></div>
   <video id="maqtaV" controls playsinline preload="none" poster="assets/maqta3/isti3mal.jpg" src="assets/maqta3/isti3mal.mp4"></video>
 </dialog>
 <script>
@@ -239,7 +243,16 @@
     var d = document.getElementById('maqtaD'), v = document.getElementById('maqtaV');
     document.getElementById('maqta3').onclick = function () { d.showModal(); v.play().catch(function () {}); };
     document.getElementById('maqtaX').onclick = function () { d.close(); };
-    d.addEventListener('close', function () { v.pause(); });
+    var s = document.getElementById('maqtaS'), URL_ = 'https://mafatih-alsuwar.github.io/namudhaj.html#maqta', T = 'كيف تستعمل النسخة الإلكترونية؟ مقطع قصير من مفاتيحِ السُّوَر';
+    s.onclick = function () {
+      if (navigator.share) { navigator.share({ title: T, text: T, url: URL_ }).catch(function () {}); return; }
+      var done = function () { s.textContent = 'نُسخ الرابط'; setTimeout(function () { s.textContent = 'مشاركة'; }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(URL_).then(done, function () { prompt('انسخ الرابط', URL_); });
+      else prompt('انسخ الرابط', URL_);
+    };
+    d.addEventListener('close', function () { v.pause(); if (location.hash === '#maqta') history.replaceState(null, '', location.pathname); });
+    var auto = function () { if (location.hash === '#maqta' && !d.open) d.showModal(); };
+    addEventListener('hashchange', auto); auto();
   })();
 </script>
 </body>
