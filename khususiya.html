@@ -41,6 +41,8 @@ footer a{color:inherit;font-weight:400;display:inline-block;padding:8px 12px}
     main > :nth-child(3) { grid-row:1; }
     main > p { margin:0; }
 }
+  /* انتقالٌ ناعمٌ بينَ الصفحات */
+  @media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }
 </style>
 </head>
 <body>
