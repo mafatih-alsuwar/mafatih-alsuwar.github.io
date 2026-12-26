@@ -73,8 +73,14 @@
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:var(--t-sm); text-align:center; padding:18px 0 26px; }
   .jump { margin:16px 0 0; font-weight:700; }
   .jump a { color:var(--navy); display:inline-block; padding-block:8px; }
+  .shahid { font:inherit; font-size:var(--t); font-weight:700; line-height:1.7; min-height:48px; padding:6px 22px; border:2px solid var(--gold); border-radius:999px; background:#fff; color:var(--navy); cursor:pointer; margin-inline-start:auto; }
+  .shahid:hover { background:var(--cream); }
+  .shahid small { font-weight:400; font-size:var(--t-sm); color:var(--muted); }
+  dialog.maqta { background:#12212E; }
+  .maqta video { flex:1; min-height:0; width:100%; background:#12212E; }
   @media (max-width:640px) {
     .pick { gap:10px; margin-top:20px; }
+    .shahid { width:100%; margin-inline-start:0; }
     .grp { width:100%; }
     .grp > span { min-width:3.6em; }
     .seg { flex:1; }
@@ -118,6 +124,7 @@
   <div class="pick">
     <div class="grp"><span>النسخة</span><div class="seg"><button data-n="boys">الطلاب</button><button data-n="girls">الطالبات</button></div></div>
     <div class="grp"><span>المستوى</span><div class="seg"><button data-m="1">الأول</button><button data-m="2">الثاني</button></div></div>
+    <button type="button" class="shahid" id="maqta3">▶ شاهد طريقة الاستعمال <small>(دقيقتان)</small></button>
   </div>
 
   <h2 id="lil">للطالب</h2>
@@ -214,6 +221,18 @@
   });
   addEventListener('hashchange', show);
   show();
+</script>
+<dialog id="maqtaD" class="maqta" aria-labelledby="maqtaT">
+  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><button type="button" id="maqtaX">إغلاق</button></div>
+  <video id="maqtaV" controls playsinline preload="none" poster="assets/maqta3/isti3mal.jpg" src="assets/maqta3/isti3mal.mp4"></video>
+</dialog>
+<script>
+  (function () {
+    var d = document.getElementById('maqtaD'), v = document.getElementById('maqtaV');
+    document.getElementById('maqta3').onclick = function () { d.showModal(); v.play().catch(function () {}); };
+    document.getElementById('maqtaX').onclick = function () { d.close(); };
+    d.addEventListener('close', function () { v.pause(); });
+  })();
 </script>
 </body>
 </html>

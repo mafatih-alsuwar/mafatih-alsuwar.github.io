@@ -22,6 +22,7 @@
   <a class="back" href="../">→ مفاتيحُ السُّوَر</a>
   <h1 id="title">صفحة المشاركة</h1>
   <p class="lead" id="sub"></p>
+  <button type="button" class="notes" id="maqta3">▶ شاهد طريقة الاستعمال</button>
   <a class="notes" href="../tiba3a.html">دليل الاستعمال والطباعة</a>
   <a class="notes" id="notes" target="_blank" rel="noopener" hidden>سجّل ملاحظات الدرس</a>
 </div></header>
@@ -32,5 +33,17 @@
 <main class="wrap" id="nusakh" role="tabpanel"><noscript><p>يلزم تشغيل JavaScript لعرض هذه الصفحة.</p></noscript></main>
 <footer>مفاتيحُ السُّوَر<br><a href="../khususiya.html" style="color:inherit">الخصوصيّة وشروط الاستعمال</a></footer>
 <script src="nusakh.js"></script>
+<dialog id="maqtaD" class="maqta" aria-labelledby="maqtaT">
+  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><button type="button" id="maqtaX">إغلاق</button></div>
+  <video id="maqtaV" controls playsinline preload="none" poster="../assets/maqta3/isti3mal.jpg" src="../assets/maqta3/isti3mal.mp4"></video>
+</dialog>
+<script>
+  (function () {
+    var d = document.getElementById('maqtaD'), v = document.getElementById('maqtaV');
+    document.getElementById('maqta3').onclick = function () { d.showModal(); v.play().catch(function () {}); };
+    document.getElementById('maqtaX').onclick = function () { d.close(); };
+    d.addEventListener('close', function () { v.pause(); });
+  })();
+</script>
 </body>
 </html>
