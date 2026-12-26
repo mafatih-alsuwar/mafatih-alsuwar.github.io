@@ -10,17 +10,15 @@ h1 { font-weight:700; color:var(--navy); font-size:34px; line-height:1.3; margin
 .lead { margin:0; }
 .notes { display:inline-block; margin:10px 0 0 6px; padding:5px 18px; border:2px solid var(--gold); border-radius:12px; background:#fff; color:var(--navy); font-size:16px; font-weight:700; text-decoration:none; }
 .notes[hidden] { display:none; }
-.wajiha { display:flex; align-items:center; gap:14px; font:inherit; text-align:start; padding:8px; border:2px solid var(--gold); border-radius:14px; background:#fff; color:var(--navy); cursor:pointer; }
-.wajiha:hover { background:var(--cream); }
-.wajiha .wj { position:relative; flex:none; width:176px; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:#5FB0C9; }
+.wajiha { display:inline-flex; align-items:center; gap:12px; font:inherit; font-weight:700; padding:0; border:0; background:none; color:var(--navy); cursor:pointer; }
+.wajiha:hover { text-decoration:underline; }
+.wajiha .wj { position:relative; flex:none; width:104px; aspect-ratio:16/9; border-radius:8px; overflow:hidden; box-shadow:0 0 0 1px var(--line); }
 .wajiha img { display:block; width:100%; height:100%; object-fit:cover; }
-.wajiha svg { position:absolute; inset:0; margin:auto; width:46px; height:46px; }
-.wajiha circle { fill:rgba(31,78,121,.9); stroke:#fff; stroke-width:3; }
+.wajiha svg { position:absolute; inset:0; margin:auto; width:28px; height:28px; }
+.wajiha circle { fill:rgba(31,78,121,.88); }
 .wajiha path { fill:#fff; }
-.wajiha .wt { display:flex; flex-direction:column; line-height:1.6; padding-inline-end:8px; }
-.wajiha small { font-weight:400; color:var(--muted); }
-.wajiha { margin-top:12px; font-size:17px; max-width:100%; }
-.wajiha small { font-size:15px; }
+.wajiha small { font-weight:400; font-size:inherit; color:var(--muted); }
+.wajiha { display:flex; margin-top:10px; font-size:18px; }
 dialog.maqta { width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#12212E; }
 dialog.maqta[open] { display:flex; flex-direction:column; }
 .maqta .bar { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--cream); border-bottom:3px solid var(--gold); padding:8px 18px; }
@@ -58,8 +56,8 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; t
   h1 { font-size:28px; }
   .lead { font-size:16px; }
   .notes { padding:5px 11px; font-size:14.5px; }
-  .wajiha { width:100%; font-size:16px; }
-  .wajiha .wj { width:136px; }
+  .wajiha { font-size:16.5px; }
+  .wajiha .wj { width:92px; }
   .btns a, .btns button { font-size:15px; }
 }
 
@@ -72,7 +70,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; t
   header h1 { grid-row:2; }
   .lead { grid-row:3; }
   .notes { grid-area:2 / 2 / span 2; align-self:center; margin:0; padding:7px 20px; }
-  .wajiha { grid-area:1 / 2 / span 3; align-self:center; margin:0; }
+  .wajiha { grid-area:2 / 2 / span 2; align-self:center; margin:0 0 0 8px; }
   a.notes { grid-column:3; }
   #notes { grid-column:4; }
   .tabs .wrap { grid-template-columns:220px 220px; }
