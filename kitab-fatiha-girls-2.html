@@ -83,7 +83,7 @@ body{margin:0;background:var(--desk);color:var(--ink);font-family:"Noto Naskh Ar
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,[role=button]:focus-visible{outline:3px solid #22303C;outline-offset:2px}
 [hidden]{display:none!important}
-#stage{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;
+#stage{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
   background:radial-gradient(120% 90% at 50% 40%,var(--desk0) 0,var(--desk) 55%,var(--desk2) 100%)}
 .pg{position:absolute;left:0;top:0;width:148mm;height:210mm;transform-origin:0 0;display:none}
 .pg.on{display:block}
@@ -114,7 +114,17 @@ svg[data-key]{cursor:pointer;overflow:visible}
 td.tick{transition:background .15s}td.tick.y{background:#A9CF93}
 .go{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-.haraka,.haraka *{touch-action:pinch-zoom}
+.haraka,.haraka *{touch-action:none}
+/* ظلُّ الورقةِ المرفوعة: صندوقٌ بمقاسِها يُثنى معها، وحولَه ٦٠ بكسلًا للظلّ (SH) */
+#cast{position:absolute;left:0;top:0;width:calc(148mm + 120px);height:calc(210mm + 120px);transform-origin:0 0;z-index:2;pointer-events:none;display:none;will-change:transform}
+#cast::before{content:"";position:absolute;inset:60px;box-shadow:0 0 34px rgba(12,50,62,.42),0 0 5px rgba(12,50,62,.3)}
+/* التكبير: الشريطُ خارجَ الصفحةِ فلا يكبُر، ولا يكبّرُ المتصفّحُ الشاشةَ من عندِه */
+#bar,#bar *,#pen,#pen *,#unzoom{touch-action:none}
+.zooming .pg.on{will-change:transform}
+.zoomed #stage{cursor:grab}.zoomed #stage.grab,.zoomed #stage.grab *{cursor:grabbing!important}
+#unzoom{position:fixed;left:14px;bottom:calc(var(--bar) + 14px);display:flex;align-items:center;gap:6px;background:#fff;color:var(--brown);font-size:17px;font-weight:700;line-height:1.7;padding:7px 16px 7px 12px;border-radius:30px;box-shadow:0 4px 14px rgba(12,50,62,.4);white-space:nowrap}
+#unzoom svg{width:26px;height:26px;flex:none}
+.native #stage,.native #bar,.native #bar *,.native #pen,.native #pen *{touch-action:auto}
 /* الشريط */
 #bar{position:fixed;inset:auto 0 0 0;height:var(--bar);background:var(--paper);display:flex;justify-content:center;align-items:center;gap:clamp(4px,2vw,18px);padding:6px 8px;box-shadow:0 -3px 0 rgba(12,50,62,.14)}
 #bar .b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:68px;height:68px;border-radius:18px;font-size:14px;font-weight:600;line-height:1.5;color:var(--brown)}
@@ -199,10 +209,11 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 @media(max-height:480px){#desk.words #room{flex-direction:row}#mini{max-width:34%}#desk.words .kit{padding:3px 8px}#desk.words .tools2 svg{width:20px;height:20px}#desk.words .cr{flex-basis:300px}#desk.words .cr button{height:38px}#desk.words .tools2{flex-basis:380px}}
 @media(prefers-reduced-motion:reduce){#caret{animation:none}}
 /* الجوّالُ بالوضعِ الأفقيّ */
-.tall #stage{overflow:hidden auto;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tall #stage{overflow:hidden auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tall #stage::-webkit-scrollbar{display:none}
 .tall #stage::after{content:"";position:absolute;top:0;left:0;width:1px;height:var(--end);pointer-events:none}
-.tall .haraka,.tall .haraka *{touch-action:pan-y pinch-zoom}
+.tall .haraka,.tall .haraka *{touch-action:pan-y}
+.tall #unzoom{bottom:calc(var(--bar) + 6px);padding-block:3px;font-size:16px}
 .tall #hint,.tall #back,.tall #turn{bottom:calc(var(--bar) + 6px);padding-block:3px;font-size:16px}
 @media(max-height:480px){.cr{flex-basis:300px}#pen{gap:4px 12px}#pen .cr button{height:40px}}
 /* الحفظُ والمشاركة */
@@ -233,7 +244,8 @@ svg.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 .has .binhint{display:none}
 .hold{display:flex;flex-direction:column;gap:.9mm;color:var(--ink)}
 /* في الوضعِ الأفقيِّ تملأُ البطاقاتُ الشاشة، فالسحبُ الرأسيُّ عليها يُنزِّلُ الصفحة، والأفقيُّ يحملُ البطاقة */
-.tall .card{touch-action:pan-y pinch-zoom}
+.tall .card{touch-action:pan-y}
+.tall.zoomed #stage{overflow:hidden;touch-action:none}.tall.zoomed .haraka,.tall.zoomed .haraka *,.tall.zoomed .card{touch-action:none}
 .hold .card{font-size:12.5pt!important;padding:.3mm 1.5mm!important;gap:1.5mm!important;line-height:1.4!important;min-height:7.4mm}
 .hold .card>span{width:6mm!important;height:6mm!important;font-size:10pt!important}
 .task.old{position:absolute!important;left:1mm;right:1mm;bottom:1mm;pointer-events:none;display:none!important}
@@ -558,7 +570,7 @@ td.cur:focus-visible,.jchip:focus-visible{outline:3px solid #22303C;outline-offs
 </div><svg class="ink" viewBox="0 0 559.37 793.7" preserveAspectRatio="none" aria-hidden="true"></svg><div class="sp"></div><div class="sh"></div></section>
 <section class="pg blank" aria-hidden="true"><div class="page"></div><div class="sp" hidden></div><div class="sh"></div></section>
 </main>
-<button id="back" hidden></button><button id="turn" hidden></button><div id="hint" role="status" style="opacity:0"></div>
+<button id="back" hidden></button><button id="turn" hidden></button><button id="unzoom" hidden><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M22.500 22.500 30 30M10.500 15h9"/></svg>صغّر الصفحة</button><div id="hint" role="status" style="opacity:0"></div>
 <nav id="bar" aria-label="أزرار الكتاب">
 <button class="b" id="prev"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6l11 11-11 11"/></svg>السابق</button>
 <button class="b" id="pages"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9q-5-4-12-3v20q7-1 12 3 5-4 12-3V6q-7-1-12 3ZM17 9v20"/></svg>الصفحات</button>
@@ -937,38 +949,80 @@ const stage = $('#stage'), edge = $('#edge');
 const pgs = [null, ...$$('.pg:not(.blank)')], blank = $('.pg.blank'), N = pgs.length - 1;
 pgs.forEach((p, i) => p && p.classList.add(i % 2 ? 'l' : 'r'));      // الكتاب من اليمين: الزوجيّة يمينا
 const spreads = [[null, 1]]; for (let i = 2; i <= N; i += 2) spreads.push([i, i + 1 <= N ? i + 1 : null]);
-let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, tall = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null, g = null;      // g: السحبة الجارية
+let cur = Math.min(N, Math.max(1, st.page | 0)), two = false, tall = false, sc = 1, ox = 0, oy = 0, vw = 0, vh = 0, busy = null, g = null, zk = 1, fit0 = { sc: 1, oy: 0 };      // g: السحبة الجارية
+const cast = document.createElement('div'); cast.id = 'cast'; stage.append(cast);      // ظلّ الورقة المرفوعة
 const spOf = p => p >> 1, clampP = p => Math.min(N, Math.max(1, p));
 const place = (pg, x, y, z) => { pg.style.transform = `matrix(${sc},0,0,${sc},${x},${y})`; pg.style.clipPath = ''; pg.style.zIndex = z; pg.style.opacity = ''; pg.querySelector('.sh').style.background = ''; pg.classList.add('on'); };
 const spineX = s => { const [r, l] = spreads[s]; return ox + (r && l ? 0 : (r ? -W : W) * sc / 2); };
 function shown() { return two ? spreads[spOf(cur)].filter(Boolean) : [cur]; }
 
 function layout() {
+  const old = zoomed() && [two, tall, (vw / 2 - ox) / sc, (vh / 2 - oy) / sc];
   vw = stage.clientWidth; vh = stage.clientHeight;
   const pad = vw < 700 ? 6 : 26, one = Math.min((vw - pad * 2) / W, (vh - pad * 2) / H), dbl = Math.min((vw - pad * 2) / (2 * W), (vh - pad * 2) / H);
-  two = dbl >= one * 0.92; sc = two ? dbl : one; ox = vw / 2; oy = (vh - H * sc) / 2;
+  two = dbl >= one * 0.92; sc = two ? dbl : one; oy = (vh - H * sc) / 2;
   // الجوّال بالوضع الأفقيّ: صفحة واحدة بحجم يقرأ، تنزّل رأسيّا وتقلب أفقيّا
   tall = vh < 440 && vw > vh;
   if (tall) { two = false; sc = Math.min(vw - pad * 2, 620) / W; oy = 10; stage.style.setProperty('--end', H * sc + 20 + 'px'); } else stage.scrollTop = 0;
+  fit0 = { sc, oy }; ox = vw / 2;
   document.body.classList.toggle('two', two); document.body.classList.toggle('tall', tall);
+  // تبقى الصفحة مكبّرة على موضعها إن تغيّر المكان وحده (كفتح القلم)، وتعود إلى حجمها إن قلب الجهاز
+  if (old && old[0] === two && old[1] === tall) { sc *= Math.min(zk, zmax()); zk = sc / fit0.sc; ox = vw / 2 - old[2] * sc; oy = vh / 2 - old[3] * sc; bound(); } else setZoom(1);
   rest();
 }
-function base(S, r, l) {                                             // الظلّ تحت الكتاب وحافّة الورق
-  const a = l ? S - W * sc : S, b = r ? S + W * sc : S;
+const stackL = p => p ? (N - p) * .7 : 0, stackR = p => p ? (p - 1) * .7 : 0;      // سمك الورق الباقي تحت الصفحة اليسرى واليمنى
+function base(S, r, l, rw, lw) {                                     // الظلّ تحت الكتاب وحافّة الورق. وr وl ما بسط من عرض كلّ صفحة: ٠ إلى ١
+  const a = S - W * sc * l, b = S + W * sc * r;
   edge.style.cssText = `left:${a}px;top:${oy}px;width:${b - a}px;height:${H * sc}px`;
-  const lw = l ? (N - (l || N)) * .7 : 0, rw = r ? (r - 1) * .7 : 0;
   $('#sl').style.cssText = `left:${a - lw}px;top:${oy + 2}px;width:${lw}px;height:${H * sc - 4}px`;
   $('#sr').style.cssText = `left:${b}px;top:${oy + 2}px;width:${rw}px;height:${H * sc - 4}px`;
 }
+function pose() {                                                    // وضع الصفحات الظاهرة في مواضعها
+  if (two) { const s = spOf(cur), S = spineX(s), [r, l] = spreads[s]; base(S, +!!r, +!!l, stackR(r), stackL(l)); if (r) place(pgs[r], S, oy, 1); if (l) place(pgs[l], S - W * sc, oy, 1); }
+  else { const x = ox - W * sc / 2; base(x + W * sc, 0, 1, 0, stackL(cur)); place(pgs[cur], x, oy, 1); }
+}
 function rest() {
   busy = null; g = null;      // ومن قلب جهازه وإصبعه على الورقة انتهى سحبه، فلا تبقى مرفوعة
-  const on = shown(); for (const p of pgs) if (p && !on.includes(pgs.indexOf(p))) p.classList.remove('on'); blank.classList.remove('on');
-  if (two) { const s = spOf(cur), S = spineX(s), [r, l] = spreads[s]; base(S, r, l); if (r) place(pgs[r], S, oy, 1); if (l) place(pgs[l], S - W * sc, oy, 1); }
-  else { const x = ox - W * sc / 2; base(x + W * sc, null, cur); place(pgs[cur], x, oy, 1); }
+  const on = shown(); for (const p of pgs) if (p && !on.includes(pgs.indexOf(p))) p.classList.remove('on'); blank.classList.remove('on'); cast.style.display = 'none';
+  pose();
   for (const p of pgs) if (p) p.querySelector('.sp').hidden = !two;
   $('#prev').disabled = on[0] === 1; $('#next').disabled = on.at(-1) === N;
   settle();
 }
+
+/* ---------- التكبير ----------
+   تكبر الصفحة في مكانها ولا يكبر الشريط: بالإصبعين، أو بضغطتين في موضع خال، أو بعجلة الفأرة مع Ctrl. وما دامت مكبّرة فالإصبع يحرّكها ولا يقلبها.
+   zk التكبير بالنسبة إلى مقاس الشاشة (fit0)، وتضرب به sc وتزاح ox وoy، فيبقى ما بعدها من الحساب كما هو. */
+const zoomed = () => zk > 1.001, zmax = () => Math.min(4, Math.max(2, 2.6 / fit0.sc)), zpad = 8;
+const native = () => (window.visualViewport?.scale || 1) > 1.05;      // كبّر المتصفّح الشاشة كلّها، من لوح مثلا، فيترك له الأمر حتّى يرجع
+function setZoom(k) {
+  zk = k; const z = zoomed(); if (z && tall && stage.scrollTop) { oy -= stage.scrollTop; stage.scrollTop = 0; }
+  document.body.classList.toggle('zoomed', z); $('#unzoom').hidden = !z;
+}
+function bound() {                                                   // لا تخرج الصفحة من المكان: تتوسّط إن وسعها، وإلّا وقفت عند حافّتها
+  const on = shown(), w = on.length * W * sc / 2, h = H * sc;
+  ox = 2 * w + 2 * zpad <= vw ? vw / 2 : Math.min(zpad + w, Math.max(vw - zpad - w, ox));
+  oy = h + 2 * zpad <= vh ? (vh - h) / 2 : Math.min(zpad, Math.max(vh - zpad - h, oy));
+}
+function zoomAt(k, px, py, x, y) { setZoom(k); sc = fit0.sc * k; ox = x - px * sc; oy = y - py * sc; bound(); pose(); }      // النقطة (px,py) من الصفحة تحت (x,y) من الشاشة
+let slideId = 0;
+const halt = () => { cancelAnimationFrame(slideId); slideId = 0; };
+function slide(ms, f, done) { halt(); const t0 = performance.now(), step = now => { const t = still.matches ? 1 : Math.min(1, Math.max(0, now - t0) / ms); f(1 - (1 - t) ** 3); if (t < 1) slideId = requestAnimationFrame(step); else { slideId = 0; done?.(); } }; slideId = requestAnimationFrame(step); }
+function zoomTo(k, x = vw / 2, y = vh / 2) {                         // تكبير متدرّج حول (x,y)، وإلى ١ يعود إلى مقاسه
+  if (busy) return; const k0 = zk, top = tall ? stage.scrollTop : 0, px = (x - ox) / sc, py = (y + top - oy) / sc;
+  document.body.classList.add('zooming');
+  slide(240, t => zoomAt(k0 + (k - k0) * t || 1, px, py, x, y), () => { document.body.classList.remove('zooming'); if (k <= 1) unzoom(); });
+}
+function unzoom() {                                                  // إلى الحجم الأصليّ في الحال. وفي الجوّال أفقيّا يبقى الموضع الذي كان يقرأ
+  if (!zoomed() && sc === fit0.sc && oy === fit0.oy && ox === vw / 2) return setZoom(1);
+  halt(); const top = tall ? (vh / 2 - oy) / sc * fit0.sc + fit0.oy - vh / 2 : 0;
+  document.body.classList.remove('zooming'); setZoom(1); sc = fit0.sc; oy = fit0.oy; ox = vw / 2; pose(); if (tall) stage.scrollTop = top;
+}
+function reveal(b) {                                                 // تحرّك الصفحة المكبّرة حتّى يرى الموضع (كالآية التي تقرأ الآن)
+  const x0 = ox, y0 = oy, dx = b.width > vw - 40 ? vw - 20 - b.right : b.left < 12 ? 20 - b.left : b.right > vw - 12 ? vw - 20 - b.right : 0, dy = b.top < 12 || b.bottom > vh - 60 ? vh * .3 - b.top : 0;
+  if (dx || dy) slide(350, t => { ox = x0 + dx * t; oy = y0 + dy * t; bound(); pose(); });
+}
+$('#unzoom').onclick = () => zoomTo(1);
 
 /* ---------- ثني الورقة ----------
    الإحداثيّات محلّيّة: س=٠ عند الكعب، وس=W عند الحافّة الحرّة. والزاوية C تسحب إلى P،
@@ -978,6 +1032,7 @@ function cut(poly, M, n, keep) {
   poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], da = d(a), db = d(b); if (da <= 0) out.push(a); if (da * db < 0) { const t = da / (da - db); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } });
   return out;
 }
+const SH = 60;                                                       // مدى الظلّ حول الورقة
 const RECT = [[0, 0], [W, 0], [W, H], [0, H]];
 const polyCss = p => p.length > 2 ? `polygon(${p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',')})` : 'polygon(0 0,0 0,0 0)';
 function grad(q, d, stops) {                                         // تدرّج يبدأ من النقطة q في الجهة d بمقاس الصفحة
@@ -1011,9 +1066,11 @@ function draw(f, px, py, cy) {
   const C = [W, cy], len = Math.hypot(W - px, cy - py);
   const X = sd < 0 ? S - W * sc : S, U = q => [sd < 0 ? W - q[0] : q[0], q[1]], V = d => [sd < 0 ? -d[0] : d[0], d[1]];
   if (f.under) place(f.under, X, oy, 1); if (f.stat) place(f.stat, two ? (sd < 0 ? S : S - W * sc) : X, oy, 1);
-  if (two) base(S, sd > 0 ? (f.under ? 1 : 0) || (px > 0) : (f.stat ? 1 : 0) || px < 0, sd < 0 ? (f.under ? 1 : 0) || px > 0 : (f.stat ? 1 : 0) || px < 0); else base(S, null, 1);
   place(f.F, X, oy, 2);
-  if (len < 2) { f.B.classList.remove('on'); return; }
+  // الأبيض تحت الصفحتين وظلّهما. وإن لم يكن تحت المرفوعة ورقة (الغلاف وآخر صفحة) وقف عند خطّ الثني، فيظهر خلفها سطح المكتب
+  const flat = f.under || len < 2 ? 1 : Math.max(0, Math.min(W, ...[0, H].map(y => (W + px) / 2 - (y - (cy + py) / 2) * (cy - py) / (W - px)))) / W, stat = +!!f.stat, least = (F, i) => Math.min(F(spreads[f.s][i]), F(spreads[f.t][i]));
+  if (two) base(S, sd > 0 ? flat : stat, sd < 0 ? flat : stat, least(stackR, 0), least(stackL, 1)); else base(S, 0, 1, 0, Math.min(stackL(cur), stackL(f.to)));
+  if (len < 2) { f.B.classList.remove('on'); cast.style.display = 'none'; return; }
   const n = [(W - px) / len, (cy - py) / len], M = [(W + px) / 2, (cy + py) / 2];
   const refl = p => { const k = 2 * ((p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]); return [p[0] - k * n[0], p[1] - k * n[1]]; };
   const keep = cut(RECT, M, n, 1), fold = cut(RECT, M, n, -1);
@@ -1026,16 +1083,17 @@ function draw(f, px, py, cy) {
   f.B.style.transform = `matrix(${(a[0] - o[0]) / W},${(a[1] - o[1]) / W},${(b[0] - o[0]) / H},${(b[1] - o[1]) / H},${o[0]},${o[1]})`;
   f.B.style.clipPath = polyCss(fold.map(bu));
   if (!two) f.B.style.opacity = Math.max(0, Math.min(1, 1 + (px + W * .35) / (W * .5)));
-  // الظلال: عند الثني على الظهر، وعلى ما تحت الورقة، وعلى ما أمامها
+  // الظلال: عند الثني على الظهر، وعلى ما تحت الورقة
   const w = Math.min(len / 2, W), lift = Math.min(1, w / 90) * Math.min(1, (px + W) / 80 + .02);
   const nb = [sd < 0 ? n[0] : -n[0], n[1]];
   f.B.querySelector('.sh').style.background = grad(bu(M), nb, [[`rgba(34,48,60,${.26 * lift})`, 0], [`rgba(34,48,60,${.03 * lift})`, w * .22], [`rgba(255,255,255,${.25 * lift})`, w * .4], ['rgba(34,48,60,0)', w * .62], [`rgba(34,48,60,${.07 * lift})`, w]]);
   if (f.under) f.under.querySelector('.sh').style.background = grad(U(M), V(n), [[`rgba(20,34,44,${.42 * lift})`, 0], [`rgba(20,34,44,${.12 * lift})`, w * .3], ['rgba(20,34,44,0)', w * .8 + 10]]);
-  const e = refl([W, cy]), t = refl([W, oyC]), dx = t[0] - e[0], dy = t[1] - e[1], q = Math.hypot(dx, dy);
-  let m = [dy / q, -dx / q]; if (m[0] > 0) m = [-m[0], -m[1]];
-  const front = [[`rgba(20,34,44,0)`, -1], [`rgba(20,34,44,${.3 * lift})`, 0], ['rgba(20,34,44,0)', 34]];
-  f.F.querySelector('.sh').style.background = grad(U(e), V(m), front);
-  if (f.stat) { const T = p => [sd < 0 ? -p[0] : W + p[0], p[1]]; f.stat.querySelector('.sh').style.background = grad(T(e), V(m), front); }
+  // ظلّ الورقة المرفوعة نفسها، بشكلها ومن جهاتها الحرّة. يقف عند خطّ الثني، وخارج الصفحة يميل عن طرفيه فلا يظهر له حدّ.
+  // وهو قصّ لا قناع (mask) ولا مرشّح: قيس في WebKit فكان أخفّهما على الحركة
+  let box = cut([[-SH, -SH], [W + SH, -SH], [W + SH, H + SH], [-SH, H + SH]], M, n, -1);
+  const ends = fold.filter(p => Math.abs((p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]) < .01);
+  if (ends.length === 2) for (const [p, r] of [ends, [ends[1], ends[0]]]) { const k = Math.hypot(p[0] - r[0], p[1] - r[1]) || 1; box = cut(box, p, [n[0] * .5 - (p[0] - r[0]) / k * .87, n[1] * .5 - (p[1] - r[1]) / k * .87], -1); }
+  cast.style.cssText = `display:block;transform:${f.B.style.transform} translate(${-SH}px,${-SH}px);opacity:${(f.stat ? lift : Math.min(1, w / 90)) * (f.B.style.opacity || 1)};clip-path:${polyCss(box.map(bu).map(q => [q[0] + SH, q[1] + SH]))}`;
 }
 function glide(f, x0, y0, cy, go) {
   const x1 = go ? f.P1 : f.P0, dist = Math.abs(x1 - x0) / (2 * W), ms = still.matches ? 1 : 260 + 620 * dist, t0 = performance.now();
@@ -1049,28 +1107,81 @@ function glide(f, x0, y0, cy, go) {
   };
   requestAnimationFrame(step);
 }
-function turn(dir) { if (busy) { if (!busy.gliding) return; cur = busy.to; st.page = cur; rest(); } const f = begin(dir); if (f) glide(f, f.P0, H, H, true); }
+function turn(dir) { if (busy) { if (!busy.gliding) return; cur = busy.to; st.page = cur; rest(); } halt();
+  const f = begin(dir); if (!f) return; if (!zoomed()) return glide(f, f.P0, H, H, true);
+  // والصفحة مكبّرة ينتقل بلا ثني، ويبقى التكبير وتبدأ الصفحة من أعلاها يمينا
+  cur = f.to; st.page = cur; save(); ox = -1e6; oy = zpad; bound(); rest(); if (!still.matches) for (const p of shown()) pgs[p].animate([{ opacity: 0 }, { opacity: 1 }], 220); }
 function jump(p) { p = clampP(p); if (busy) rest(); stopSay(); if (shown().includes(p)) return; const d = p > cur ? 1 : -1;
   if (two) { cur = spreads[spOf(p) - d].filter(Boolean)[0]; } else cur = p - d;
   rest(); turn(d); }
 
 /* ---------- الإيماء ---------- */
 let justDragged = false;
-stage.addEventListener('pointerdown', e => { justDragged = false; if (!e.isPrimary || e.button || busy || pen.on || (window.visualViewport?.scale || 1) > 1.05) return; g = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId }; });
+stage.addEventListener('pointerdown', e => { if (!e.isPrimary) return; justDragged = false; if (e.button || busy || pen.on || native()) return; if (slideId) { halt(); if (document.body.classList.contains('zooming')) { document.body.classList.remove('zooming'); if (zk < 1.08) unzoom(); } } g = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId }; });
 stage.addEventListener('pointermove', e => {
   if (!g || e.pointerId !== g.id) return;
   const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (zoomed()) {                                                    // الإصبع يحرّك الصفحة المكبّرة
+    if (!g.pan) { if (Math.hypot(dx, dy) < 7) return; g.pan = { x: ox - dx, y: oy - dy, v: [] }; stage.setPointerCapture(g.id); justDragged = true; stage.classList.add('grab'); }
+    ox = g.pan.x + dx; oy = g.pan.y + dy; bound(); pose(); g.pan.v.push([e.timeStamp, e.clientX, e.clientY]); if (g.pan.v.length > 6) g.pan.v.shift(); return;
+  }
   if (!g.f) {
     if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
     const f = begin(dx > 0 ? 1 : -1); if (!f) { g = null; return; }
     g.f = f; g.cy = g.y - stage.getBoundingClientRect().top + stage.scrollTop < oy + H * sc * .33 ? 0 : H; stage.setPointerCapture(g.id); justDragged = true;
   }
   const k = Math.abs(dx) * Math.sign(dx * g.f.dir) / sc * 2, away = Math.max(0, Math.min(2 * W, k));
-  g.px = g.f.P0 + (g.f.P1 - g.f.P0) * away / (2 * W); g.py = Math.max(-H * .15, Math.min(H * 1.15, g.cy + dy / sc * .55)); g.away = away;
+  g.px = g.f.P0 + (g.f.P1 - g.f.P0) * away / (2 * W); g.py = g.cy + H * .15 * Math.tanh(dy / sc * .55 / (H * .15));      // لا ترتفع الزاوية كثيرا، وإلّا مالت الورقة حتّى تخرج من أعلى الشاشة
+  g.away = away;
   g.v = (e.clientX - (g.lx ?? g.x)) * g.f.dir; g.lx = e.clientX;
   draw(g.f, g.px, g.py, g.cy);
 });
-const lift = e => { if (!g || e.pointerId !== g.id) return; const h = g; g = null; if (h.f) glide(h.f, h.px, h.py, h.cy, e.type !== 'pointercancel' && (h.v > 2 || (h.away > W * .5 && h.v > -3))); };
+const lift = e => { if (!g || e.pointerId !== g.id) return; const h = g; g = null; if (h.pan) return coast(h.pan.v, e); if (!h.f) return tapped(h, e); glide(h.f, h.px, h.py, h.cy, e.type !== 'pointercancel' && (h.v > 2 || (h.away > W * .5 && h.v > -3))); };
+function coast(v, e) {                                               // تنزلق قليلا بعد رفع الإصبع السريع
+  stage.classList.remove('grab'); const a = v[0], b = v.at(-1), dt = b[0] - a[0]; if (e.type === 'pointercancel' || dt < 8 || e.timeStamp - b[0] > 60 || still.matches) return;
+  const x0 = ox, y0 = oy, vx = (b[1] - a[1]) / dt * 160, vy = (b[2] - a[2]) / dt * 160; if (Math.hypot(vx, vy) > 12) slide(480, t => { ox = x0 + vx * t; oy = y0 + vy * t; bound(); pose(); });
+}
+// ضغطتان في موضع لا عمل له: تكبير أو رجوع. وما يلمس (الآية والصورة والمربّع) يبقى للمسه
+const LIVE = '[data-go],[data-audio],.card,.bin,.tick,.task,svg[data-key],button,a,.haraka,.mk';
+let tap0 = null;
+function tapped(h, e) {
+  if (e.type !== 'pointerup' || e.target.closest?.(LIVE)) return tap0 = null;
+  const q = tap0; tap0 = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  if (q && tap0.t - q.t < 340 && Math.hypot(tap0.x - q.x, tap0.y - q.y) < 34) { tap0 = null; zoomed() ? zoomTo(1) : zoomTo(Math.min(2, zmax()), e.clientX, e.clientY); }
+}
+/* الإصبعان. وما بدأته الإصبع الأولى قبل أن تلحقها الثانية (خطّ أو سحب ورقة أو بطاقة) يلغى، فلا يبقى له أثر */
+const fingers = new Map(); let pinch = null, frame = 0;
+const pair = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(30, Math.hypot(a.x - b.x, a.y - b.y)) }; };
+stage.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return; if (e.isPrimary) { fingers.clear(); pinch = null; }
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, el: e.target }); if (fingers.size !== 2 || native() || busy?.gliding) return;
+  for (const [id, f] of fingers) if (id !== e.pointerId) { pgs.forEach(p => p?.ink.drop()); f.el.dispatchEvent(new PointerEvent('pointercancel', { pointerId: id, isPrimary: true, bubbles: true, pointerType: 'touch' })); }
+  if (busy) rest(); g = null; tap0 = null; justDragged = true; halt(); stage.classList.remove('grab');
+  const m = pair(), top = tall ? stage.scrollTop : 0; pinch = { d: m.d, k: zk, px: (m.x - ox) / sc, py: (m.y + top - oy) / sc }; document.body.classList.add('zooming'); $('#hint').style.opacity = 0; e.stopPropagation();
+}, true);
+stage.addEventListener('pointermove', e => {
+  const f = fingers.get(e.pointerId); if (!f) return; f.x = e.clientX; f.y = e.clientY; if (!pinch) return; e.stopPropagation();
+  frame ||= requestAnimationFrame(() => { frame = 0; if (!pinch || fingers.size < 2) return; const m = pair(); zoomAt(Math.min(zmax(), Math.max(1.002, pinch.k * m.d / pinch.d)), pinch.px, pinch.py, m.x, m.y); });
+}, true);
+const off = e => {
+  if (!e.isTrusted && e.type === 'pointercancel' || !fingers.delete(e.pointerId) || !pinch) return; e.stopPropagation(); if (fingers.size > 1) return;
+  pinch = null; document.body.classList.remove('zooming'); if (zk < 1.08) return unzoom();
+  if (fingers.size && !pen.on) { const [[id, f]] = fingers; g = { x: f.x, y: f.y, t: e.timeStamp, id }; }      // ومن رفع إصبعا أكمل التحريك بالأخرى
+};
+stage.addEventListener('pointerup', off, true); stage.addEventListener('pointercancel', off, true);
+// سفاري: لا يكبّر الشاشة كلّها فيخرج الشريط منها. والحاسوب ذو اللوحة يصله التكبير من الحدث نفسه
+let g0 = null;
+for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(t, e => {
+  if (native() || !e.target.closest?.('#stage,#bar,#pen,#unzoom')) return; e.preventDefault(); if (IOS || busy) return;
+  if (t === 'gesturestart') { halt(); g0 = { k: zk, px: (e.clientX - ox) / sc, py: (e.clientY - oy) / sc, x: e.clientX, y: e.clientY }; } else if (g0) { zoomAt(Math.min(zmax(), Math.max(1.002, g0.k * e.scale)), g0.px, g0.py, g0.x, g0.y); if (t === 'gestureend') { g0 = null; if (zk < 1.08) unzoom(); } }
+}, { passive: false });
+for (const t of ['touchstart', 'touchmove']) stage.addEventListener(t, e => { if (e.touches.length > 1 && !native() && e.cancelable) e.preventDefault(); }, { passive: false });
+stage.addEventListener('wheel', e => {
+  if (busy || native() || !e.ctrlKey && !zoomed()) return; e.preventDefault(); halt(); const u = e.deltaMode ? 16 : 1, top = tall ? stage.scrollTop : 0;
+  if (e.ctrlKey) { const k = Math.min(zmax(), Math.max(1.002, zk * Math.exp(-e.deltaY * u * (Math.abs(e.deltaY * u) > 50 ? .003 : .01)))); zoomAt(k, (e.clientX - ox) / sc, (e.clientY + top - oy) / sc, e.clientX, e.clientY); if (k < 1.02) unzoom(); }
+  else { ox -= e.deltaX * u; oy -= e.deltaY * u; bound(); pose(); }
+}, { passive: false });
+visualViewport?.addEventListener('resize', () => document.body.classList.toggle('native', native()));
 stage.addEventListener('dragstart', e => e.preventDefault()); stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
 stage.addEventListener('click', e => { if (justDragged || pen.on) { e.stopPropagation(); e.preventDefault(); justDragged = false; } }, true);
 stage.addEventListener('click', e => {
@@ -1088,7 +1199,7 @@ stage.addEventListener('click', e => {
     say(whole(pg) && own.includes(id) && nowSeg?.id !== id ? own.slice(own.indexOf(id)) : [id]); }
 });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDesk(); $('#list').hidden = true; if (pen.on) setPen(false); return; }
+  if (e.key === 'Escape') { closeDesk(); $('#list').hidden = true; if (pen.on) setPen(false); else if (zoomed()) zoomTo(1); return; }
   if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); (pen.on ? $('#penUndo') : $('#bUndo') || $('#tUndo'))?.click(); return; }
   if (!$('#desk').hidden) return deskKey?.(e);
   if (!$('#list').hidden) return;
@@ -1133,7 +1244,7 @@ const FULL = {}; for (const s of SEGS) if (/-a\d/.test(s.id)) (FULL[s.parts[0].s
 const whole = pg => { const on = new Set(SEGS.filter(s => !s.tap && s.page === pg).map(s => s.parts[0].src)); return Object.values(FULL).some(f => [...f].every(x => on.has(x))); };
 const mark = (id, on) => $$(`[data-audio="${id}"]`).forEach(e => e.classList.toggle('say', on));
 function say(ids) { const again = nowSeg && nowSeg.id === ids[0]; stopSay(); if (again) return; queue = ids.map(i => SEGS.find(s => s.id === i)).filter(Boolean); if (!queue.length) return; alone = !!main()?.url && (navigator.onLine === false || performance.now() - downAt < 60000); window.Haraka?.quiet(true); $('#say').disabled = false; $('#hint').style.opacity = 0; $('#say').setAttribute('aria-pressed', 'true'); $('#say span').textContent = 'قف'; nextSeg(); }
-function nextSeg() { if (nowSeg) mark(nowSeg.id, false); nowSeg = queue.shift(); part = 0; if (!nowSeg) return stopSay(); mark(nowSeg.id, true); if (tall) { const e = $(`[data-audio="${nowSeg.id}"]`), b = e?.getBoundingClientRect(); if (b && (b.top < 8 || b.bottom > vh - 50)) stage.scrollBy({ top: b.top - vh * .3, behavior: still.matches ? 'auto' : 'smooth' }); } playPart(); }
+function nextSeg() { if (nowSeg) mark(nowSeg.id, false); nowSeg = queue.shift(); part = 0; if (!nowSeg) return stopSay(); mark(nowSeg.id, true); if (zoomed()) { const e = $(`[data-audio="${nowSeg.id}"]`); if (e) reveal(e.getBoundingClientRect()); } else if (tall) { const e = $(`[data-audio="${nowSeg.id}"]`), b = e?.getBoundingClientRect(); if (b && (b.top < 8 || b.bottom > vh - 50)) stage.scrollBy({ top: b.top - vh * .3, behavior: still.matches ? 'auto' : 'smooth' }); } playPart(); }
 function playPart() { const p = nowSeg.parts[part]; if (!p) return void setTimeout(() => nowSeg && nextSeg(), voice().gap?.[nowSeg.parts.at(-1).src] || 260); if (!AUDIO.files[p.src]) { part++; return playPart(); } snd.src = srcOf(p.src); watch(); start(); }
 // إن منع المتصفّح الصوت لم تنقطع القراءة، بل يطلب من الطفل لمسة تكملها
 const start = () => snd.play().catch(e => { if (e.name !== 'NotAllowedError' || !nowSeg) return; clearTimeout(late); const b = $('#turn'); b.style.setProperty('--t', '0s'); b.textContent = 'المسي هنا لتكملي'; b.hidden = false; });
@@ -1193,7 +1304,8 @@ function surface(svg, key, opt) {
   const move = e => { if (!s || !e.isPrimary) return; for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const [x, y] = at(c); if (s.rub) { rub(x, y); continue; } if (Math.hypot(x - s.p.at(-2), y - s.p.at(-1)) > opt.width() * .25) s.p.push(x, y); } node?.setAttribute('d', pathOf(s.p)); };
   const up = () => { if (!s) return; if (!s.rub) list().push(s); else if (past.at(-1).length === list().length) past.pop(); s = node = null; save(); opt.change?.(past.length); };
   svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', move); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-  return { redraw, undo() { if (past.length) { st.ink[key] = past.pop(); save(); redraw(); } }, clear() { if (list().length) { push(); st.ink[key] = []; save(); redraw(); } } };
+  const drop = () => { if (!s) return; st.ink[key] = past.pop(); s = node = null; redraw(); };      // خطّ بدأ ثمّ لحقت به إصبع ثانية للتكبير
+  return { redraw, drop, undo() { if (past.length) { st.ink[key] = past.pop(); save(); redraw(); } }, clear() { if (list().length) { push(); st.ink[key] = []; save(); redraw(); } } };
 }
 
 /* ---------- القلم على الصفحة ---------- */
@@ -1204,7 +1316,7 @@ pgs.forEach((p, i) => { if (!p) return;
   p.ink.redraw();
 });
 const WRITE = '#2F6DB5';
-function setPen(v) { if (busy) return; if (v) { color = WRITE; $('#pen .cr').paint(); } pen.on = v; pen.rub = false; stopSay(); $('#pen').hidden = !v; $('#bar').hidden = v; $$('svg.ink').forEach(s => { s.style.pointerEvents = v ? 'all' : ''; s.style.touchAction = v ? 'none' : ''; }); window.Haraka?.quiet(v); $('#penRub').setAttribute('aria-pressed', 'false'); $('#penUndo').disabled = true; $('#back').hidden = true; $('#hint').style.opacity = 0; document.documentElement.style.setProperty('--bar', v ? $('#pen').offsetHeight + 'px' : ''); layout(); }
+function setPen(v) { if (busy) return; halt(); if (v) { color = WRITE; $('#pen .cr').paint(); } pen.on = v; pen.rub = false; stopSay(); $('#pen').hidden = !v; $('#bar').hidden = v; $$('svg.ink').forEach(s => { s.style.pointerEvents = v ? 'all' : ''; s.style.touchAction = v ? 'none' : ''; }); window.Haraka?.quiet(v); $('#penRub').setAttribute('aria-pressed', 'false'); $('#penUndo').disabled = true; $('#back').hidden = true; $('#hint').style.opacity = 0; document.documentElement.style.setProperty('--bar', v ? $('#pen').offsetHeight + 'px' : ''); layout(); }
 crayons($('#pen .cr'), () => { pen.rub = false; $('#penRub').setAttribute('aria-pressed', 'false'); });
 $('#draw').onclick = () => setPen(true); $('#penOk').onclick = () => setPen(false);
 $('#penUndo').onclick = () => pen.last?.undo(); $('#penRub').onclick = e => { pen.rub = !pen.rub; e.currentTarget.setAttribute('aria-pressed', pen.rub); };
@@ -1405,11 +1517,11 @@ function put(c, bin) { const n = +c.dataset.card; choose(null); if (bin && st.ca
 for (const c of cards) {
   let d = null, tick = 0;
   const where = (x, y) => { const t = bins[0].closest('table').getBoundingClientRect(), g = slots[0].parentElement.getBoundingClientRect(); if (y > t.top && y < t.bottom + 30) return bins.find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right; }); return y > g.top - 30 && y < g.bottom ? 'home' : null; };
-  const follow = () => { c.style.transform = `translate(${(d.x - d.x0) / sc}px,${(d.y - d.y0 + stage.scrollTop - d.top) / sc}px)`; const w = where(d.x, d.y); bins.forEach(b => b.classList.toggle('over', b === w)); };
+  const follow = () => { c.style.transform = `translate(${(d.x - d.x0 + d.ox - ox) / sc}px,${(d.y - d.y0 + stage.scrollTop - d.top + d.oy - oy) / sc}px)`; const w = where(d.x, d.y); bins.forEach(b => b.classList.toggle('over', b === w)); };
   // في الجوّال أفقيّا قد تكون الخانة تحت الشاشة، فتنزل الصفحة إذا بلغت البطاقة طرفها
-  const roll = () => { if (!d?.on) return; const v = d.y > vh - 60 && bins[0].getBoundingClientRect().bottom > vh - 10 ? 5 : d.y < 50 ? -5 : 0; if (tall && v) { stage.scrollTop += v; follow(); } tick = requestAnimationFrame(roll); };
-  c.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button || busy || pen.on) return; e.stopPropagation(); justDragged = false; d = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, top: stage.scrollTop }; c.setPointerCapture(e.pointerId); });
-  c.addEventListener('pointermove', e => { if (!d || !e.isPrimary) return; e.stopPropagation(); d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6 || tall && e.pointerType === 'touch' && Math.abs(d.y - d.y0) > Math.abs(d.x - d.x0)) return; d.on = true; choose(null); stopSay(); c.classList.add('drag'); $('#hint').style.opacity = 0; roll(); } follow(); });
+  const roll = () => { if (!d?.on) return; const v = d.y > vh - 60 && bins[0].getBoundingClientRect().bottom > vh - 10 ? 5 : d.y < 50 ? -5 : 0; if (zoomed()) { const a = [ox, oy]; ox += d.x < 40 ? 6 : d.x > vw - 40 ? -6 : 0; oy += d.y < 50 ? 6 : d.y > vh - 60 ? -6 : 0; bound(); if (ox !== a[0] || oy !== a[1]) { pose(); follow(); } } else if (tall && v) { stage.scrollTop += v; follow(); } tick = requestAnimationFrame(roll); };
+  c.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button || busy || pen.on) return; e.stopPropagation(); justDragged = false; d = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, top: stage.scrollTop, ox, oy }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!d || !e.isPrimary) return; e.stopPropagation(); d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6 || tall && !zoomed() && e.pointerType === 'touch' && Math.abs(d.y - d.y0) > Math.abs(d.x - d.x0)) return; d.on = true; choose(null); stopSay(); c.classList.add('drag'); $('#hint').style.opacity = 0; roll(); } follow(); });
   const end = e => { if (!d || !e.isPrimary) return; const h = d; d = null; cancelAnimationFrame(tick); if (!h.on) return; justDragged = true; setTimeout(() => justDragged = false); const w = e.type === 'pointercancel' ? null : where(h.x, h.y); c.classList.remove('drag'); c.style.transform = ''; bins.forEach(b => b.classList.remove('over')); if (w) put(c, w === 'home' ? null : w.dataset.bin); };
   c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
 }
