@@ -36,7 +36,6 @@
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
   .intro { margin:-8px 0 16px; }
   .band { background:#F5F8FB; box-shadow:0 0 0 100vmax #F5F8FB; clip-path:inset(0 -100vmax); margin-top:34px; padding-bottom:34px; }
-  .last { padding-bottom:40px; }
   /* الخطواتُ الثلاث */
   .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:0; padding:0; list-style:none; }
   .steps li { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
@@ -49,39 +48,18 @@
   .try p a { color:var(--navy); font-weight:700; }
   .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:19px; padding:10px 34px; border-radius:12px; box-shadow:0 3px 0 #163a5b; }
   .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #163a5b; }
-  /* الأزرار */
-  .screen { display:grid; gap:18px; }
-  .screen img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
-  .keys { margin:0; padding:0; list-style:none; display:grid; gap:10px; }
-  .keys li { display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; background:#fff; border:1px solid #E1E8EE; border-radius:14px; padding:10px 16px; font-size:16px; line-height:1.8; }
-  .keys i { display:flex; gap:2px; color:#1D466B; }
-  .keys i svg { width:34px; height:34px; display:block; }
-  .keys i.mk { width:40px; height:40px; border-radius:50%; background:#7A3E9D; color:#fff; display:grid; place-items:center; }
-  .keys i.mk svg { width:25px; height:25px; }
-  .keys b { display:block; color:var(--navy); font-size:19px; line-height:1.5; }
   /* المجالس */
   .majalis { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:0; padding:0; list-style:none; }
   .majalis li { border:1px solid var(--line); border-radius:14px; padding:14px 18px 16px; font-size:16px; line-height:1.85; }
   .majalis h3 { margin:0 0 4px; font-size:20px; line-height:1.5; color:var(--navy); }
   .majalis p { margin:0; }
-  .majalis p + p { margin-top:8px; }
-  .majalis small { display:block; color:var(--muted); font-size:15px; }
   kbd { font:inherit; font-weight:700; border:1px solid #AEBBC7; border-bottom-width:2px; border-radius:6px; padding:0 7px; background:#fff; white-space:nowrap; }
   /* قبل أوّل درس */
   .qabl { margin:0; padding:0; list-style:none; display:grid; gap:10px; }
   .qabl li { position:relative; background:#fff; border:1px solid #E1E8EE; border-radius:14px; padding:10px 16px; padding-inline-start:52px; font-size:16px; line-height:1.85; }
   .qabl li::before { content:""; position:absolute; inset-inline-start:16px; top:14px; width:22px; height:22px; border:2px solid var(--green); border-radius:6px; }
   .qabl b { color:var(--green); font-size:18px; }
-  .qabl a, .faq a, .ask a { color:var(--navy); font-weight:700; }
-  /* إن تعسّر شيء */
-  .faq details { border:1px solid var(--line); border-radius:14px; margin-bottom:10px; padding:0 18px; }
-  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; font-weight:700; color:var(--navy); font-size:19px; line-height:1.5; min-height:48px; }
-  .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::after { content:""; flex:none; width:10px; height:10px; margin-inline-end:4px; border:solid var(--navy); border-width:0 3px 3px 0; transform:translateY(-3px) rotate(45deg); transition:transform .2s; }
-  .faq details[open] summary::after { transform:translateY(3px) rotate(225deg); }
-  .faq summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
-  .faq p { margin:0 0 14px; font-size:16px; max-width:38em; }
-  .ask { margin:14px 0 0; font-size:16px; }
+  .qabl a { color:var(--navy); font-weight:700; }
   footer a { display:inline-block; padding:8px 12px; }
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; padding:18px 0 26px; }
   @media (max-width:760px) {
@@ -93,8 +71,6 @@
     h1 { font-size:28px; }
     .lead { font-size:16px; }
     h2 { font-size:22px; margin-bottom:12px; }
-    .faq details { padding:0 16px; }
-    .faq summary { font-size:18px; }
   }
   /* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
   @media (max-height:480px) and (orientation:landscape) {
@@ -103,13 +79,7 @@
   /* الشاشةُ العريضة */
   @media (min-width:1000px) {
     .wrap { max-width:1200px; }
-    .screen { grid-template-columns:1.25fr 1fr; align-items:center; gap:32px; }
-    .qabl { grid-template-columns:repeat(3, 1fr); gap:14px; }
-    .faq { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; align-items:start; }
-    .faq h2, .faq .ask { grid-column:1 / -1; }
-    .faq h2 { margin-bottom:4px; }
-    .faq details { margin:0; }
-    .faq .ask { margin-top:4px; }
+    .qabl { grid-template-columns:1fr 1fr; gap:14px; }
   }
 </style>
 </head>
@@ -133,8 +103,8 @@
         <div><b><span>٢</span>اقرأ ما قبل الدرس</b>أول ما يظهر لك: أهداف الدرس، وما تجهّزه له، وكيف تمهّد. اقرأه، ثم اضغط «افتح الكراسة».</div>
       </li>
       <li>
-        <img src="assets/tadris/3-darris.jpg" width="1120" height="700" alt="الكراسة مفتوحة على صفحتين، وتحتها أزرار الكتاب">
-        <div><b><span>٣</span>درّس من الكراسة</b>هي كراسة الطالب نفسها. قلّب صفحاتها كما تقلّب الكتاب، والطلاب يتابعونك في كراساتهم.</div>
+        <img src="assets/tadris/3-darris.jpg" width="1120" height="700" alt="الكراسة مفتوحة وقد ضُغطت علامة فيها، فظهر جواب السؤال في بطاقة">
+        <div><b><span>٣</span>درّس من الكراسة</b>هي كراسة الطالب نفسها. وبجانب بعض الأسئلة علامة بنفسجية، اضغطها فيظهر لك الجواب أو طريقة النشاط.</div>
       </li>
     </ol>
     <div class="try">
@@ -143,70 +113,32 @@
     </div>
   </section>
 
-  <section class="band">
-    <h2>ما تراه في الشاشة</h2>
-    <div class="screen">
-      <img src="assets/tadris/4-alama.jpg" width="1280" height="720" alt="الكراسة مفتوحة وقد ضُغطت علامة فيها، فظهر جواب السؤال في بطاقة، وفي أسفل الشاشة الأزرار الخمسة">
-      <ul class="keys">
-        <li><i><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6l11 11-11 11"/></svg><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6L11 17l11 11"/></svg></i><div><b>السابق والتالي</b>لتقليب الصفحات. ولك أن تسحب الصفحة بإصبعك، أو تضغط السهمين في لوحة المفاتيح.</div></li>
-        <li><i><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9q-5-4-12-3v20q7-1 12 3 5-4 12-3V6q-7-1-12 3ZM17 9v20"/></svg></i><div><b>الصفحات</b>فهرس الكراسة، تنتقل منه إلى أي صفحة تريد.</div></li>
-        <li><i><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13v8h6l8 6V7l-8 6Z"/><path d="M24 12q4 5 0 10M28 8q7 9 0 18"/></svg></i><div><b>اسمع</b>اضغطه، ثم المس الآية، فتسمع تلاوتها.</div></li>
-        <li><i><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6H7v24h20V6h-5"/><path d="M12 4h10v5H12ZM12 16h10M12 22h7"/></svg></i><div><b>قبل الدرس</b>يعيدك إلى أهداف الدرس والتمهيد.</div></li>
-        <li><i class="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h22v16H15l-6 5v-5H5Z"/><path d="M10 11.500h12M10 16.500h8"/></svg></i><div><b>العلامة</b>تراها بجانب بعض الأسئلة والأنشطة. اضغطها، فيظهر لك جواب السؤال أو طريقة النشاط.</div></li>
-      </ul>
-    </div>
-  </section>
-
   <section>
     <h2>اختر ما يناسب مجلسك</h2>
     <ul class="majalis">
       <li>
         <h3>معك شاشة أو عارض</h3>
-        <p>صِل حاسوبك بالشاشة، وافتح نسخة المربي، ثم اضغط <kbd dir="ltr">F11</kbd> ليملأ الكتاب الشاشة.</p>
-        <p>وطلابك يرون ما تراه. فإن أردت ألا يروا الأجوبة فاقرأها قبل الدرس، ثم أخفِ العلامات: اضغط «الصفحات»، ثم «علامات الملحق».</p>
+        <p>اضغط <kbd dir="ltr">F11</kbd> ليملأ الكتاب الشاشة. وطلابك يرون ما تراه، فإن أردت ألا يروا الأجوبة فأخفِ العلامات: «الصفحات»، ثم «علامات الملحق».</p>
       </li>
       <li>
         <h3>معك جوال أو تابلت</h3>
-        <p>النسخة لك وحدك: تنظر فيها وتدرّس، والطلاب في كراساتهم المطبوعة.</p>
-        <p>وفي التابلت أدِر الجهاز بالعرض، فترى الصفحتين معًا كالكتاب المفتوح.</p>
+        <p>النسخة لك وحدك، والطلاب في كراساتهم المطبوعة. وأدِر التابلت بالعرض، فترى الصفحتين معًا.</p>
       </li>
       <li>
         <h3>مع كل طالب جهاز</h3>
-        <p>أرسل إليهم «النسخة الإلكترونية» من قسم «للطالب» بزر «مشاركة». يكتب الطالب فيها ويلوّن ويسمع.</p>
-        <p>وما كتبه يبقى في جهازه، فيجده إذا فتحها مرة أخرى.</p>
+        <p>أرسل إليهم «النسخة الإلكترونية» من قسم «للطالب». يكتب الطالب فيها ويلوّن، وما كتبه يبقى في جهازه.</p>
       </li>
     </ul>
   </section>
 
-  <section class="band">
+  <section class="band last">
     <h2>قبل أول درس</h2>
     <ul class="qabl">
-      <li><b>جرّب وحدك</b><br>افتح <a href="murabbi-fatiha-boys-1.html">درس الفاتحة</a> وقلّبه إلى آخره مرة، واضغط كل زر لتعرف عمله.</li>
       <li><b>افتحها قبل أن يحضر الطلاب</b><br>يلزمك اتصال بالشبكة لتفتحها. فإذا فُتحت بقيت صفحاتها تعمل ولو انقطع الاتصال.</li>
       <li><b>اطبع الملحق احتياطًا</b><br>«ملحق المربي المطبوع» ورقة واحدة، تغنيك إن تعطّل الجهاز.</li>
     </ul>
   </section>
 
-  <section class="faq last">
-    <h2>إن تعسّر شيء</h2>
-    <details>
-      <summary>الرابط لا يفتح</summary>
-      <p>افتحه كاملًا كما وصلك في الرسالة، ولا تنسخ بعضه. ثم تحقق من اتصالك بالشبكة وأعد فتحه.</p>
-    </details>
-    <details>
-      <summary>الخط صغير</summary>
-      <p>في الجوال: كبّر الصفحة بإصبعين، أو أدِر الجوال بالعرض فتكبر. وفي الحاسوب: اضغط <kbd dir="ltr">F11</kbd> ليملأ الكتاب الشاشة.</p>
-    </details>
-    <details>
-      <summary>لا أسمع التلاوة</summary>
-      <p>ارفع صوت الجهاز، وتأكد أنه ليس على الوضع الصامت. ثم اضغط «اسمع» والمس الآية.</p>
-    </details>
-    <details>
-      <summary>أين ذهبت العلامات؟</summary>
-      <p>أُخفيت من زرها. اضغط «الصفحات»، ثم «علامات الملحق»، فتعود.</p>
-    </details>
-    <p class="ask">لم تجد جوابك؟ اكتب إليّ من زر «تواصل معي» في آخر <a href="./">الصفحة الرئيسية</a>.</p>
-  </section>
 </main>
 <footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصية وشروط الاستعمال</a></footer>
 </body>
