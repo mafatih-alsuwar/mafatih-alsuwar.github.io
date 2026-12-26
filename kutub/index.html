@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>مفاتيحُ السُّوَر</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:20px/1.8 "Noto Naskh Arabic","Geeza Pro",serif;color:#1F4E79;background:#F5F8FB;text-align:center}</style></head>
-<body><p id="m">يفتح الكتيب…</p><script>
+<body><p id="m">تُفتح الكراسة…</p><script>
 (async () => {
   const say = t => document.getElementById('m').textContent = t, code = location.hash.slice(1).trim(), sha = t => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   addEventListener('hashchange', () => location.reload());
@@ -12,6 +12,6 @@
     const d = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey('raw', await sha('key:' + code), 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12)));
     document.open(); document.write(html); document.close();
-  } catch (e) { say('لم يفتح الكتيب. تحقق من الشبكة ثم أعد فتح الرابط.'); }
+  } catch (e) { say('لم تُفتح الكراسة. تحقق من الشبكة ثم أعد فتح الرابط.'); }
 })();
 </script></body></html>

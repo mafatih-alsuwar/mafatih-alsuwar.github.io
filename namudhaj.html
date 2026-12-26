@@ -138,7 +138,7 @@
   <h2 id="lil">للطالب</h2>
   <div class="cards">
     <a class="card" id="kurrasa"><img alt=""><div><b>الكراسة المطبوعة</b><p>كراسة الدرس كاملة، في ١٢ صفحة.</p><i>تصفّحها</i></div></a>
-    <a class="card" id="kitab"><img alt=""><div><b>الكتيب الإلكتروني</b><p id="kitabP"></p><i>افتحه</i></div></a>
+    <a class="card" id="kitab"><img alt=""><div><b>الكراسة الإلكترونية</b><p id="kitabP"></p><i>افتحها</i></div></a>
   </div>
 
   <h2>للمربي</h2>
@@ -173,7 +173,7 @@
       b.setAttribute('aria-pressed', b.dataset.n ? b.dataset.n === m[1] : b.dataset.m === m[2]);
     });
     $('lil').textContent = girls ? 'للطالبة' : 'للطالب';
-    $('kitabP').textContent = girls ? 'الكراسة نفسها، تسمع فيه التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيه التلاوة ويكتب ويلوّن.';
+    $('kitabP').textContent = girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب ويلوّن.';
     $('kurrasa').href = '#' + id + '-kurrasa';
     $('mulhaq').href = '#' + id + '-mulhaq';
     $('kitab').href = 'kitab-fatiha-' + id + '.html';
@@ -231,7 +231,7 @@
   show();
 </script>
 <dialog id="maqtaD" class="maqta" aria-labelledby="maqtaT">
-  <div class="bar"><b id="maqtaT">كيف تستعمل النسخة الإلكترونية؟</b><span class="acts"><button type="button" id="maqtaS" class="alt">مشاركة</button><button type="button" id="maqtaX">إغلاق</button></span></div>
+  <div class="bar"><b id="maqtaT">كيف تستعمل الكراسة الإلكترونية؟</b><span class="acts"><button type="button" id="maqtaS" class="alt">مشاركة</button><button type="button" id="maqtaX">إغلاق</button></span></div>
   <video id="maqtaV" controls playsinline preload="none" poster="assets/maqta3/isti3mal.jpg" src="assets/maqta3/isti3mal.mp4"></video>
 </dialog>
 <script>
@@ -239,7 +239,7 @@
     var d = document.getElementById('maqtaD'), v = document.getElementById('maqtaV');
     document.getElementById('maqta3').onclick = function () { d.showModal(); v.play().catch(function () {}); };
     document.getElementById('maqtaX').onclick = function () { d.close(); };
-    var s = document.getElementById('maqtaS'), URL_ = 'https://mafatih-alsuwar.github.io/namudhaj.html#maqta', T = 'كيف تستعمل النسخة الإلكترونية؟ مقطع قصير من مفاتيحِ السُّوَر';
+    var s = document.getElementById('maqtaS'), URL_ = 'https://mafatih-alsuwar.github.io/namudhaj.html#maqta', T = 'كيف تستعمل الكراسة الإلكترونية؟ مقطع قصير من مفاتيحِ السُّوَر';
     s.onclick = function () {
       if (navigator.share) { navigator.share({ title: T, text: T, url: URL_ }).catch(function () {}); return; }
       var done = function () { s.textContent = 'نُسخ الرابط'; setTimeout(function () { s.textContent = 'مشاركة'; }, 2200); };
