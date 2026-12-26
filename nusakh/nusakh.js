@@ -149,7 +149,9 @@
     return ul;
   }
   function teacher(page) {
-    var ul = el('ul', '', { className: 'list' }), t = page.tables;
+    var ul = el('ul', '', { className: 'list' }), t = page.tables, help = el('li', 'أول مرة تدرّس من النسخة الإلكترونية؟ ', { className: 'help' });
+    help.append(link('اقرأ كيف تدرّس منها', '../tadris.html'));
+    ul.append(help);
     if (t) ul.append(card('جدول المفاتيح', '', [row('الورقة مملوءة، تراجع بها', [openFile(t.full), shareFile(t.full)])]));
     page.books.forEach(function (b) {
       if (!b.murabbi && !b.guide) { ul.append(waiting(b)); return; }
