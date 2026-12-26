@@ -106,6 +106,8 @@
     .card div { display:flex; flex-direction:column; align-items:center; }
     .card p { flex:1; }
   }
+  /* انتقالٌ ناعمٌ بينَ الصفحات */
+  @media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }
 </style>
 </head>
 <body>
