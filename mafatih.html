@@ -88,21 +88,30 @@
   .g summary { font-weight:400; padding:10px 0; }
   .g .far { border:0; padding:0 14px 12px; border-inline-start:3px solid var(--line); border-radius:0; margin-bottom:12px; }
   .saadi p.aya { margin:8px 0 0; } .saadi .aya small { font-size:.6em; font-family:N, "Noto Naskh Arabic", serif; color:var(--muted); white-space:nowrap; }
-  .saadi { margin-top:10px; } .saadi small { color:var(--muted); font-size:var(--t-sm); white-space:nowrap; }
+  .saadi small { color:var(--muted); font-size:var(--t-sm); white-space:nowrap; }
   .own ul { margin:0 0 12px; padding-inline-start:1.4em; }
   .own { margin-bottom:14px; }
   .btn2 { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; text-align:center; font-size:var(--t); line-height:1.6; padding:9px 26px; border-radius:999px; text-decoration:none; }
+  .tay { padding:0; } .tay:first-child { padding-top:30px; }
+  .tay details { border:1px solid var(--line); border-radius:16px; margin-bottom:14px; padding:0 20px; }
+  .tay summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 0; }
+  .tay summary::-webkit-details-marker { display:none; }
+  .tay summary::after { content:""; flex:none; width:12px; height:12px; margin-inline-end:4px; border:solid var(--navy); border-width:0 2px 2px 0; transform:translateY(-3px) rotate(45deg); }
+  .tay details[open] summary::after { transform:translateY(3px) rotate(225deg); }
+  .tay h2 { margin:0; font-size:var(--t-h3); }
+  .tay h2::before { content:none; }
+  summary:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
 </style></head><body>
 <header><div class="wrap"><a class="back" href="./">→ مفاتيحُ السُّوَر</a>
 <h1>المفاتيح ومصادرها</h1>
 </div></header>
 <main class="wrap">
-<section><h2>ما المفتاح؟</h2>
+<section class="tay"><details><summary><h2>ما المفتاح؟</h2></summary>
 <p>معنى أساسي تدور عليه آيات من السورة، كالرحمة والشكر والجزاء، ويعيده القرآن في سور أخرى.</p>
-<p><b>مثال:</b> يتعلم الطالب الربوبية في الفاتحة: أن الله رب العالمين. ثم يلقاها في الإخلاص بوجه جديد: أن الخلق كلهم يحتاجون إلى ربهم. فيتذكر ما عرفه، ويزيد عليه.</p></section>
-<section class="saadi"><h2>لماذا تتكرر المعاني في القرآن؟</h2>
+<p><b>مثال:</b> يتعلم الطالب الربوبية في الفاتحة: أن الله رب العالمين. ثم يلقاها في الإخلاص بوجه جديد: أن الخلق كلهم يحتاجون إلى ربهم. فيتذكر ما عرفه، ويزيد عليه.</p></details></section>
+<section class="saadi tay"><details><summary><h2>لماذا تتكرر المعاني في القرآن؟</h2></summary>
 <p class="aya">﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ﴾ <small>[الزمر: ٢٣]</small></p>
-<p>قال السعدي في تفسيرها: <span class="aya">﴿مُّتَشَٰبِهٗا﴾</span>: «في الحسن والائتلاف وعدم الاختلاف بوجه من الوجوه». <span class="aya">﴿مَّثَانِيَ﴾</span>: «أي: تُثنّى فيه القصص والأحكام والوعد والوعيد وصفات أهل الخير وصفات أهل الشر، وتُثنّى فيه أسماء الله وصفاته، وهذا من جلالته وحسنه؛ فإنه تعالى لمّا علم احتياج الخلق إلى معانيه المزكّية للقلوب المكمّلة للأخلاق، وأن تلك المعاني للقلوب بمنزلة الماء لسقي الأشجار؛ فكما أن الأشجار كلما بَعُد عهدها بسقي الماء نقصت، بل ربما تلفت، وكلما تكرر سقيها حسنت وأثمرت أنواع الثمار النافعة؛ فكذلك القلب يحتاج دائمًا إلى تكرر معاني كلام الله تعالى عليه، وأنه لو تكرر عليه المعنى مرة واحدة في جميع القرآن لم يقع منه موقعًا، ولم تحصل النتيجة منه».</p></section>
+<p>قال السعدي في تفسيرها: <span class="aya">﴿مُّتَشَٰبِهٗا﴾</span>: «في الحسن والائتلاف وعدم الاختلاف بوجه من الوجوه». <span class="aya">﴿مَّثَانِيَ﴾</span>: «أي: تُثنّى فيه القصص والأحكام والوعد والوعيد وصفات أهل الخير وصفات أهل الشر، وتُثنّى فيه أسماء الله وصفاته، وهذا من جلالته وحسنه؛ فإنه تعالى لمّا علم احتياج الخلق إلى معانيه المزكّية للقلوب المكمّلة للأخلاق، وأن تلك المعاني للقلوب بمنزلة الماء لسقي الأشجار؛ فكما أن الأشجار كلما بَعُد عهدها بسقي الماء نقصت، بل ربما تلفت، وكلما تكرر سقيها حسنت وأثمرت أنواع الثمار النافعة؛ فكذلك القلب يحتاج دائمًا إلى تكرر معاني كلام الله تعالى عليه، وأنه لو تكرر عليه المعنى مرة واحدة في جميع القرآن لم يقع منه موقعًا، ولم تحصل النتيجة منه».</p></details></section>
 <section><h2>من أين أُخذت؟</h2>
 <p>أسماء المفاتيح ومعانيها مأخوذة من كتب التفسير، وتوزيعها على الآيات مبنيّ على كلام المفسّرين وموضوعات السور في «التفسير المحرَّر». أما جمعها في جدول واحد، والترجيح بينها عند الاحتمال، وصياغة تعريفاتها للطالب، فمن عمل المُعِدّ.</p>
 <p>والكتب هي: تفسير السعدي، و«تيسير اللطيف المنّان» له، وتفسير جزء عمّ لابن عثيمين، وتفسير ابن كثير. و«التفسير المحرَّر» من إعداد مؤسسة الدرر السنية، وهو في موقعها باسم <a href="https://dorar.net/tafseer">موسوعة التفسير</a>.</p></section>
