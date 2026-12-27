@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المفاتيح ومصادرها: مفاتيحُ السُّوَر</title>
+<meta name="description" content="ما المفتاح؟ ولماذا يتكرر؟ ومن أين أُخذ؟">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/shiar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/shiar/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://mafatih-alsuwar.github.io/mafatih.html">
+<meta property="og:title" content="المفاتيح ومصادرها: مفاتيحُ السُّوَر">
+<meta property="og:description" content="ما المفتاح؟ ولماذا يتكرر؟ ومن أين أُخذ؟">
+<meta property="og:image" content="https://mafatih-alsuwar.github.io/assets/shiar/rabit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سامي وسلمى يمسكان باسم مفاتيحِ السُّوَر">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:N; src:url(assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap; }
+  /* الأحجامُ بوحدةِ rem كما في index.html، وأصغرُها --t-sm */
+  :root { --navy:#1F4E79; --ink:#12212E; --green:#4A6741; --gold:#C9A34E; --cream:#FBF3E4; --sky:#E9F0F7; --muted:#364552; --line:#D3DCE4;
+          --t-sm:1.125rem; --t:1.25rem; --t-h3:1.375rem; --t-h2:1.75rem; --t-h1:2.125rem; }
+  @media (min-width:641px) { :root { --t-sm:1.1875rem; --t:1.3125rem; --t-h3:1.5rem; --t-h2:2.125rem; --t-h1:2.75rem; } }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:N, "Noto Naskh Arabic", serif; color:var(--ink); background:#fff; line-height:1.85; font-size:var(--t); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+  header { background:var(--cream); border-bottom:4px solid var(--gold); padding-block:26px 20px; }
+  .back { color:var(--navy); font-weight:700; text-decoration:none; font-size:var(--t-sm); display:inline-block; padding-block:8px; margin-block:-8px; }
+  h1 { font-weight:700; color:var(--navy); font-size:var(--t-h1); line-height:1.3; margin:6px 0 4px; }
+  .lead { margin:0; }
+  section { padding:30px 0 4px; }
+  h2 { font-weight:700; color:var(--navy); font-size:var(--t-h2); line-height:1.4; margin:0 0 16px; }
+  h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
+
+  @font-face { font-family:H; src:url(assets/hafs.18.woff2) format("woff2"); font-display:swap; }
+  .aya { font-family:H, serif; color:#8A6414; font-size:1.25em; line-height:1.9; }
+  span.aya { font-size:1.1em; line-height:1; white-space:nowrap; }
+  section p { margin:0 0 12px; }
+  .keys { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0; padding:0; list-style:none; }
+  .keys li { border:1px solid var(--line); border-radius:14px; padding:14px 20px 16px; display:flex; flex-direction:column; }
+  .keys h3 { margin:0; color:var(--navy); font-size:var(--t-h3); line-height:1.5; }
+  .keys p { margin:0 0 8px; }
+  .keys .in { margin-top:auto; font-size:var(--t-sm); }
+  .keys .in b, .keys .src b { color:var(--green); margin-inline-end:4px; }
+  .keys .src { font-size:var(--t-sm); color:var(--muted); border-top:1px solid var(--line); padding-top:8px; margin:0; }
+  ol, .band ul, .last ul { margin:0 0 12px; padding-inline-start:1.4em; }
+  ol li::marker { color:var(--green); font-weight:700; }
+  .ask { background:var(--sky); border-radius:14px; padding:14px 20px; }
+  .own { background:var(--cream); border-inline-start:5px solid var(--gold); border-radius:14px; padding:14px 20px; }
+  .own p:last-child, .ask p:last-child { margin:0; }
+  ol { list-style:arabic-indic; }
+  main a { color:var(--navy); }
+  main { padding-bottom:0; }
+  .last { padding-bottom:40px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:var(--t-sm); text-align:center; padding:18px 0 26px; }
+  footer a { display:inline-block; padding:8px 12px; color:inherit; }
+  @media (max-width:640px) { .keys { grid-template-columns:1fr; } }
+  @media (min-width:1000px) { .wrap { max-width:1000px; } }
+
+  .sab { display:flex; flex-direction:column; gap:14px; }
+  .far { border:1px solid var(--line); border-radius:14px; padding:14px 20px 14px; }
+  .far h3 { margin:0 0 6px; color:var(--navy); font-size:var(--t-h3); line-height:1.5; }
+  .far ul { margin:0; padding:0; list-style:none; }
+  .far li { margin:0 0 6px; }
+  .far li b, .rest dt { color:var(--green); }
+  .far p { margin:8px 0 0; }
+  .why { margin-bottom:14px; } .why ul { margin-top:10px; }
+  .far .src { font-size:var(--t-sm); color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
+  .far .src b { color:var(--green); }
+  .steps { list-style:none; padding:0; margin:0 0 14px; display:grid; gap:14px; }
+  .steps li { border:1px solid var(--line); border-radius:14px; padding:14px 20px; }
+  .steps h3 { margin:0 0 4px; color:var(--navy); font-size:var(--t-h3); line-height:1.5; }
+  .steps p { margin:0 0 6px; } .steps p:last-child { margin:0; }
+  .rest { border:1px solid var(--line); border-radius:14px; padding:0 20px; }
+  .rest summary { cursor:pointer; color:var(--navy); font-weight:700; padding:14px 0; }
+  .rest dl { margin:0; padding-bottom:8px; }
+  .rest dt { font-weight:700; border-top:1px solid var(--line); padding-top:10px; }
+  .rest dd { margin:0 0 10px; }
+  .rest small { display:block; color:var(--muted); font-size:var(--t-sm); }
+  .rest + .rest { margin-top:14px; }
+  .g { border-top:1px solid var(--line); }
+  .g summary { font-weight:400; padding:10px 0; }
+  .g .far { border:0; padding:0 14px 12px; border-inline-start:3px solid var(--line); border-radius:0; margin-bottom:12px; }
+  .saadi p.aya { margin:8px 0 0; } .saadi .aya small { font-size:.6em; font-family:N, "Noto Naskh Arabic", serif; color:var(--muted); white-space:nowrap; }
+  .saadi { margin-top:10px; } .saadi small { color:var(--muted); font-size:var(--t-sm); white-space:nowrap; }
+  .own ul { margin:0 0 12px; padding-inline-start:1.4em; }
+  .own { margin-bottom:14px; }
+  .btn2 { display:inline-block; background:var(--sky); color:var(--navy); font-weight:700; text-align:center; font-size:var(--t); line-height:1.6; padding:9px 26px; border-radius:999px; text-decoration:none; }
+</style></head><body>
+<header><div class="wrap"><a class="back" href="./">→ مفاتيحُ السُّوَر</a>
+<h1>المفاتيح ومصادرها</h1>
+</div></header>
+<main class="wrap">
+<section><h2>ما المفتاح؟</h2>
+<p>معنى أساسي تدور عليه آيات من السورة، كالرحمة والشكر والجزاء، ويعيده القرآن في سور أخرى.</p>
+<p><b>مثال:</b> يتعلم الطالب الربوبية في الفاتحة: أن الله رب العالمين. ثم يلقاها في الإخلاص بوجه جديد: أن الخلق كلهم يحتاجون إلى ربهم. فيتذكر ما عرفه، ويزيد عليه.</p></section>
+<section class="saadi"><h2>لماذا تتكرر المعاني في القرآن؟</h2>
+<p class="aya">﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ﴾ <small>[الزمر: ٢٣]</small></p>
+<p>قال السعدي في تفسيرها: <span class="aya">﴿مُّتَشَٰبِهٗا﴾</span>: «في الحسن والائتلاف وعدم الاختلاف بوجه من الوجوه». <span class="aya">﴿مَّثَانِيَ﴾</span>: «أي: تُثنّى فيه القصص والأحكام والوعد والوعيد وصفات أهل الخير وصفات أهل الشر، وتُثنّى فيه أسماء الله وصفاته، وهذا من جلالته وحسنه؛ فإنه تعالى لمّا علم احتياج الخلق إلى معانيه المزكّية للقلوب المكمّلة للأخلاق، وأن تلك المعاني للقلوب بمنزلة الماء لسقي الأشجار؛ فكما أن الأشجار كلما بَعُد عهدها بسقي الماء نقصت، بل ربما تلفت، وكلما تكرر سقيها حسنت وأثمرت أنواع الثمار النافعة؛ فكذلك القلب يحتاج دائمًا إلى تكرر معاني كلام الله تعالى عليه، وأنه لو تكرر عليه المعنى مرة واحدة في جميع القرآن لم يقع منه موقعًا، ولم تحصل النتيجة منه».</p></section>
+<section><h2>من أين أُخذت؟</h2>
+<p>أسماء المفاتيح ومعانيها مأخوذة من كتب التفسير، وتوزيعها على الآيات مبنيّ على كلام المفسّرين وموضوعات السور في «التفسير المحرَّر». أما جمعها في جدول واحد، والترجيح بينها عند الاحتمال، وصياغة تعريفاتها للطالب، فمن عمل المُعِدّ.</p>
+<p>والكتب هي: تفسير السعدي، و«تيسير اللطيف المنّان» له، وتفسير جزء عمّ لابن عثيمين، وتفسير ابن كثير. و«التفسير المحرَّر» من إعداد مؤسسة الدرر السنية، وهو في موقعها باسم <a href="https://dorar.net/tafseer">موسوعة التفسير</a>.</p></section>
+<section class="last"><h2>المفاتيح في السور</h2>
+<p>معنى كل مفتاح، ومواضعه في سور جزء عمّ، والفرق بينه وبين ما يشبهه.</p>
+<p><a class="btn2" href="suwar.html">سور جزء عمّ بمفاتيحها</a></p></section>
+</main><footer>مفاتيحُ السُّوَر<br><a href="khususiya.html" style="color:inherit">الخصوصية</a> <a href="./#shurut" style="color:inherit">شروط الاستعمال</a></footer></body></html>
