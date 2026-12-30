@@ -4,71 +4,83 @@
 <style>
 @font-face{font-family:N;src:url(../assets/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:N;src:url(../assets/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-body{margin:0;min-height:100vh;display:grid;place-items:center;font:20px/1.7 N,"Geeza Pro",serif;color:#12212E;background:#fff;text-align:center}
-main{padding:20px}h1{margin:0;font-size:26px;color:#1F4E79}p{margin:2px 0 18px;color:#364552}
-button{font:inherit;font-weight:700;min-height:46px;padding:4px 26px;margin:4px;border:0;border-radius:99px;background:#E9F0F7;color:#1F4E79;cursor:pointer}
-button:focus-visible{outline:3px solid #C9A34E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:18px/1.6 N,"Geeza Pro",serif;color:#12212E;background:#E6EBF0}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:8px 18px;background:#FBF3E4;border-bottom:3px solid #C9A34E}
+h1{margin:0;font-size:19px;line-height:1.5;color:#1F4E79}
+#b{display:flex;gap:8px}#b[hidden],button[hidden]{display:none}
+button{font:inherit;font-weight:700;min-height:44px;padding:4px 20px;border:0;border-radius:99px;background:#fff;color:#1F4E79;cursor:pointer}
+button.main{background:#1F4E79;color:#fff}
+button:focus-visible{outline:3px solid #C9A34E;outline-offset:2px}
+#m{margin:0;padding:14px 18px;text-align:center}#m:empty{display:none}
+#p{display:grid;gap:14px;justify-items:center;padding:14px 10px 40px}
+#p div{width:min(100%,820px);background:#fff;box-shadow:0 1px 6px #12212e33}
+canvas{display:block;width:100%;height:100%}
 </style></head>
-<body><main><h1 id="t">ملف للطباعة</h1><p id="m" role="status">يفتح الملف…</p><div id="b" hidden><button type="button" id="o">افتح</button><button type="button" id="s">مشاركة</button></div></main><script>
-/* ملفٌّ واحدٌ من المطبوعات برابطٍ مباشر: #<اسمُه المشفَّر>.<مفتاحُه>.<وصفُه>. والملفُّ هو نفسُه الذي في صفحةِ المشاركة، وليس في الرابطِ رمزُ تلك الصفحة.
-   وحرفُ p في آخرِ الوصفِ للطباعة: الكرّاسةُ إلى أداةِ الطباعةِ لتُجهَّزَ كتيّبًا يُطوى، وما سواها يُطبَعُ كما هو. */
+<body><header><h1 id="t">ملف للطباعة</h1><div id="b" hidden><button type="button" id="s">مشاركة</button><button type="button" id="r">طباعة</button><button type="button" id="d">تنزيل</button></div></header>
+<p id="m" role="status">يفتح الملف…</p><main id="p"></main>
+<script src="malaf.js"></script><script>
+/* تعرضُ ملفًّا واحدًا من المطبوعاتِ داخلَ الصفحة. ولا يُفتَحُ برابطٍ مؤقّت (blob)، لأنّ مشاركةَ الآيفون ترسلُ معه ملفًّا فارغًا فيه ذلك الرابط، وتُسمّي الملفَّ unknown. */
 (async () => {
   const $ = i => document.getElementById(i), say = t => $('m').textContent = t;
   addEventListener('hashchange', () => location.reload());
-  const SUWAR = ['سورة الفاتحة', 'سورة الإخلاص', 'سورة الكافرون', 'سورتا الفلق والناس', 'سورة الكوثر', 'سورة العصر', 'سورة الضحى', 'سورة المسد', 'سورة الشرح', 'سورة الماعون', 'سورة الهمزة', 'سورة التين', 'سورتا الفيل وقريش', 'سورة التكاثر', 'سورة العلق', 'سورة الزلزلة', 'سورة القدر', 'سورة القارعة', 'سورة العاديات', 'سورة الطارق', 'سورة البلد', 'سورة الانفطار', 'سورة الشمس', 'سورة الليل', 'سورة الأعلى', 'سورة الغاشية', 'سورة التكوير', 'سورة الفجر', 'سورة الانشقاق', 'سورة البينة', 'سورة عبس', 'سورة المطففين', 'سورة البروج', 'سورة النبأ', 'سورة النازعات', 'سورة النصر'], RATIB = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'];
-  const [id, key, w = ''] = location.hash.slice(1).split('.'), x = /^([kmfj])(\d\d)([123])([01])(p?)$/.exec(w);
-  if (!/^[0-9a-f]{20}$/.test(id) || !/^[\w-]{43}$/.test(key || '')) return say('الرابط ناقص. افتحه كاملا كما وصل.');
-  let title = 'ملف للطباعة';
-  if (x) {
-    const n = +x[2] - 1;
-    title = { k: 'كراسة ' + SUWAR[n], m: 'ملحق المربي، ' + SUWAR[n], f: 'جدول المفاتيح فارغًا، المرحلة ' + RATIB[n], j: 'جدول المفاتيح مملوءًا، المرحلة ' + RATIB[n] }[x[1]]
-      + '، المستوى ' + ['الأول', 'الثاني', 'الثالث'][x[3] - 1] + (x[4] === '1' ? '، للطالبات' : '، للطلاب');
-    $('t').textContent = title; document.title = title + ' · مفاتيحُ السُّوَر';
-  }
-  let file, url;
-  try {
-    const r = await fetch('../nusakh/' + id + '.bin', { cache: 'no-cache' });
-    if (r.status === 404) return say('هذا الرابط قديم أو غير صحيح.'); if (!r.ok) throw r.status;
-    const d = new Uint8Array(await r.arrayBuffer()), raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0));
-    const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-    file = new File([await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12))], 'مفاتيح-السور_' + title.replace(/، /g, '_').replace(/ /g, '-') + '.pdf', { type: 'application/pdf' });
-    url = URL.createObjectURL(file);
-  } catch (e) { return say('لم يفتح الملف. تحقق من الشبكة ثم أعد فتح الرابط.'); }
-  const save = () => { const a = Object.assign(document.createElement('a'), { href: url, download: file.name }); document.body.append(a); a.click(); a.remove(); };
-  // المتصفّحُ الذي لا قارئَ فيه يُنزَّلُ إليه الملفُّ باسمِه.
-  const show = () => navigator.pdfViewerEnabled === false ? save() : location.href = url;
-  $('o').onclick = show;
-  if (x && x[5]) {
-    if (x[1] === 'k' && window.caches) try {
-      const c = await caches.open('tiba3a');
-      await c.put('../nusakh/malaf', new Response(file, { headers: { 'X-Name': encodeURIComponent(file.name) } }));
-      return location.replace('../tiba3a.html#malaf');
-    } catch (e) {}
-    // الجوّالُ لا يطبعُ ملفًّا من داخلِ الصفحة، فالطباعةُ فيه من قائمةِ المشاركة. والحاسوبُ تُفتَحُ فيه نافذةُ الطباعةِ وحدَها.
-    const jawwal = matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] });
-    let f;
-    const print = () => {
-      if (jawwal) return navigator.share({ files: [file] }).catch(e => { if (e.name !== 'AbortError') show(); });
-      if (navigator.pdfViewerEnabled === false) return save();
-      if (f) return f.contentWindow.print();
-      f = Object.assign(document.createElement('iframe'), { src: url, title: 'ملف الطباعة' });
-      f.style.cssText = 'position:fixed;width:1px;height:1px;border:0;opacity:0;inset:auto 0 0 auto';
-      f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { show(); } }, 300);
-      document.body.append(f);
-    };
-    $('s').textContent = 'طباعة'; $('s').onclick = print; $('b').prepend($('s'));
-    $('b').hidden = false; say(jawwal ? 'اضغط «طباعة»، ثم اختر «طباعة» من القائمة.' : 'الملف جاهز للطباعة.');
-    if (!jawwal) print();
-    return;
-  }
-  $('s').onclick = async () => {
-    const d = { files: [file] };
-    if (!navigator.canShare || !navigator.canShare(d)) return save();
-    try { await navigator.share(d); } catch (e) { if (e.name !== 'AbortError') save(); }
+  const f = Malaf.read(location.hash);
+  if (!f) return say('الرابط ناقص. افتحه كاملا كما وصل.');
+  $('t').textContent = f.title; document.title = f.title + ' · مفاتيحُ السُّوَر';
+  let file;
+  try { file = await Malaf.get(location.hash); } catch (e) { return say(e === 404 ? 'هذا الرابط قديم أو غير صحيح.' : 'لم يفتح الملف. تحقق من الشبكة ثم أعد فتح الرابط.'); }
+
+  // الكرّاسةُ تُطبَعُ من أداةِ الطباعةِ لتُجهَّزَ كتيّبًا يُطوى، وما سواها كما هو.
+  const tool = async go => {
+    const c = await caches.open('tiba3a');
+    await c.put('../nusakh/malaf', new Response(file, { headers: { 'X-Name': encodeURIComponent(file.name) } }));
+    go('../tiba3a.html#malaf');
   };
-  $('b').hidden = false; say('الملف جاهز.');
-  // يُفتَحُ وحدَه أوّلَ مرّة، فإن رجعَ إلى هذه الصفحةِ وجدَ الزرَّين.
-  let seen; try { seen = sessionStorage.getItem(id); sessionStorage.setItem(id, 1); } catch (e) {}
-  if (!seen && navigator.pdfViewerEnabled !== false) show();
+  if (f.print && f.kind === 'k' && window.caches) try { return await tool(u => location.replace(u)); } catch (e) {}
+
+  // الجوّالُ لا يطبعُ ملفًّا من داخلِ الصفحة، فالطباعةُ فيه من قائمةِ المشاركة. والحاسوبُ تُفتَحُ فيه نافذةُ الطباعة.
+  const jawwal = matchMedia('(pointer: coarse)').matches && Malaf.can(file);
+  let frame;
+  const paper = () => {
+    if (jawwal) return Malaf.share(file);
+    if (navigator.pdfViewerEnabled === false) return Malaf.save(file);
+    if (frame) return frame.contentWindow.print();
+    frame = Object.assign(document.createElement('iframe'), { src: URL.createObjectURL(file), title: 'ملف الطباعة' });
+    frame.style.cssText = 'position:fixed;width:1px;height:1px;border:0;opacity:0;inset:auto 0 0 auto';
+    frame.onload = () => setTimeout(() => { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { Malaf.save(file); } }, 300);
+    document.body.append(frame);
+  };
+  const press = (b, run) => { const label = b.textContent; b.onclick = async () => {
+    let said; try { said = await run(); } catch (e) { said = 'أعد الضغط'; }
+    if (said) { b.textContent = said; setTimeout(() => b.textContent = label, 2500); }
+  }; };
+  press($('s'), () => Malaf.share(file)); $('s').hidden = !Malaf.can(file);
+  press($('d'), () => Malaf.save(file)); $('d').hidden = jawwal;
+  press($('r'), () => f.kind === 'k' && window.caches ? tool(u => location.href = u) : paper());
+  $(f.print || $('s').hidden ? 'r' : 's').className = 'main';
+  $('b').hidden = false; say(f.print && jawwal ? 'اضغط «طباعة»، ثم اختر «طباعة» من القائمة.' : '');
+  if (f.print && !jawwal) paper();
+
+  try {
+    const L = await import('../assets/vendor/pdfjs/pdf.min.mjs');
+    L.GlobalWorkerOptions.workerSrc = new URL('../assets/vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+    const doc = await L.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+    // تُرسَمُ الصفحةُ عندَ الاقترابِ منها، بدقّةٍ تصلحُ للتكبيرِ بإصبعَين.
+    const eye = new IntersectionObserver(es => es.forEach(async e => {
+      if (!e.isIntersecting) return;
+      eye.unobserve(e.target);
+      const page = await doc.getPage(+e.target.dataset.n), w = page.getViewport({ scale: 1 }).width;
+      const v = page.getViewport({ scale: Math.min(1640, Math.max(1100, e.target.clientWidth * (devicePixelRatio || 1) * 1.4)) / w });
+      const c = Object.assign(document.createElement('canvas'), { width: Math.round(v.width), height: Math.round(v.height) });
+      await page.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
+      e.target.append(c);
+    }), { rootMargin: '900px' });
+    for (let n = 1; n <= doc.numPages; n++) {
+      const v = (await doc.getPage(n)).getViewport({ scale: 1 }), d = document.createElement('div');
+      d.dataset.n = n; d.style.aspectRatio = v.width + '/' + v.height;
+      d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'صفحة ' + n.toLocaleString('ar-EG'));
+      $('p').append(d); eye.observe(d);
+    }
+  } catch (e) { say('لا يعرض هذا المتصفح الملف في الصفحة، لكنه جاهز، فاستعمل الأزرار أعلاه.'); }
 })();
 </script></body></html>
