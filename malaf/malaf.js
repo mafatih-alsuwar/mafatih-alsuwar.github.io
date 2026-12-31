@@ -14,6 +14,13 @@ window.Malaf = (() => {
     }
     return { id, key, title, name: 'مفاتيح-السور_' + title.replace(/، /g, '_').replace(/ /g, '-') + '.pdf', kind: x && x[1], print: !!(x && x[5]) };
   }
+  // الرابطُ المباشرُ لملفٍّ في صفحةِ المشاركة: نوعُه k أو m بسورتِه، وf أو j بمرحلتِه.
+  function link(id, key, kind, of, page) {
+    const n = (/[fj]/.test(kind) ? RATIB.indexOf(page.stage.replace('المرحلة ', '')) : SUWAR.indexOf(of)) + 1,
+      l = ['المستوى الأول', 'المستوى الثاني', 'المستوى الثالث'].indexOf(page.level) + 1;
+    return new URL('/malaf/', location.href).href + '#' + id + '.' + btoa(String.fromCharCode(...key)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+      + (n && l ? '.' + kind + String(n).padStart(2, '0') + l + (/الطالبات/.test(page.edition) ? 1 : 0) : '');
+  }
   // يُجلَبُ مرّةً ثمّ يبقى حاضرًا. وعددُ الخطأِ ٤٠٤ لما ليس موجودًا.
   function get(link) {
     const f = read(link);
@@ -39,5 +46,5 @@ window.Malaf = (() => {
       if (e.name !== 'AbortError') throw e;
     }
   }
-  return { read, get, can, save, share };
+  return { read, link, get, can, save, share };
 })();
