@@ -42,6 +42,9 @@
   .seg { display:flex; background:#EEF2F6; border-radius:12px; padding:3px; }
   .seg button { font:inherit; font-size:var(--t-sm); line-height:1.5; border:0; border-radius:10px; min-height:42px; padding:3px 14px; cursor:pointer; background:none; color:var(--muted); }
   .seg button[aria-pressed="true"] { background:#fff; color:var(--navy); font-weight:700; box-shadow:0 1px 4px rgba(18,33,46,.18); }
+  .seg button:disabled { opacity:.45; cursor:default; }
+  .qayd { background:var(--cream); border-radius:12px; font-size:var(--t-sm); line-height:1.7; margin:16px 0 0; padding:10px 16px; }
+  [hidden] { display:none !important; }
   h2 { font-weight:700; color:var(--navy); font-size:var(--t-h2); line-height:1.4; margin:32px 0 14px; }
   h2::before { content:""; display:inline-block; width:6px; height:.9em; background:var(--gold); border-radius:3px; margin-inline-end:10px; vertical-align:-.08em; }
   .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
@@ -112,9 +115,10 @@
   }
   @media (min-width:1200px) {
     main { display:grid; grid-template-columns:1fr 1fr; column-gap:36px; }
-    .pick, .cta { grid-column:1 / -1; }
-    h2 { grid-row:2; }
-    .cards { grid-row:3; }
+    .pick, .qayd, .cta, .m3 .cards { grid-column:1 / -1; }
+    h2 { grid-row:3; }
+    .cards { grid-row:4; }
+    .cta { grid-row:5; }
     .card { flex-direction:column; align-items:stretch; text-align:center; gap:12px; padding:18px; }
     .card img { width:170px; height:240px; margin:0 auto; }
     .card div { display:flex; flex-direction:column; align-items:center; }
@@ -134,8 +138,9 @@
 <main class="wrap">
   <div class="pick">
     <div class="grp"><span>النسخة</span><div class="seg"><button data-n="boys">الطلاب</button><button data-n="girls">الطالبات</button></div></div>
-    <div class="grp"><span>المستوى</span><div class="seg"><button data-m="1">الأول</button><button data-m="2">الثاني</button></div></div>
+    <div class="grp"><span>المستوى</span><div class="seg"><button data-m="1">الأول</button><button data-m="2">الثاني</button><button data-m="3">الثالث</button></div></div>
   </div>
+  <p class="qayd" id="qayd" hidden>هذه نسخة الطلاب من الفاتحة. وبقية سور المستوى الثالث ونسخة الطالبات قيد الإعداد.</p>
 
   <h2 id="lil">للطالب</h2>
   <div class="cards">
@@ -143,8 +148,8 @@
     <a class="card" id="kitab"><img alt=""><div><b>الكراسة الإلكترونية</b><p id="kitabP"></p><i>افتحها</i></div></a>
   </div>
 
-  <h2>للمربي</h2>
-  <div class="cards">
+  <h2 id="lilM">للمربي</h2>
+  <div class="cards" id="cardsM">
     <a class="card murabbi" id="mulhaq"><img alt=""><div><b>ملحق المربي المطبوع</b><p>صفحة واحدة فيها أهداف الدرس وما يعينك عليه.</p><i>تصفّحه</i></div></a>
     <a class="card murabbi" id="murabbi"><img alt=""><div><b>نسخة المربي الإلكترونية</b><p>تفتح الكراسة، وتضغط على العلامة، فيظهر لك ما يعينك في ذلك الموضع.</p><i>افتحها</i></div></a>
   </div>
@@ -168,21 +173,27 @@
   var id = 'boys-1', pushed = false;
 
   function show() {
-    var m = /^#(boys|girls)-([12])(?:-(kurrasa|mulhaq))?$/.exec(location.hash) || [0, 'boys', '1'];
+    var m = /^#(boys|girls)-([123])(?:-(kurrasa|mulhaq))?$/.exec(location.hash) || [0, 'boys', '1'];
+    // المستوى الثالث: نسخة الطلاب وحدها، ولا ملحق للمربي فيه بعد
+    var m3 = m[2] === '3';
+    if (m3) { m[1] = 'boys'; if (m[3] === 'mulhaq') m[3] = ''; history.replaceState(history.state, '', '#boys-3' + (m[3] ? '-' + m[3] : '')); }
     var girls = m[1] === 'girls';
     id = m[1] + '-' + m[2];
     document.querySelectorAll('.seg button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.n ? b.dataset.n === m[1] : b.dataset.m === m[2]);
+      if (b.dataset.n === 'girls') b.disabled = m3;
     });
+    document.querySelector('main').classList.toggle('m3', m3);
+    $('qayd').hidden = !m3; $('lilM').hidden = $('cardsM').hidden = m3;
     $('lil').textContent = girls ? 'للطالبة' : 'للطالب';
-    $('kitabP').textContent = girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب ويلوّن.';
+    $('kitabP').textContent = m3 ? 'الكراسة نفسها، يسمع فيها التلاوة ويكتب.' : girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب ويلوّن.';
     $('kurrasa').href = '#' + id + '-kurrasa';
     $('mulhaq').href = '#' + id + '-mulhaq';
     $('kitab').href = 'kitab-fatiha-' + id + '.html';
     $('murabbi').href = 'murabbi-fatiha-' + id + '.html';
     $('kurrasa').querySelector('img').src = IMG + id + '-1.jpg';
-    ['kitab', 'mulhaq', 'murabbi'].forEach(function (k) { $(k).querySelector('img').src = IMG + k + '-' + id + (k === 'mulhaq' ? '-s' : '') + '.jpg'; });
-    if (m[3]) open(m[3], (girls ? 'الطالبات' : 'الطلاب') + '، المستوى ' + (m[2] === '1' ? 'الأول' : 'الثاني'));
+    (m3 ? ['kitab'] : ['kitab', 'mulhaq', 'murabbi']).forEach(function (k) { $(k).querySelector('img').src = IMG + k + '-' + id + (k === 'mulhaq' ? '-s' : '') + '.jpg'; });
+    if (m[3]) open(m[3], (girls ? 'الطالبات' : 'الطلاب') + '، المستوى ' + { 1: 'الأول', 2: 'الثاني', 3: 'الثالث' }[m[2]]);
     else if ($('arid').open) $('arid').close();
   }
 
