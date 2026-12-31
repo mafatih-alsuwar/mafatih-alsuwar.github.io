@@ -81,7 +81,7 @@
   /* النموذج */
   .sample { display:grid; gap:28px; }
   .sample p { margin:0 0 20px; }
-  .pp { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .pp { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
   .pp img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:0 2px 8px rgba(18,33,46,.12); }
   .pp a:hover img { border-color:var(--navy); }
 
@@ -136,7 +136,7 @@
     .kids > span { --h:200px; flex:none; cursor:pointer; }
     .hero .txt { order:1; min-width:0; }
     .kids > [data-who=sami] { order:2; }
-    .pp { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+    .pp { grid-template-columns:repeat(6, minmax(0, 1fr)); }
   }
   /* الجوّالُ أفقيًّا: ترويسةٌ أقصر */
   @media (max-height:480px) and (orientation:landscape) {
@@ -160,7 +160,7 @@
     .terms > :nth-child(4) { grid-area:2 / 2; }
     .terms > :nth-child(5) { grid-area:3 / 2; }
   }
-  @media (min-width:900px) { .sample { grid-template-columns:1fr 1.35fr; align-items:center; gap:48px; } }
+  @media (min-width:900px) { .sample { grid-template-columns:1fr 2fr; align-items:center; gap:48px; } }
 
   /* الانتقالُ الناعم: بينَ الصفحات، وعندَ النزولِ إلى قسم، وعندَ فتحِ السؤال */
   @media (prefers-reduced-motion:no-preference) {
@@ -228,8 +228,10 @@
       <div class="pp">
         <a href="namudhaj.html#boys-1"><img src="assets/namudhaj/boys-1-1.jpg" alt="غلاف الفاتحة: الطلاب، المستوى الأول" width="642" height="909"></a>
         <a href="namudhaj.html#boys-2"><img src="assets/namudhaj/boys-2-1.jpg" alt="غلاف الفاتحة: الطلاب، المستوى الثاني" width="642" height="909"></a>
+        <a href="namudhaj.html#boys-3"><img src="assets/namudhaj/boys-3-1.jpg" alt="غلاف الفاتحة: الطلاب، المستوى الثالث" width="642" height="909"></a>
         <a href="namudhaj.html#girls-1"><img src="assets/namudhaj/girls-1-1.jpg" alt="غلاف الفاتحة: الطالبات، المستوى الأول" width="642" height="909"></a>
         <a href="namudhaj.html#girls-2"><img src="assets/namudhaj/girls-2-1.jpg" alt="غلاف الفاتحة: الطالبات، المستوى الثاني" width="642" height="909"></a>
+        <a href="namudhaj.html#girls-3"><img src="assets/namudhaj/girls-3-1.jpg" alt="غلاف الفاتحة: الطالبات، المستوى الثالث" width="642" height="909"></a>
       </div>
     </div>
   </section>
