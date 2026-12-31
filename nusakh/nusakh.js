@@ -4,6 +4,10 @@
  */
 (function () {
   var main = document.getElementById('nusakh'), tabs = document.getElementById('tabs');
+  var pageKey, malaf = new Promise(function (ok, no) {
+    document.head.append(Object.assign(document.createElement('script'), { src: '../malaf/malaf.js?v=2', onload: ok, onerror: no }));
+  });
+  malaf.catch(function () {});
   var WAIT = 'تُضاف حين تجهز';
 
   function el(tag, text, props) {
@@ -78,17 +82,9 @@
       }
     });
   }
-  // قارئُ المتصفّحِ فيه الطباعةُ والتنزيل. والمتصفّحُ الذي لا قارئَ فيه، ككثيرٍ من متصفّحاتِ أندرويد، يُنزَّلُ إليه الملفُّ باسمِه.
-  function openFile(f) {
-    return button('افتح', async function (b) {
-      var w = navigator.pdfViewerEnabled === false ? null : window.open('', '_blank');
-      b.textContent = 'لحظة…';
-      try {
-        var x = await file(f);
-        if (!w) { save(x); return 'نُزّل، افتحه'; }
-        w.location = URL.createObjectURL(x);
-      } catch (e) { if (w) w.close(); throw e; }
-    }, 'main');
+  // يُفتَحُ في صفحةِ الملفِّ (malaf)، لا برابطٍ مؤقّت (blob)، لأنّ مشاركةَ الآيفون ترسلُ ذلك الرابطَ ملفًّا ثانيًا فارغًا.
+  function openFile(f, kind, page, sura) {
+    return el('a', 'افتح', { href: Malaf.link(f.file, pageKey, kind, sura, page), target: '_blank', rel: 'noopener', className: 'main' });
   }
   // أداةُ الطباعةِ في الموقع: يُترَكُ لها الملفُّ في مخزنِ المتصفّح، فتفتحُه من غيرِ أن يختارَه المربّي.
   function tool(f) {
@@ -161,9 +157,9 @@
       var url = b.url && new URL(b.url, location.href).href;
       return [
         row('الكراسة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
-        row('الكراسة المطبوعة', b.print && [openFile(b.print), shareFile(b.print), tool(b.print)])
+        row('الكراسة المطبوعة', b.print && [openFile(b.print, 'k', page, b.sura), shareFile(b.print), tool(b.print)])
       ];
-    }, t && row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank), shareFile(t.blank)]));
+    }, t && row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank, 'f', page), shareFile(t.blank)]));
   }
   function teacher(page) {
     var t = page.tables;
@@ -171,9 +167,9 @@
       var url = b.murabbi && new URL(b.murabbi, location.href).href;
       return [
         row('نسخة المربي الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, 'نسخة المربي، ' + b.sura + '، ' + page.level)]),
-        row('ملحق المربي المطبوع', b.guide && [openFile(b.guide), shareFile(b.guide)])
+        row('ملحق المربي المطبوع', b.guide && [openFile(b.guide, 'm', page, b.sura), shareFile(b.guide)])
       ];
-    }, t && row('الورقة مملوءة، تراجع بها', [openFile(t.full), shareFile(t.full)]));
+    }, t && row('الورقة مملوءة، تراجع بها', [openFile(t.full, 'j', page), shareFile(t.full)]));
   }
 
   function show(page, who) {
@@ -184,7 +180,7 @@
 
   async function render() {
     var code = location.hash.slice(1), page = null, failed = false;
-    try { page = code ? await load(code) : null; } catch (e) { failed = true; }
+    try { page = code ? await load(code) : null; if (page) { pageKey = new Uint8Array(await sha('key:' + code)); await malaf; } } catch (e) { failed = true; }
     if (code !== location.hash.slice(1)) return;
     tabs.hidden = !page;
     document.getElementById('title').textContent = page ? page.stage : 'صفحة المشاركة';
