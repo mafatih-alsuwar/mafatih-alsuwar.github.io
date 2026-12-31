@@ -109,6 +109,14 @@
     });
   }
 
+  // للمستوى الثالثِ وحدَه، فقد يكونُ عندَ طلّابِه جوّالات. ورابطُه نسخةُ الطالب.
+  function qr(url, page, sura) {
+    return button('رمز QR', async function (b) {
+      b.textContent = 'لحظة…';
+      await (await import('../malaf/ramz.js')).default(url, sura, page.level + (/الطالبات/.test(page.edition) ? '، للطالبات' : '، للطلاب'));
+    });
+  }
+
   /* الصفحة */
   // أوّلُ الأزرارِ «افتح»، وموضعُه بجانبِ الاسم، وما بعدَه تحتَه.
   function row(title, buttons) {
@@ -156,7 +164,7 @@
     return sheet(page, function (b) { return b.url || b.print; }, function (b) {
       var url = b.url && new URL(b.url, location.href).href;
       return [
-        row('الكراسة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)]),
+        row('الكراسة الإلكترونية', url && [link('افتح', url, 'main'), copyLink(url), shareLink(url, b.sura + '، ' + page.level)].concat(page.level === 'المستوى الثالث' ? qr(url, page, b.sura) : [])),
         row('الكراسة المطبوعة', b.print && [openFile(b.print, 'k', page, b.sura), shareFile(b.print), tool(b.print)])
       ];
     }, t && row('ورقة فارغة يملؤها الطالب بعد كل سورة', [openFile(t.blank, 'f', page), shareFile(t.blank)]));
