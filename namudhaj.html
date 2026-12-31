@@ -42,7 +42,6 @@
   .seg { display:flex; background:#EEF2F6; border-radius:12px; padding:3px; }
   .seg button { font:inherit; font-size:var(--t-sm); line-height:1.5; border:0; border-radius:10px; min-height:42px; padding:3px 14px; cursor:pointer; background:none; color:var(--muted); }
   .seg button[aria-pressed="true"] { background:#fff; color:var(--navy); font-weight:700; box-shadow:0 1px 4px rgba(18,33,46,.18); }
-  .seg button:disabled { opacity:.45; cursor:default; }
   .qayd { background:var(--cream); border-radius:12px; font-size:var(--t-sm); line-height:1.7; margin:16px 0 0; padding:10px 16px; }
   [hidden] { display:none !important; }
   h2 { font-weight:700; color:var(--navy); font-size:var(--t-h2); line-height:1.4; margin:32px 0 14px; }
@@ -140,7 +139,7 @@
     <div class="grp"><span>النسخة</span><div class="seg"><button data-n="boys">الطلاب</button><button data-n="girls">الطالبات</button></div></div>
     <div class="grp"><span>المستوى</span><div class="seg"><button data-m="1">الأول</button><button data-m="2">الثاني</button><button data-m="3">الثالث</button></div></div>
   </div>
-  <p class="qayd" id="qayd" hidden>هذه نسخة الطلاب من الفاتحة. وبقية سور المستوى الثالث ونسخة الطالبات قيد الإعداد.</p>
+  <p class="qayd" id="qayd" hidden>بقية سور المستوى الثالث قيد الإعداد.</p>
 
   <h2 id="lil">للطالب</h2>
   <div class="cards">
@@ -174,19 +173,18 @@
 
   function show() {
     var m = /^#(boys|girls)-([123])(?:-(kurrasa|mulhaq))?$/.exec(location.hash) || [0, 'boys', '1'];
-    // المستوى الثالث: نسخة الطلاب وحدها، ولا ملحق للمربي فيه بعد
+    // المستوى الثالث: لا ملحق للمربي فيه بعد
     var m3 = m[2] === '3';
-    if (m3) { m[1] = 'boys'; if (m[3] === 'mulhaq') m[3] = ''; history.replaceState(history.state, '', '#boys-3' + (m[3] ? '-' + m[3] : '')); }
+    if (m3 && m[3] === 'mulhaq') { m[3] = ''; history.replaceState(history.state, '', '#' + m[1] + '-3'); }
     var girls = m[1] === 'girls';
     id = m[1] + '-' + m[2];
     document.querySelectorAll('.seg button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.n ? b.dataset.n === m[1] : b.dataset.m === m[2]);
-      if (b.dataset.n === 'girls') b.disabled = m3;
     });
     document.querySelector('main').classList.toggle('m3', m3);
     $('qayd').hidden = !m3; $('lilM').hidden = $('cardsM').hidden = m3;
     $('lil').textContent = girls ? 'للطالبة' : 'للطالب';
-    $('kitabP').textContent = m3 ? 'الكراسة نفسها، يسمع فيها التلاوة ويكتب.' : girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب ويلوّن.';
+    $('kitabP').textContent = m3 ? (girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب.') : girls ? 'الكراسة نفسها، تسمع فيها التلاوة وتكتب وتلوّن.' : 'الكراسة نفسها، يسمع فيها التلاوة ويكتب ويلوّن.';
     $('kurrasa').href = '#' + id + '-kurrasa';
     $('mulhaq').href = '#' + id + '-mulhaq';
     $('kitab').href = 'kitab-fatiha-' + id + '.html';
