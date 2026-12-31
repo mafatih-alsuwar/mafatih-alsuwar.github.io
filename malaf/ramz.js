@@ -44,6 +44,7 @@ export default async function (url, sura, about) {
   c.setAttribute('aria-label', 'رمز QR يفتح الكراسة الإلكترونية: ' + sura + '، ' + about);
   const png = await new Promise(ok => c.toBlob(ok, 'image/png'));
   shown = new File([png], ('مفاتيح-السور_رمز-كراسة-' + sura + '_' + about).replace(/، /g, '_').replace(/ /g, '-') + '.png', { type: 'image/png' });
+  box.querySelector('p').textContent = /للطالبات/.test(about) ? 'تفتح الطالبة كاميرا الجوال وتوجهها إلى الرمز.' : 'يفتح الطالب كاميرا الجوال ويوجهها إلى الرمز.';
   box.querySelector('button').hidden = !Malaf.can(shown);
   box.showModal();
 }
